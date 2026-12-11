@@ -1,0 +1,531 @@
+1
+00:00:00,000 --> 00:00:08,849
+For the sake of argument, suppose the acceptable collapse risk is zero point five percent in fifty years. All three are within the limit, so all are acceptable. But look: the risk across the country differs by a factor of more than two hundred and fifty. Buildings in Paris are far safer than they need to be, which means material was spent where it was not needed. This is why the thesis argues for a target lower bound as well, as we saw in section one point two point one: a band, not just a ceiling.
+
+2
+00:00:10,822 --> 00:00:13,682
+Why does uniform hazard fail to give uniform risk?
+
+3
+00:00:14,922 --> 00:00:53,707
+Because risk is not the hazard at one point. Risk combines the whole hazard curve with the fragility of the structure. Design fixes just one point of the hazard curve, for example the intensity with a twenty four seventy-five year return period. But collapse can be caused by every intensity, so the risk integrates over all of them, and that depends on how steeply the hazard curve falls at that site. On top of that, prescriptive rules give each bridge a different real capacity. Two sites with the same design intensity can therefore end up with very different risk. We will see this integral precisely in section two point six.
+
+4
+00:00:54,789 --> 00:01:10,591
+And so the conclusion of this section: across six countries, the existing Standards practise deterministic performance-based design, and they do not account for earthquake risk-based criteria, especially uniform risk-based criteria. That is the gap this thesis fills.
+
+5
+00:01:14,289 --> 00:01:36,854
+Quick question for you! You're designing a bridge pier. How hard will the ground shake under it? Nobody knows the next earthquake. So how on earth do engineers pick a number? That's section two point four, earthquake hazard assessment, and it's one of my favourite parts! It gives the demand for design, and later it's one of the two ingredients of risk.
+
+6
+00:01:37,322 --> 00:02:02,112
+There are two systematic approaches. Deterministic earthquake hazard assessment, D E H A, the traditional one, which designs for a single worst-case scenario and ignores the uncertainty. And probabilistic earthquake hazard assessment, P E H A, the modern one, which considers a whole range of possible scenarios and accounts for most of the uncertainties. Let's start with the simpler one.
+
+7
+00:02:04,789 --> 00:02:17,295
+A typical D E H A has four steps: source, seismicity, path, and site. Think of it as following an earthquake's journey: where it starts, how big it is, how it travels, and what it does when it arrives under our bridge.
+
+8
+00:02:19,589 --> 00:02:47,902
+Step one: identify every fault that could produce significant shaking at the site. Each fault is described by its location, length, focal depth, and three angles: the strike angle, which is the direction of the fault line on the ground measured from north; the dip angle, how steeply the fault plane goes down; and the slip, or rake, angle, the direction in which one side slides against the other. The block above an inclined fault is the hanging wall, and the block below is the foot wall.
+
+9
+00:02:48,389 --> 00:03:11,853
+Faults also differ in mechanism. In a normal fault, the hanging wall slides down, as the crust is pulled apart. In a reverse, or thrust, fault, it is pushed up, as the crust is squeezed, which is what happens along the Himalaya. In a strike-slip fault, the blocks slide sideways past each other. And oblique-slip is a mix. Watch the normal case.
+
+10
+00:03:14,122 --> 00:03:22,370
+The geometry of each fault is idealised as a point, a line, an area, or a volume. Here, three linear sources near our site.
+
+11
+00:03:22,855 --> 00:03:54,537
+Step two, seismicity. Prepare a catalogue of past earthquakes in the region: their magnitude, epicentre and focal depth. Each circle is a past epicentre, sized by magnitude. Remove duplicate records, make the magnitudes consistent, and you have the final catalogue. Then, D E H A assigns each source the largest magnitude ever observed on it, M obs max. That is the worst case. In the thesis example: eight point two, six point five and six point seven.
+
+12
+00:03:55,022 --> 00:04:10,299
+Step three, the path. For each source, find the shortest source-to-site distance R, and the physical properties of the rock the waves travel through, written as the set P. Here: ten kilometres, seven and a half, and eight. Figure two point seventeen.
+
+13
+00:04:12,589 --> 00:04:27,875
+Okay, pause the earthquake for a second! Step three needs one big idea we haven't built yet: the response spectrum. It's everywhere in this thesis, so let's build it from scratch. Trust me, it's a lovely idea, and it takes about two minutes.
+
+14
+00:04:29,355 --> 00:04:46,748
+Take a row of simple oscillators: each one a mass on a stick, a single degree of freedom system, with five percent damping. Short sticks are stiff, with short natural periods; tall ones are flexible, with long periods. Now shake them all with the same ground motion.
+
+15
+00:04:47,222 --> 00:05:00,859
+For each oscillator, record just one number: its peak absolute acceleration during the whole shaking. Plot that number against the oscillator's natural period. That point is the spectral acceleration, S A of T.
+
+16
+00:05:01,355 --> 00:05:26,660
+Do it for every period, not just four, and join the points. That curve is the response spectrum of this ground motion. It answers one beautiful question: if a structure with period T, and five percent damping, stood here during this earthquake, how hard would it be shaken? A bridge pier is, to a good first approximation, exactly such an oscillator, so we can read its demand straight off the curve.
+
+17
+00:05:28,955 --> 00:05:56,783
+Now step three makes sense. An attenuation relation, also called a ground motion prediction equation, or ground motion model, predicts the spectral acceleration at the bedrock, at each period T i, from three things: the magnitude, the source-to-site distance, and the properties of the path. Equation two point one. These relations are fitted to many recorded ground motions, and you must pick one developed for regions with similar geology to yours.
+
+18
+00:06:00,055 --> 00:06:19,121
+Feed each scenario into the attenuation relation and you get three spectra at the bedrock. Look at how they cross! The closer, smaller events, sources two and three, give higher spectral accelerations at short periods. The distant but much larger event, source one, dominates at long periods.
+
+19
+00:06:21,089 --> 00:06:24,525
+Why does the big, distant earthquake win at long periods?
+
+20
+00:06:25,755 --> 00:06:55,552
+Here's the physics. A large earthquake ruptures a long fault over many seconds, so it radiates a lot of long-period energy. Short-period, high-frequency waves are absorbed quickly as they travel through rock, while long-period waves travel far with little loss. So a nearby small event shakes stiff, short-period structures hardest, and a distant great event shakes flexible, long-period structures hardest. Tall bridges and tall buildings far from a big fault know this very well.
+
+21
+00:06:56,622 --> 00:07:26,449
+Step four, the site. The soil deposit above the bedrock can amplify or de-amplify the shaking, so each spectrum is modified for the local soil. Finally, D E H A picks the scenario that produces the largest ground motion at the site. But notice the problem already: no single scenario is largest at all periods. One option is the envelope of all three, this thick line. We'll come back to this in section two point four point three, and it's going to cause trouble!
+
+22
+00:07:28,722 --> 00:07:53,194
+Quick recap! D E H A has four steps: source, seismicity, path and site. Each fault gets its biggest observed magnitude. A response spectrum shows how hard an oscillator of each period gets shaken. And an attenuation relation turns magnitude and distance into spectral acceleration. Got it? Brilliant. Now let's make it probabilistic!
+
+23
+00:07:56,889 --> 00:08:36,896
+Here's a puzzle. Small earthquakes happen all the time. Huge ones are rare. So which one should scare a bridge designer more? The answer is: both, in exactly the right proportions. Let's see how. Section two point four point two: probabilistic earthquake hazard assessment, P E H A, from the classic work of Cornell in nineteen sixty-eight. It follows the same four steps, source, seismicity, path and site, but now it embraces the uncertainty in the size and location of earthquakes, how often they recur, and how much the shaking varies for a given magnitude and distance. Let's see each step change.
+
+24
+00:08:39,189 --> 00:09:21,069
+In step two, instead of the largest observed magnitude, P E H A assigns each source a possible maximum magnitude, M pos max, based on the physical potential of the fault, its size and slip, which need not have been seen in the past. And it adds a recurrence model, f M of m, saying how often each magnitude occurs. As background, the classic one is the Gutenberg Richter law: the logarithm of the yearly number of earthquakes of magnitude M or more falls in a straight line, log N equals a minus b M. With b near one, every extra unit of magnitude is about ten times rarer. Truncated at M pos max, it bends down to zero there.
+
+25
+00:09:23,355 --> 00:09:41,015
+In step three, an earthquake could rupture anywhere along the fault, not just at its closest point. So the distance R becomes a random variable with a probability distribution, f R of r. Each ray is one possible rupture location; collect their distances and you get this histogram.
+
+26
+00:09:43,289 --> 00:10:04,591
+Which attenuation relation should we trust? Experts disagree, and that disagreement is itself an uncertainty, called epistemic uncertainty, meaning uncertainty from limited knowledge. P E H A handles it with a logic tree. Several relations are used, each with a weight that reflects our confidence in it, and the weights add up to one.
+
+27
+00:10:05,089 --> 00:10:21,271
+Equation two point two gives the weighted mean spectral acceleration at period T i, over all N c earthquakes in the catalogue, and equation two point three the weighted standard deviation. Now we don't have one number for the shaking, we have a whole distribution.
+
+28
+00:10:23,555 --> 00:10:51,071
+Equation two point four. For a given earthquake scenario, magnitude m at distance r, the logarithm of the spectral acceleration is treated as normally distributed, with the mean and standard deviation we just found. So the chance of exceeding a particular value im is the red tail: one minus capital Phi of, ln im minus the mean, over the standard deviation. Even a modest earthquake has some chance of shaking us hard!
+
+29
+00:10:53,355 --> 00:11:19,143
+Now the grand combination, equation two point five, the hazard function. In plain words: for every possible magnitude and every possible distance, take the chance of exceeding im in that scenario, multiply by how likely that scenario is, and add it all up. That is the total theorem of probability at work. The result is the probability of exceeding im in a given year, at the site location L.
+
+30
+00:11:21,122 --> 00:11:24,242
+Why add up over all scenarios instead of picking the worst one?
+
+31
+00:11:25,489 --> 00:11:49,416
+Because the danger at a site comes from many places at once. Small earthquakes are frequent and big ones are rare. A frequent moderate earthquake nearby, with a small chance of strong shaking, can contribute as much as a rare great earthquake far away. Picking only the worst one ignores all of that. Weighing every scenario by how likely it is gives the honest yearly chance of strong shaking.
+
+32
+00:11:52,289 --> 00:12:08,517
+Plot that probability against im and you get the hazard curve, on a log scale. It falls steeply: strong shaking is much rarer than mild shaking. Each point answers: how likely is it, in a year, that the spectral acceleration at this period exceeds this value?
+
+33
+00:12:10,789 --> 00:12:17,863
+Here's the key idea of the whole section. Repeat the hazard curve for many natural periods. Four are shown here.
+
+34
+00:12:18,355 --> 00:12:30,133
+Now draw a horizontal line at one fixed probability, p one, on every hazard curve, and read off the spectral acceleration where each curve crosses it. Then plot those values against their periods.
+
+35
+00:12:30,455 --> 00:13:00,366
+Join them, and you get a response spectrum in which every single ordinate has the same probability of being exceeded. That is a uniform hazard spectrum, and same probability of exceedance is exactly what uniform hazard means. Choose a smaller probability p two, and you get a higher spectrum for rarer shaking. This is how modern design spectra are made, and what all six Standards are based on. Step four, the site, then modifies it for the local soil, just as in D E H A.
+
+36
+00:13:02,455 --> 00:13:08,483
+Here's one to think about. A uniform hazard spectrum. Uniform in what sense, exactly?
+
+37
+00:13:12,822 --> 00:13:27,187
+Every point on it has the same probability of being exceeded, the same return period. Notice what it does not say. It makes no promise that every structure designed with it ends up with the same risk. Keep that gap in mind.
+
+38
+00:13:29,822 --> 00:13:54,532
+Recap time! P E H A keeps the four steps but makes everything a distribution: magnitude, distance, and the shaking itself, with a logic tree for expert disagreement. Equation two point five adds it all up into a hazard curve, and slicing many hazard curves at one probability gives the uniform hazard spectrum. Hold on to that word, uniform. It's going to come back with a twist!
+
+39
+00:13:58,222 --> 00:14:17,844
+Section two point four point three. Here's a tempting shortcut! Why not skip all that probability, find the worst possible earthquake, and design for it? Sounds safe, right? Well, the thesis finds two big problems with it, and by the end of this section you'll see why the worst case doesn't even exist.
+
+40
+00:14:20,122 --> 00:14:47,614
+Back to our three faults: magnitudes eight point two, six point five and six point seven, at ten, seven and a half, and eight kilometres. The natural choice, the largest magnitude on the nearest fault, already doesn't work: the worst event at short periods is not the worst at long periods. There is no single worst-case event for all periods. Taking the envelope is one option, but then the design spectrum doesn't belong to any real earthquake.
+
+41
+00:14:50,888 --> 00:15:08,563
+Even with a scenario chosen, the spectra from attenuation relations are medians of recorded motions. Recorded shaking scatters a lot around that median. By definition, about fifty percent of real motions exceed the median! So a median spectrum is hardly a worst case.
+
+42
+00:15:09,055 --> 00:15:30,280
+So D E H A often uses the mean plus one standard deviation. Better, but even that is exceeded in about sixteen percent of cases. And mean plus two sigma? Still exceeded two and a bit percent of the time. Wherever we stop, larger events and stronger shaking remain plausible. A true worst case simply doesn't exist.
+
+43
+00:15:32,555 --> 00:15:54,961
+So, in practice, designers pick a reasonably large event, typically a nearby high-magnitude earthquake. It used to be called the maximum credible earthquake, M C E. Today, keeping the same acronym, it's called the maximum considered earthquake: a quiet admission that even larger events are still credible. I love that the name itself changed to be more honest!
+
+44
+00:15:57,255 --> 00:16:26,050
+A common surprise when switching from D E H A to P E H A is that the hazard goes up. Three reasons: P E H A includes the variability of the shaking, the standard deviation, which D E H A ignores; it includes epistemic uncertainty through the logic tree; and the possible maximum magnitude is usually larger than the largest observed one, because future earthquakes can be bigger than past ones. Recent studies even suggest treating M pos max as a range.
+
+45
+00:16:26,522 --> 00:16:48,654
+Yes, P E H A is complex, relies heavily on statistical models, and is sensitive to assumptions. But there is a global shift towards it, because it captures the full range of uncertainty, supports informed decisions, and frees us from subjective, pseudo worst-case scenarios. Keep this in mind for India, which is exactly where we're going next.
+
+46
+00:16:52,322 --> 00:17:32,236
+Section two point four point four: the earthquake hazard of India. Here's a surprising fact to start with: India's zone map has been redrawn again and again, and almost every time, an earthquake forced it. Let's see how that happened. It's a real story of learning from earthquakes. Hazard studies produce nationwide hazard maps, so that structural design is harmonised across the country. Classically these are earthquake zone maps, showing the relative severity of shaking. The earliest maps came from historical earthquakes: locating epicentres and drawing isoseismal contours, which are lines of equal perceived shaking intensity.
+
+47
+00:17:35,922 --> 00:18:00,050
+In nineteen sixty-two, the Indian Standards Institution, now the Bureau of Indian Standards, published the first earthquake design Standard, I S eighteen ninety-three. Its zone map, based on past epicentres and isoseismals, had seven zones, nought to six, for Modified Mercalli intensities from below five up to ten. Zone nought was called non-seismic, with no expected damage.
+
+48
+00:18:00,522 --> 00:18:05,777
+The nineteen sixty-six revision kept the same approach, with slightly modified boundaries.
+
+49
+00:18:06,255 --> 00:18:15,259
+Then, in nineteen sixty-seven, a magnitude six point five earthquake struck Koyna, in Maharashtra, a region classified as zone one, low intensity!
+
+50
+00:18:15,755 --> 00:18:40,705
+So the nineteen seventy edition re-evaluated everything. Seven zones became five, by merging zones nought and one, and five and six. The scale changed to M S K, the Medvedev Sponheuer Karnik scale. Abolishing zone nought ended the idea that any region has no earthquake risk. Koyna moved to zone three, and parts of the Himalayan front and the Kachchh region became zone five.
+
+51
+00:18:41,188 --> 00:18:56,067
+In nineteen ninety-three, the magnitude six point two Latur earthquake struck a region in zone one, where the expected intensity was five or lower. It experienced shaking up to intensity nine, and seven thousand, nine hundred and twenty-eight people died.
+
+52
+00:18:56,555 --> 00:19:12,593
+That led to the two thousand and two edition: four zones, two to five, by merging zones one and two, on a preliminary D E H A basis. About fifty-nine percent of India's land was now classified as liable to M S K intensity seven or higher.
+
+53
+00:19:13,088 --> 00:19:17,962
+And most recently, the new P E H A based drafts, with five zones, two to six.
+
+54
+00:19:19,955 --> 00:19:21,525
+What's the pattern in this history?
+
+55
+00:19:22,755 --> 00:19:43,740
+Every revision came after an earthquake proved the map wrong. Koyna and Latur both struck regions believed to be quiet. A map built only from past observations cannot see what hasn't happened yet, and that is precisely the weakness that P E H A, with its possible maximum magnitudes and its full accounting of uncertainty, is designed to fix.
+
+56
+00:19:46,622 --> 00:19:58,099
+Table two point eight summarises how the zones and intensity levels changed with each edition. Read it column by column, and you can watch the zones merge, from seven, to five, to four.
+
+57
+00:20:00,788 --> 00:20:40,530
+The latest hazard map comes from a full P E H A, done on a grid of point one degree by point one degree across the whole country, with D E H A used to ensure a minimum hazard where the probabilistic values are low. Over sixty-nine thousand five hundred earthquakes were homogenised and declustered into thirty-three source regions. Different attenuation relations were used for the Himalaya, peninsular India and the subduction zones, with a logic tree for uncertainty, and site effects included. The result: peak ground acceleration, P G A, for a return period of two thousand four hundred and seventy-five years, smoothed into five zones.
+
+58
+00:20:43,822 --> 00:21:24,828
+Here are the numbers. The widely circulated twenty twenty-three draft gave P G A values of nought point one five, point three, point four five, point six and point seven five g, for zones two to six. The latest twenty twenty-five draft revised them to nought point one five, point two five, point three five, point five and point seven five g. Compare with the current values, from the two thousand and two and two thousand sixteen editions: point one, point one six, point two four and point three six g. The current values are substantially low in the moderate to high zones, largely for the reasons we just saw in section two point four point three.
+
+59
+00:21:27,122 --> 00:21:54,956
+For each grid cell, the hazard function, equation two point six, gives the probability that P G A exceeds im in T D years: one minus the exponential of minus lambda times T D. Lambda im is the mean annual rate of exceedance, the reciprocal of the return period, and equation two point six point one builds it, just like equation two point five, summing the contribution of every grid cell weighted by its smoothed earthquake activity rate n i.
+
+60
+00:21:56,955 --> 00:21:59,369
+Where does 1 - exp(-λ T_D) come from?
+
+61
+00:22:00,588 --> 00:22:37,360
+It comes from treating exceedances as random, independent events in time, which is called a Poisson process. For a Poisson process with rate lambda, the chance of no event in T D years is e to the minus lambda T D, so the chance of at least one is one minus that. Let's check a famous number: a return period of twenty four seventy-five years, over fifty years, gives one minus e to the minus nought point nought two, which is two percent. So the twenty four seventy-five year earthquake is the one with a two percent chance of being exceeded in fifty years. You'll hear that phrase everywhere!
+
+62
+00:22:40,255 --> 00:23:23,639
+Finally, for each zone, a simple scaling rule was fitted to the site results, equation two point seven: the intensity for any return period T R equals the twenty four seventy-five year intensity times T R over twenty four seventy-five, to the power k i, a zone-specific factor. Turn it around, put it into equation two point six, and you get equation two point eight: a simple, zone-specific hazard function. k i is nought point four two for zones two and three, and nought point two six for zones four, five and six. The thesis calls this the Standard-based hazard function, and it will power all the risk calculations later in the thesis. So let's get a real feel for it.
+
+63
+00:23:27,922 --> 00:23:44,050
+Here are the two curves, for a fifty-year design life, plotted against im divided by the twenty four seventy-five year value. At a ratio of one, both curves pass through two percent in fifty years, of course: that's how im twenty four seventy-five is defined.
+
+64
+00:23:44,522 --> 00:24:13,164
+But look at half the twenty four seventy-five year intensity. In zones two and three, half of it has a return period of four hundred and seventy-five years: ten percent in fifty years. In the high zones, half of it comes back every hundred and seventy-two years: twenty-five percent in fifty years! The high-zone curve is flatter in im. Its rare earthquakes are not much stronger than its common ones, so moderate shaking is far more frequent relative to the design level.
+
+65
+00:24:15,155 --> 00:24:17,488
+Why does this matter for the rest of the thesis?
+
+66
+00:24:18,722 --> 00:24:44,745
+Because two zones designed for the same point on the hazard curve experience very different amounts of moderate shaking over their lives. Risk adds up the whole hazard curve, not just one point on it. So the same uniform hazard design leads to different risk in different zones. That's exactly the problem we met in Chapter One, and the reason this thesis designs for uniform risk instead. Isn't it neat how it all connects?
+
+67
+00:24:47,622 --> 00:25:07,935
+Last recap for hazard! India's map grew up one earthquake at a time, and the new drafts finally use a full P E H A. Equation two point eight packs each zone's hazard into one neat formula, and k sets how steep it is. Next up: how do we actually check whether a pier survives all this shaking? See you there!
+
+68
+00:25:11,622 --> 00:25:35,071
+Okay, here's a puzzle for you! You've designed a bridge pier. It looks great on paper. But you can't build the real bridge and shake it to pieces just to check. So how do engineers find out how it will behave in a big earthquake? We build a virtual bridge, inside a computer, and we shake that instead! In this part we build that virtual bridge, piece by piece.
+
+69
+00:25:37,355 --> 00:25:52,723
+There are two broad approaches. The first, the traditional one, works out two things separately. The capacity of the bridge: how much it can take. And the demand from the earthquake: how much it will be asked to take. Then it compares them.
+
+70
+00:25:53,222 --> 00:26:20,917
+Capacity usually comes from nonlinear static analysis, pushing the bridge sideways, monotonically or back and forth. For the demand there are two options. Option a: a Standard response spectrum, modified for nonlinear behaviour. Option b: nonlinear response history analysis, actually shaking the model with real earthquake records. Option a is simple. Option b captures dynamic effects, but it is a lot more work.
+
+71
+00:26:21,388 --> 00:26:45,410
+The second approach is the contemporary one, used by FEMA P695 and FEMA P58. Skip the separate capacity curve. Shake the model directly, and simply check whether a chosen performance quantity is reached. For example, has the concrete reached its crushing strain? Has the hinge section reached its yield curvature? Clean and direct!
+
+72
+00:26:47,688 --> 00:27:04,853
+Let me show you option a, because it's beautiful. The earthquake demand is a response spectrum: spectral acceleration against period. Our pushover capacity curve is base shear against displacement. Different axes, different languages! So how can they ever meet?
+
+73
+00:27:05,322 --> 00:27:23,263
+Here's the trick. Every period T turns spectral acceleration into spectral displacement through SD equals T squared over four pi squared, times SA. Watch the spectrum walk over to the new axes. Now short periods sit near the origin and long periods stretch far to the right.
+
+74
+00:27:23,755 --> 00:27:36,976
+And the pushover curve is converted too: base shear divided by the effective modal mass gives an acceleration, and roof displacement divided by the participation factor gives a displacement. Same language now!
+
+75
+00:27:37,455 --> 00:27:46,757
+And where they cross is the performance point: the displacement the bridge is expected to reach in that earthquake. Read off the damage there, and you have your answer.
+
+76
+00:27:47,255 --> 00:28:07,623
+Three well-known methods make this efficient while keeping it simple: the capacity spectrum method of ATC 40, the target displacement method of Eurocode 8, and the equivalent linearization method of FEMA 440. They differ in how they reduce the elastic spectrum for the extra damping and ductility of a yielding bridge.
+
+77
+00:28:09,622 --> 00:28:11,523
+Why bother converting both curves?
+
+78
+00:28:12,755 --> 00:28:33,812
+Because they literally speak different languages. Capacity is force and displacement; the spectrum is acceleration and period. The conversion puts each period on a straight line through the origin, so a demand and a capacity can finally sit on the same graph. Then 'capacity equals demand' is just a crossing point. Neat, right?
+
+79
+00:28:34,888 --> 00:28:47,671
+But wait. Both approaches need something first: a model of the bridge that behaves realistically when it goes nonlinear. And then, laws that tell each material how to behave. So, which model?
+
+80
+00:28:50,355 --> 00:29:17,483
+The thesis focuses on relatively slender piers, the common kind in bridges, with enough shear capacity, which capacity design from section two point one guarantees. Such a pier bends; it doesn't fail in shear. So it can be modelled as a one-dimensional frame element, a line with section properties, plus hinge properties where it yields. Or, for more accuracy, as a full finite element model, at a much higher cost.
+
+81
+00:29:17,955 --> 00:29:33,389
+Models a and b are lumped plastic hinge models. All the plasticity is squeezed into one point at the end of the element: a zero-length segment in a, or a rotational spring in b. Both need a member-level law: moment against rotation.
+
+82
+00:29:33,888 --> 00:30:04,774
+Models c and d are distributed plastic hinge models. In c, a finite-length nonlinear element sits at the end, and it needs a section-level law: moment against curvature. In d, the hinge region is sliced into fibre cross-sections at regular intervals, and every little fibre gets a material-level law: stress against strain. Then e, a full three-dimensional finite element model, also needs material laws. From a to e, the rigour and the accuracy both go up.
+
+83
+00:30:06,755 --> 00:30:09,443
+Why not always use the full finite element model?
+
+84
+00:30:10,688 --> 00:30:33,435
+Because of numbers! Remember, risk needs the bridge shaken by many records at many intensity levels. That's thousands of nonlinear analyses. A full 3D mesh of a pier is slow, and much harder to build and check. A fibre model keeps the material physics at a tiny fraction of the cost. That's the sweet spot, and you'll see the thesis use it.
+
+85
+00:30:36,455 --> 00:30:56,995
+If plasticity spreads over a length, the next question is obvious: how long is it? Many expressions exist, from Priestley and Park in 1987 to Bae and Bayrak in 2008. Over the years, researchers realised that a hinge grows from three separate mechanisms. Let's meet them one by one.
+
+86
+00:30:57,322 --> 00:31:08,057
+Mechanism one, the moment gradient. Push the top of a cantilever pier sideways. The bending moment is zero at the top and grows linearly to its biggest value at the base.
+
+87
+00:31:08,555 --> 00:31:23,581
+Now draw the yield moment. Everywhere the moment exceeds it, the steel has yielded. That red zone is the spread of plasticity! A longer shear span, so a taller pier, and a higher compressive axial load both make that zone longer.
+
+88
+00:31:25,855 --> 00:31:44,410
+Mechanism two, tension shift. In a deep section, cracks run diagonally, not flat. So the force in the tension steel at one level is set by the moment a bit further down. As the depth d grows, the deformation shifts from mainly flexural towards shear, and the plasticity spreads further up.
+
+89
+00:31:44,888 --> 00:32:05,640
+Mechanism three, strain penetration. The longitudinal bar doesn't stop straining at the top of the footing. It keeps going inside, passing its force gradually into the surrounding concrete, until it slips. A thicker bar has more force to pass, so it penetrates further. The rotation from that slip looks like extra hinge length.
+
+90
+00:32:07,922 --> 00:32:31,765
+Put the three together and you get the form of equation two point nine. The hinge length L p equals alpha one times the axial load ratio P over P c times the height H, the moment gradient part. Plus alpha two times d, the tension shift part. Plus alpha three times phi L, the bar diameter, for strain penetration. Plus a constant, alpha four.
+
+91
+00:32:32,255 --> 00:32:51,553
+Here P is the axial load on top, P c the axial capacity of the gross cross-section, d the largest cross-section dimension, and phi L the diameter of a longitudinal bar. The alphas are statistical coefficients that Ning and Li fitted in 2016 to a large number of past experiments.
+
+92
+00:32:53,522 --> 00:32:56,109
+Why do bridge piers need distributed hinges?
+
+93
+00:32:57,355 --> 00:33:20,713
+Because bridge piers are big, much bigger than building columns. In a big pier, plasticity spreads a long way up, gradually. A lumped hinge squeezes all of that into one point and misses it. A distributed hinge follows the spread. And of the two distributed options, the fibre model is the one the thesis picks, which means we now need material laws for every fibre.
+
+94
+00:33:23,588 --> 00:33:45,860
+Quick recap! Two ways to evaluate: capacity against demand, or shake directly and check. Five ways to model a hinge, from a single point to a full mesh. A hinge grows from three mechanisms. And big bridge piers want fibre hinges. Which raises the next question: how does each fibre behave? Steel first!
+
+95
+00:33:49,555 --> 00:34:07,828
+Steel and concrete are like two characters in a film. Very different personalities! Steel is the dependable one: strong in tension, stretchy, forgiving. Concrete is tough in compression but cracks the moment you pull it. And our pier needs both to cooperate. Let's start with steel.
+
+96
+00:34:10,121 --> 00:34:25,838
+Here's a pier cross-section, chopped into fibres. The outer ring is cover concrete, unconfined. The inside is the core, squeezed by the hoops, so confined. And the dots are the longitudinal bars. Each fibre needs a stress-strain law.
+
+97
+00:34:26,321 --> 00:34:42,512
+And here's the twist: both materials behave differently in compression and in tension. Steel, because a bar in compression can buckle. Concrete, because in compression it depends on the confinement from the hoops. So we need four laws. Let's go!
+
+98
+00:34:45,188 --> 00:35:03,757
+Three classic laws are widely used for steel in tension. First, Ramberg and Osgood, 1943. Strain equals the elastic part, sigma over E, plus a plastic part that grows as a power of the stress. That single smooth expression bends gracefully from elastic to plastic.
+
+99
+00:35:04,255 --> 00:35:26,468
+The exponent n sets how sharp the knee is. Small n, a lazy, rounded yield. Big n, an almost sharp corner. It's simple and fast, so it's ideal for monotonic loading, the kind you use in a pushover. The original model had no cyclic rules; those were added later, in 1967 and 1981.
+
+100
+00:35:28,755 --> 00:35:50,195
+But an earthquake doesn't pull once. It pulls, pushes, pulls, pushes. And here's something weird about steel. Pull a bar past yield, then reverse the load. It doesn't stay elastic until minus f y. It starts yielding much earlier, with a rounded curve. That's the Bauschinger effect. Why does that happen?
+
+101
+00:35:51,688 --> 00:35:54,012
+Why does steel yield early after a reversal?
+
+102
+00:35:55,255 --> 00:36:17,851
+Because yielding leaves a memory inside the metal. Plastic flow moves tiny defects, dislocations, and piles them up against grain boundaries. Those pile-ups leave back-stresses behind. When you reverse the load, the back-stresses push in the same direction as your load, so yielding starts sooner and more gently. A good cyclic law has to capture that rounding.
+
+103
+00:36:20,121 --> 00:36:50,414
+The Menegotto-Pinto model, 1973, handles this. Between two reversals, the curve runs from the reversal point, epsilon r and sigma r, towards the point where two straight lines meet: the elastic line and the hardening line. In normalised form, sigma star equals b epsilon star, plus one minus b epsilon star over one plus epsilon star to the R, all to the power one over R. b is the hardening ratio, and R controls how round the corner is.
+
+104
+00:36:50,888 --> 00:37:10,499
+Here's the magic: R shrinks as the plastic excursion xi grows, so each new loop is rounder. That's the Bauschinger effect, built in. The model also has an isotropic hardening rule, and a memory rule that keeps it numerically stable when the loading is messy. Watch a bar go through three growing cycles.
+
+105
+00:37:10,988 --> 00:37:19,674
+That's why it's so popular for reinforced concrete members under complicated histories with lots of load reversals. Like, say, an earthquake!
+
+106
+00:37:21,955 --> 00:37:45,049
+The third model, Dodd and Restrepo, 1995, goes further. It lets the unloading stiffness drop as plastic strain builds up, and it links the ultimate tensile strain to how much the bar was compressed before. Perfect for low-cycle fatigue, where a bar fails after a few big cycles. The price? Eight calibration parameters, and more computing.
+
+107
+00:37:45,521 --> 00:37:59,025
+So, pick the law for the job. Ramberg-Osgood for a quick monotonic pushover. Menegotto-Pinto for realistic cycles. Dodd-Restrepo when fatigue matters. The choice depends on how much detail you need.
+
+108
+00:38:01,021 --> 00:38:08,457
+Now look closely at all three loops. Notice anything? Here's a hint: compare the top half with the bottom half.
+
+109
+00:38:09,688 --> 00:38:28,190
+They're perfectly symmetric! Same in tension, same in compression. None of these laws knows that a bar in compression can buckle. And in a real pier, once the cover concrete spalls off, the bar has nothing holding it between the hoops, and it bends out sideways. Spooky, and important.
+
+110
+00:38:31,488 --> 00:38:47,254
+Push on a bar that's restrained only at the hoops, spaced s apart, and at some point it bows out between them. Buckling! Its stress drops, and on the next pull it has to straighten out first. So in compression the curve looks completely different from tension.
+
+111
+00:38:47,721 --> 00:39:05,512
+Classically there are two ways to include it. The explicit approach, like Papia and co-workers, or Russo, both 1988, works out the buckling stress or strain separately, from the geometry of the section, and feeds it to the analysis. So you can say exactly when the bar buckled.
+
+112
+00:39:05,988 --> 00:39:22,094
+The implicit approach builds buckling right into the cyclic curve, which becomes asymmetric. Monti and Nuti, Chang and Mander, Suda, Pantazopoulou, and Dhakal and Maekawa all went this way. It's more realistic, but there's no single number that says 'buckled here'.
+
+113
+00:39:27,388 --> 00:39:38,515
+Here's the difference on one graph. In blue, a symmetric law. In red, an implicit buckling law: after a little plateau, the compressive stress falls away as the bar bows out.
+
+114
+00:39:40,488 --> 00:39:42,025
+So which approach should we use?
+
+115
+00:39:43,255 --> 00:40:08,361
+Why choose? The explicit approach tells you when buckling happens, but its curve ignores it. The implicit approach has a realistic curve, but no clear marker. So the efficient strategy is to use both: get the buckling stress or strain from an explicit model, and use the implicit model as the law in the analysis. Keep this in mind, because buckling becomes one of the damage states later on!
+
+116
+00:40:11,255 --> 00:40:31,271
+Quick recap! Each fibre needs a law, four in total. For steel in tension: Ramberg-Osgood, Menegotto-Pinto and Dodd-Restrepo, from simple to sophisticated. And in compression, the bar can buckle, so we flag it explicitly and shape the curve implicitly. Next up, concrete, the dramatic one!
+
+117
+00:40:34,955 --> 00:40:53,940
+Concrete! Amazing in compression, and almost hopeless in tension: it cracks at roughly a tenth of its compressive strength. So surely we can ignore the tension part? Nope! That tiny bit of tension changes how stiff a pier is, and so how it moves in an earthquake. Let's see how.
+
+118
+00:40:56,621 --> 00:41:15,673
+Two widely accepted models describe concrete in tension: Hordijk, and Reinhardt, from the 1980s. Tension doesn't care about confinement, so the same law serves cover and core. Because there are so few models, the thesis adds two simple extremes to compare with: a brittle one and a linear one.
+
+119
+00:41:16,155 --> 00:41:34,215
+All four rise in a straight line to the tensile strength, with the same slope as in compression. After the peak, they part ways. Brittle: a sudden drop to zero. Linear: a straight line down to an ultimate tensile strain. Hordijk and Reinhardt: smooth, curved descents in between.
+
+120
+00:41:36,488 --> 00:41:51,626
+Does the choice matter? The thesis tests it on a real-sized pier section, two metres by two metres. I've rebuilt that check here with a fibre section: about one percent steel, a modest axial load, and each of the four tension laws.
+
+121
+00:41:52,121 --> 00:42:04,464
+Watch the moment just after cracking. Brittle: a sudden drop, as all the concrete tension vanishes at once. Linear: the most gradual. Hordijk and Reinhardt fall in between the two extremes.
+
+122
+00:42:06,455 --> 00:42:10,470
+Concrete really does crack suddenly. So why not the brittle law?
+
+123
+00:42:11,688 --> 00:42:37,261
+Great question. A crack is sudden, at the micro level, for a tiny piece of concrete. But a fibre in a pier section is big. It holds several cracks and the concrete in between. And between the cracks, the bond with the steel still lets the concrete carry some tension. That's called tension stiffening. So a big fibre needs a spatially averaged law, mean stress against mean strain.
+
+124
+00:42:38,355 --> 00:43:12,118
+That's the idea of control volume, from Maekawa and co-workers: micro, meso and macro levels. Our fibres are macro. The brittle law would only work with tiny fibres, far too expensive for a pier. The linear law misses tension stiffening after cracking, so it's unrealistic. Hordijk and Reinhardt both capture it. And against tests by Carreira and Chu, and by Espion and Halleux, on five columns with one-third of a percent up to 1.68 percent steel, Reinhardt does slightly better. Winner: Reinhardt!
+
+125
+00:43:14,788 --> 00:43:35,226
+Now the big one, compression. The Hognestad model, 1951, was the first widely accepted law. A parabola up to the peak strength at strain epsilon zero, then a straight line down to 85 percent of the peak at an ultimate strain of 0.0038. Simple, and great for design.
+
+126
+00:43:35,721 --> 00:43:47,980
+Kent and Park, 1971, keep the same rising parabola, but give an empirical expression for the strain at 50 percent of the peak on the way down. It's calibrated up to M60.
+
+127
+00:43:48,455 --> 00:44:05,884
+And Carreira and Chu, 1985, based on Popovics, use one single expression for the whole curve, with a shape factor beta. Validated from M10 to M70! It has no ultimate strain of its own, so the thesis borrows the Kent-Park value to end it.
+
+128
+00:44:09,155 --> 00:44:22,961
+Here are five grades with Carreira-Chu. Look at the peaks: as the grade goes up, the strain at the peak moves to the right. Stronger unconfined concrete peaks a little later. Remember that, because a plot twist is coming.
+
+129
+00:44:25,255 --> 00:44:50,732
+Quick history. Back in 1906, Considère noticed that concrete columns wrapped in transverse steel are stronger. Richart and colleagues measured it in 1928 and 1929. By the mid-twentieth century, people saw that good hoops also give much more rotation capacity, and that shaped earthquake design. So everyone wanted a law for confined concrete.
+
+130
+00:44:51,221 --> 00:45:11,699
+Here's the mechanism. Squeeze concrete along the pier, and it wants to bulge sideways. That's the Poisson effect, and near crushing it grows dramatically. The hoops resist the bulge, so they push back with a lateral pressure. And concrete squeezed from the sides can carry much more stress, and strain much further before it crushes!
+
+131
+00:45:12,188 --> 00:45:22,175
+One catch: between the ties, the pressure arches inwards, so the concrete near the middle of each side is less confined. That's why the tying arrangement matters so much.
+
+132
+00:45:24,455 --> 00:45:43,719
+Researchers found six factors that control confinement: a, the concrete strength. b, the amount and layout of longitudinal steel. c, the amount, spacing and tying of the hoops. d, the size and shape of the confined core. e, the strain rate and strain gradient. And f, the axial load.
+
+133
+00:45:44,188 --> 00:46:17,911
+Among many models, five are well validated. Park, Priestley and Gill: Kent-Park with a confinement factor, square columns only. Sheikh and Uzumeri: parabola, flat plateau, then a straight drop, and it considers axial load. Mander, Priestley and Park: built on Popovics, with a mechanics-based confining pressure, valid for circular, square and rectangular sections, cyclic loading and different strain rates. Kappos: adjusts for the tying arrangement. And Saatcioglu and Razvi: mechanics-based too, but with no ultimate strain.

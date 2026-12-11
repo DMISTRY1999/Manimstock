@@ -1,0 +1,507 @@
+1
+00:00:00,000 --> 00:00:22,311
+Welcome to Chapter Two! Here's a question to chew on. Suppose tomorrow you had to design a bridge pier that must survive an earthquake nobody has seen yet. Where would you even start? By the end of this chapter, you'll know. This is the review of literature, the longest and broadest chapter, and it's where we build almost every tool the rest of the thesis uses.
+
+2
+00:00:22,800 --> 00:00:44,471
+The chapter opens with a quote from Socrates: the only true wisdom is in knowing you know nothing. It is a reminder that true learning begins with recognising the limits of existing knowledge. A literature review is exactly that: a careful map of what is known, and an honest list of where the gaps remain. Those gaps then become the objectives of the study.
+
+3
+00:00:46,766 --> 00:01:02,554
+Here's what you'll be able to do by the end of this lecture. Seven things. Some are history, some are hazard, some are modelling, and the last few are the maths of risk. Take a second to read them, because each one is a tool we'll use again in Chapters Three to Five.
+
+4
+00:01:05,500 --> 00:01:24,379
+Section two point zero, the overview. The understanding that an earthquake imposes displacement on a structure, which we built carefully in Chapter One, led to design methods that make sure the structure has enough displacement capacity. And that, the thesis says, requires a closed-loop design procedure with five steps.
+
+5
+00:01:24,866 --> 00:01:34,235
+Step one, earthquake hazard assessment: characterise the potential, expected earthquake intensities at the site. These intensities are what we design for.
+
+6
+00:01:34,733 --> 00:01:44,096
+Step two, linear structural analysis: with those intensities, estimate the design demands on each member, the moments and shears, so the design can begin.
+
+7
+00:01:44,566 --> 00:01:53,178
+Step three, design and detailing: give each member enough capacity against the demands from the linear analysis, and detail its reinforcement.
+
+8
+00:01:53,666 --> 00:02:05,954
+Step four, nonlinear structural analysis: now check honestly. Analyse the designed structure with its real nonlinear behaviour, under the expected intensity of shaking, and evaluate its performance.
+
+9
+00:02:06,433 --> 00:02:13,670
+Step five: revise the design and detailing of the members, until the overall performance satisfies the performance objectives.
+
+10
+00:02:14,166 --> 00:02:20,272
+And then, the loop closes. Revision sends us back to design and detailing, and we go around again.
+
+11
+00:02:22,266 --> 00:02:25,588
+Why can't one pass of linear analysis and design be enough?
+
+12
+00:02:26,833 --> 00:02:59,164
+Because the linear analysis assumes the structure remains elastic, and we have just decided, in Chapter One, to let it be damaged. The moment it yields, the linear numbers stop describing reality. Only a nonlinear analysis can tell us how the designed structure really behaves. And if that behaviour is not good enough, the design must change, which means another pass. That is why the procedure is a loop. Remember this loop: Chapter Five of the thesis is about making it converge in as few turns as possible.
+
+13
+00:03:02,033 --> 00:03:24,181
+Here is the plan. We start with how earthquake-resistant design itself has evolved. Then the lessons learnt from bridges that failed in past earthquakes. Then the bridge design Standards of six countries. Then the three big technical pillars: hazard, structural performance, and risk. And finally the gaps, the objectives and the scope of the thesis.
+
+14
+00:03:24,666 --> 00:03:41,102
+One small naming note. Documents for design go by many names: design standards, codes of practice, design specifications, manuals, guidelines. For readability, the thesis calls all of them a Standard, with a capital S. We will do the same.
+
+15
+00:03:44,800 --> 00:04:05,792
+Section two point one. Imagine you could order the perfect earthquake-proof structure from a catalogue. What would the spec sheet say? Strong? Sure. But strong alone isn't enough, and by the end of this section you'll see why. The thesis's answer, in Figure two point one, is a list of at least seven attributes.
+
+16
+00:04:09,066 --> 00:04:26,594
+Good configuration. At least a minimum initial lateral stiffness. At least a minimum lateral strength. Adequate lateral deformability. Sufficient ductility. A preferable collapse mechanism. And a minimum required energy dissipation capacity.
+
+17
+00:04:27,066 --> 00:04:48,777
+Where did this list come from? From reconnaissance after past earthquakes: engineers visiting damaged structures and asking why one survived and another did not. Each attribute turned out to play a critical role in the overall earthquake-resistant capacity. Let us see each one on a force-displacement graph, because that graph is where five of them live.
+
+18
+00:04:54,066 --> 00:05:07,944
+Stiffness is the initial slope of the curve: how much force it takes to push the structure by a unit displacement while it is still elastic. Too little stiffness, and even small earthquakes and everyday loads cause large, uncomfortable movements.
+
+19
+00:05:08,433 --> 00:05:17,617
+Strength is the height of the curve: the largest lateral force the structure can resist. Too little strength, and the structure starts yielding under modest shaking.
+
+20
+00:05:18,100 --> 00:05:32,619
+Deformability is how far the curve reaches to the right: the largest lateral displacement the structure can sustain before it can no longer carry its loads. Since an earthquake imposes displacement, this attribute is the one that decides survival.
+
+21
+00:05:33,100 --> 00:05:56,010
+Ductility is not the same as deformability. Ductility is a ratio: the ultimate displacement divided by the yield displacement, mu equals delta u over delta y. It measures how far the structure can go beyond yielding, in units of its own yield displacement. A very flexible but brittle structure can have large deformability and tiny ductility.
+
+22
+00:05:59,300 --> 00:06:11,431
+Now cycle the structure back and forth, as an earthquake does. Once it yields, the force on the way back does not retrace the path on the way out. The curve makes a loop, called a hysteresis loop.
+
+23
+00:06:11,900 --> 00:06:30,663
+The area inside each loop is energy: the work done on the structure that is not given back. It is turned into heat, cracking, crushing and yielding. Add up all the loops and you get the hysteretic energy dissipated. The more energy a structure can dissipate without collapsing, the more earthquake it can absorb.
+
+24
+00:06:32,633 --> 00:06:35,906
+Why is dissipating energy good, if it means damage?
+
+25
+00:06:37,133 --> 00:07:01,374
+Because the earthquake keeps feeding energy into the structure while it shakes. Energy that is not dissipated stays in the structure as motion, which means larger and larger swings. Controlled yielding, in places we choose, converts that energy into heat. So the aim is not to avoid all damage, but to make the damage happen in the right places, and to make it dissipate a lot of energy before anything breaks.
+
+26
+00:07:05,266 --> 00:07:30,887
+A collapse mechanism is the pattern of plastic hinges that finally turns the structure into a mechanism. Compare two frames. On the left, hinges form only at the top and bottom of the ground-storey columns. All the sway concentrates in one storey, and very little energy is dissipated before collapse. On the right, hinges form at the beam ends and only at the column bases. The whole height participates.
+
+27
+00:07:31,366 --> 00:07:52,296
+The thesis defines it precisely: a collapse mechanism is preferable only when it maximises the lateral deformability and the energy dissipation capacity, without changing other design parameters. For a single-column bridge, there is essentially one choice: a flexural plastic hinge at the base of the pier, and everything else stays elastic.
+
+28
+00:07:54,566 --> 00:08:06,222
+Good configuration means simple structural geometry, a suitable structural system, direct load paths and adequate redundancy. It cannot be computed; it must be chosen at the start.
+
+29
+00:08:06,700 --> 00:08:38,467
+So the seven split into two groups. Configuration and collapse mechanism are not numbers. The other five are quantifiable, and can enter the design calculations. The thesis concludes: start with a good configuration, include all the quantifiable attributes in the calculations, along with the free-body diagram of the preferable collapse mechanism, and you can expect an ideal design. Keep these seven in mind, because the history of design methods we look at next is the story of adding them, one by one.
+
+30
+00:08:40,766 --> 00:08:53,831
+Quick recap. Seven attributes make an ideal earthquake-resistant structure. Strength alone isn't enough: it has to deform, stay ductile, collapse in the mechanism we choose, and soak up energy.
+
+31
+00:08:57,500 --> 00:09:17,596
+Engineers didn't get earthquake design right the first time. Not even close. Almost every big earthquake exposed a blind spot, and the next design approach was the fix. So let's time travel. Each new approach answered the failures of the previous one, and each added one more of our seven attributes into the calculation.
+
+32
+00:09:22,866 --> 00:09:25,012
+Here is the timeline we will walk along.
+
+33
+00:09:26,500 --> 00:09:49,118
+In the early twentieth century, structures were designed to resist earthquakes elastically, without damage. The design relied only on the initial lateral stiffness to resist the lateral forces, so it is called stiffness-based design. It produced stocky members: stiff, and inherently strong structures. But they were expensive, because of the large amount of material.
+
+34
+00:09:51,600 --> 00:10:26,752
+The response was strength-based design, later called force-based design. Structures were designed for a specified minimum lateral force, much lower than the elastic force they would feel if they stayed elastic. Now two parameters entered the design: initial stiffness and minimum lateral strength. And the philosophy changed. Damage to structural and non-structural components became acceptable during strong shaking, as long as collapse was prevented. This is the damage-permitted-no-collapse philosophy we met in Chapter One, which made structures much more economical.
+
+35
+00:10:29,233 --> 00:10:40,073
+But in the middle to late twentieth century, several structures collapsed in strong earthquakes, and the cause was brittle failure of structural elements. Look at what can go wrong in a force-based pier.
+
+36
+00:10:40,566 --> 00:11:00,059
+If the pier's flexural strength is higher than its shear strength, then before the pier can form a ductile flexural hinge, it fails in shear: diagonal cracks, sudden loss of strength, no warning. All the deformability and ductility we were counting on never shows up. Capacity design was invented to make this impossible.
+
+37
+00:11:01,533 --> 00:11:40,845
+Capacity design has two ideas. The first is called intra-member strength hierarchy, meaning a hierarchy of strengths inside one member. Suppose the pier forms its flexural hinge at the base. The largest moment that hinge can really develop is its overstrength moment, M o: the nominal moment capacity M n times an overstrength factor phi o, which accounts for steel being stronger than specified and for strain hardening. For a cantilever pier of height H, the shear that comes with that moment is M o over H. So we design the shear capacity to be at least this overstrength-based shear demand. Then shear can never fail first.
+
+38
+00:11:42,833 --> 00:11:46,633
+Why use the overstrength moment, not the moment from the analysis?
+
+39
+00:11:47,866 --> 00:12:17,664
+Because the force from the analysis was deliberately reduced, by the response reduction factor R. It does not describe what actually happens. When the earthquake comes, the hinge will develop its real flexural capacity, and a bit more, because real steel is stronger than specified and hardens as it strains. That real moment is what drives the real shear. And since shear failure is brittle, giving no warning, we design against the true maximum shear, not the reduced one.
+
+40
+00:12:19,733 --> 00:12:48,431
+The second idea is inter-member strength hierarchy, a hierarchy between members. Proportion the flexural capacities of adjoining members, for example the pier and the foundation, so that damage can occur only in the members and locations we anticipate. In our bridge: the foundation, the bearings and the deck are made stronger than the overstrength of the pier, so the hinge can only form in the pier. This is the rule we saw at the end of Chapter One, now with its proper name.
+
+41
+00:12:50,900 --> 00:13:17,323
+In the last decade of the twentieth century came displacement-based design. Since earthquakes impose displacement, why not start from displacement? This approach determines the design lateral force from the expected displacement capacity, or from related quantities such as the plastic rotation capacity of the critical elements. Deformability now enters the calculation quantitatively, along with stiffness and strength.
+
+42
+00:13:17,800 --> 00:13:56,213
+Here is one well-known version, Priestley's direct displacement-based design, as background. Choose the target displacement the structure can safely reach. From the ductility at that displacement, estimate an equivalent viscous damping. Read the effective period that produces this displacement from a damped displacement spectrum. Convert the period to an effective stiffness, K eff equals four pi squared m over T eff squared. And the design base shear is simply K eff times the target displacement. Notice the logic runs backwards compared with force-based design: displacement first, force last.
+
+43
+00:13:56,700 --> 00:14:16,875
+The primary goals are to limit plastic deformations in the structural elements to acceptable levels, and to guarantee enough global displacement capacity for the displacement demands of the earthquake. Recent studies even bring the desirable collapse mechanism into the calculation, through what is called the theory of plastic mechanism control.
+
+44
+00:14:19,366 --> 00:14:57,552
+And looking ahead, energy-based design. Here the design force comes from the energy dissipation capacity of the structure. As background, here is the energy balance behind it: the energy the earthquake puts in, E I, is shared between kinetic energy, energy dissipated by viscous damping, recoverable elastic strain energy, and hysteretic energy dissipated by yielding. Energy-based design aims to ensure the anticipated inelastic behaviour, to limit the energy demand in critical elements to safe thresholds, and to make sure the structure has enough deformability and a minimum energy dissipation capacity.
+
+45
+00:14:59,033 --> 00:15:09,763
+Each stage in this evolution added one more attribute, to improve safety under strong shaking. Stiffness, then strength, then hierarchy, then deformability, and now energy.
+
+46
+00:15:12,033 --> 00:15:23,405
+Quick recap. From stiffness, to force, to capacity design, where we choose where the damage goes, to displacement, and now energy. Every step added one more attribute.
+
+47
+00:15:27,100 --> 00:15:39,786
+Design approaches evolved, and so did the philosophy behind them. We already accept that a bridge may be damaged in a big earthquake, as long as it doesn't collapse. But that raises two very awkward questions.
+
+48
+00:15:41,066 --> 00:15:49,578
+If damage is permitted, what is the acceptable level of it? And, is it the same for all structures, and for all categories of a structure?
+
+49
+00:15:51,066 --> 00:16:14,487
+The refined philosophy that emerged in the nineteen nineties expects a normal structure to resist frequent, minor shaking without any damage to structural or non-structural elements. Occasional, moderate shaking without significant damage to structural elements, but with some damage to non-structural ones. And rare, major shaking with damage to structural elements, but no collapse.
+
+50
+00:16:14,966 --> 00:16:20,680
+This is now widely known as performance-based earthquake-resistant design, P B E q R D.
+
+51
+00:16:22,666 --> 00:16:26,038
+Does 'performance-based' mean performance is a number in the design?
+
+52
+00:16:27,266 --> 00:16:54,467
+No, and the thesis makes this point in a footnote. The term performance-based does not mean that performance is used as a quantity in the design calculations, the way stiffness is in stiffness-based design, or displacement in displacement-based design. The design approaches are still the ones we just saw. What changes is that the target values of the five quantifiable attributes can now be modified, depending on a specific performance objective.
+
+53
+00:16:57,766 --> 00:17:14,185
+Section two point one point one fixes three terms, because the literature uses them in contradictory ways. A performance definition, also called a performance measure, is a metric: the thing we measure performance by. Damage, downtime, economic loss, fatalities.
+
+54
+00:17:14,666 --> 00:17:29,429
+A performance level is a technical threshold that must not be exceeded. The states of damage, slight, moderate, extensive, are performance levels. So is the time needed to retrofit: one to three days, four to ten, ten to thirty.
+
+55
+00:17:29,900 --> 00:17:40,949
+And a performance objective is a philosophical target: for example, slight damage in a bridge under a moderate-level earthquake. It ties a performance level to a level of earthquake intensity.
+
+56
+00:17:43,233 --> 00:18:03,210
+Table two point one makes this concrete. The performance definition is economic loss, in rupees, with four performance levels across the top: under one lakh, one to ten lakh, ten lakh to one crore, and above one crore. Down the side, six qualitative levels of earthquake intensity, from negligible to extreme.
+
+57
+00:18:03,700 --> 00:18:19,064
+Now the objectives. For a Normal bridge: negligible shaking may cause less than a lakh of loss. Minor shaking, up to ten lakh. Moderate shaking, up to a crore. And major shaking may cause more. A diagonal.
+
+58
+00:18:19,533 --> 00:18:30,410
+For an Important bridge, the same diagonal shifted down by one row. It must keep losses under a lakh even in minor shaking, and only in severe shaking may the loss exceed a crore.
+
+59
+00:18:30,900 --> 00:18:40,310
+And for a Critical bridge, shifted down once more. Losses stay under a lakh up to moderate shaking, and only extreme shaking may cause the largest loss.
+
+60
+00:18:40,800 --> 00:18:49,846
+The whole table is the set of performance objectives. The more important the bridge, the rarer the earthquake must be before a given level of loss is accepted.
+
+61
+00:18:52,133 --> 00:19:22,708
+Different Standards use these words differently, and sometimes in opposite ways. Table two point two lines them up. Look at the last row: Canada calls the technical threshold a performance criterion and the target a performance level, the exact reverse of this thesis. And the United States' AASHTO calls the threshold a performance objective. So whenever you read a Standard, translate its words into the thesis convention: performance level for the threshold, performance objective for the target.
+
+62
+00:19:25,000 --> 00:19:46,690
+Soon after this philosophy was born, it was understood that separating earthquakes into frequent, occasional and rare, quantitatively, needs probabilistic tools, because of the high uncertainty involved. But practical design needs simple procedures, free from probability. So from the beginning of the twenty-first century, research focused on three things.
+
+63
+00:19:47,166 --> 00:20:17,825
+These three pieces combine into probabilistic performance-based design, also called risk-based earthquake-resistant design. That is the path of this thesis, and the thesis notes that descriptive risk-based design procedures are not well explored for bridges with single-column piers. Meanwhile, the Standards took a simpler path: deterministic performance-based design, with simplified quantitative checks and prescriptive provisions. Sections two point three to two point six will look at each piece in detail.
+
+64
+00:20:19,900 --> 00:20:29,658
+Check your understanding. Performance-based design comes in two flavours. What is its probabilistic form called, and which flavour do the Standards actually use?
+
+65
+00:20:34,000 --> 00:20:42,077
+The probabilistic form is risk-based design, and that's the road this thesis takes. The Standards keep to the simpler, deterministic form.
+
+66
+00:20:44,700 --> 00:21:02,459
+Quick recap. Performance-based design asks how much damage is acceptable, and for which bridge. Its probabilistic form is risk-based design, the path of this thesis, while Standards take the simpler deterministic path. Next up: what real earthquakes did to real bridges.
+
+67
+00:21:06,133 --> 00:21:36,974
+Section two point two, and fair warning: this one has some dramatic footage, at least in our drawings. Every rule in a bridge design Standard has a story behind it, and usually that story is a bridge that failed. This section reviews the key failures of bridges and bridge components in past earthquakes, limited to the kind of bridge this thesis studies. These lessons became the basic design and detailing checks that were added, one by one, to bridge Standards worldwide, whatever design method is used.
+
+68
+00:21:40,266 --> 00:22:02,272
+The failures are grouped by the component that failed: the superstructure, the bearings, the substructure, the foundation, and the soil itself. We go from the top of the bridge down to the ground. Real photographs of these failures are in the thesis, in Figures two point two to two point twelve; here we rebuild each one as a simple animation, so we can see why it happened.
+
+69
+00:22:04,966 --> 00:22:33,728
+The superstructure is the component that carries the traffic, so damage to it is always avoided; it is designed to stay essentially elastic. In rare cases it is deliberately made the weak link, when repairing the substructure would be much harder and the traffic is light. A simply-supported deck does not even feel moments from the sway of the piers, so it has no reason to be damaged in bending. But it can still fail, by falling off its supports. There are three ways.
+
+70
+00:22:35,999 --> 00:22:52,493
+Picture two neighbouring parts of a bridge that vibrate as separate units along the length of the bridge: one on short, stiff piers, one on tall, flexible piers. Their fundamental natural periods are different. Here, nought point nine seconds and one point five five seconds.
+
+71
+00:22:52,966 --> 00:23:12,377
+When the ground shakes, the two units do not move together. Sometimes they swing the same way, in phase, and sometimes in opposite directions, out of phase. Watch the number on top: the relative displacement between the two units keeps changing, and out of phase it is largest, close to the sum of both movements.
+
+72
+00:23:12,866 --> 00:23:37,942
+Now, a deck resting on a narrow seat has only a few centimetres of support. If the out-of-phase relative displacement is larger than the seat, the deck slides off and falls. That is what happened to the Nishinomiya-ko bridge in the nineteen ninety-five Kobe earthquake, in Figure two point two. So an adequate seat width is a simple but essential check to keep the massive superstructure from unseating along the bridge.
+
+73
+00:23:39,933 --> 00:23:43,480
+Why does the out-of-phase case govern, not the in-phase case?
+
+74
+00:23:44,699 --> 00:24:07,537
+Because in phase, both units move the same way, so the distance between them hardly changes. Out of phase, one moves left while the other moves right, and the gap changes by the sum of the two displacements. With different periods, the two units keep drifting in and out of step, so out-of-phase moments are guaranteed to happen during long shaking. The seat must survive the worst of them.
+
+75
+00:24:10,433 --> 00:24:27,237
+The same thing can happen across the bridge. Here is a plan view, looking down on a pier cap with two deck ends sitting on it. If the two vibration units have different periods in the transverse direction, the same asynchronous vibration occurs, and a deck can slide sideways off the cap.
+
+76
+00:24:28,733 --> 00:24:50,040
+The cure: lateral restrainers on both sides of the superstructure, cast monolithically with the pier cap or the abutment, sometimes called shear keys. Now the deck can move only a little sideways before the restrainer stops it. A bridge on Route five in the twenty ten Chile earthquake lost its deck in exactly this transverse way, in Figure two point three.
+
+77
+00:24:52,333 --> 00:25:11,269
+Third: pounding. With asynchronous vibration, and especially with skew spans, adjacent spans can hit each other. Each impact damages the deck ends, and the hammering can push a span off its seat. The Puente Los Echevers bridge, in the twenty ten Chile earthquake, collapsed this way, in Figure two point four.
+
+78
+00:25:11,766 --> 00:25:31,081
+This again highlights the first of our seven attributes: good configuration, with straight spans rather than skew ones, and similar natural periods for adjacent units. When the configuration is bound to be complex, earthquake protection devices can be used. For example, shock transmission units, S T U s.
+
+79
+00:25:33,066 --> 00:25:37,155
+How can a Shock Transmission Unit allow movement and also lock the spans?
+
+80
+00:25:38,399 --> 00:26:06,972
+It works like a car seat-belt, or a syringe with a tiny hole. A slow movement, like thermal expansion over a day, lets the fluid inside flow through the small opening, so the device offers almost no resistance and the deck breathes freely. A sudden movement, like an earthquake, tries to push the fluid faster than it can flow, so the device locks. The adjacent spans are then tied together and vibrate as a single unit, which completely removes the chance of pounding.
+
+81
+00:26:10,266 --> 00:26:37,832
+Section two point two point two, bearings. Under daily loads, bearings let the superstructure breathe, expanding and contracting, while passing its forces down to the substructure. In strong shaking, bearings cannot transfer the huge inertia forces, so separate longitudinal and lateral restrainers do that job, and also stop unseating. But under mild to moderate shaking, bearings are sometimes designed to pass the inertia force on, without damage.
+
+82
+00:26:38,299 --> 00:27:06,747
+That is only possible if the bearing is properly anchored, to both the superstructure and the substructure. Without anchors, friction alone holds the bearing. When the inertia force exceeds friction, the bearing walks out from under the deck, and the deck can unseat even in moderate shaking. In the two thousand and one Bhuj earthquake in Gujarat, the Surajbadi bridge showed exactly this: unanchored bearings displaced, and the unrestrained deck was damaged, in Figure two point five.
+
+83
+00:27:08,233 --> 00:27:14,573
+With anchor bolts into the deck above and the pier cap below, the force has a path, and the bearing stays put.
+
+84
+00:27:16,866 --> 00:27:34,853
+Quick recap. The deck should stay elastic. Give it enough seat so it can't fall off, and lateral restrainers so it can't slide off sideways. Shock transmission units lock the spans together only when it shakes, so they don't pound. And anchor the bearings, so the force has a path.
+
+85
+00:27:38,533 --> 00:28:08,702
+Section two point two point three, the substructure, and this is the star of the whole thesis: the pier. Here's the twist. Of all the components, the substructure is the one we deliberately design to take most of the damage in strong shaking. But the mode and the severity of that damage must be anticipated in the design. The preferred mode is a flexural hinge at the base of the pier when the deck sits on bearings, and at both the base and the top when the deck is built integrally with the pier.
+
+86
+00:28:12,999 --> 00:28:44,275
+Why two different answers? Look at the moment diagram under a sideways force at the top. A pier on bearings is a cantilever: the moment is zero at the top, where the bearing cannot hold a moment, and largest at the base. A pier built into the deck is restrained at both ends, so it bends in double curvature, with large moments at both ends. Hinges form where moments are largest. Getting that hinge, and only that hinge, needs four basic detailing checks. Each one was learnt from a collapse.
+
+87
+00:28:46,566 --> 00:29:03,280
+Lesson one: curtail the longitudinal bars at proper locations. Designers often stop some of the longitudinal bars partway up a pier, because the moment from the analysis drops off with height. In the Hanshin expressway in Kobe, nineteen ninety-five, bars were cut off too early.
+
+88
+00:29:03,766 --> 00:29:21,545
+Here is the moment demand along the height, a triangle, and the moment capacity of the section, which drops in a step where the bars stop. The step sits very close to the demand line. Remember, the hinge at the base will develop its overstrength, so the real demand line is steeper and higher than the design one.
+
+89
+00:29:21,866 --> 00:29:50,396
+When the real demand line crosses the reduced capacity just above the cut-off, a plastic hinge forms at mid-height. And at mid-height the transverse reinforcement was never designed for a hinge: there is not enough confinement to survive it. The piers of the Hanshin expressway failed at mid-height and the whole viaduct toppled, Figure two point six. So: curtail bars only where even the overstrength demand stays below the reduced capacity, so the hinge forms where we want it.
+
+90
+00:29:52,666 --> 00:30:11,429
+Lesson two: give the longitudinal bars an adequate development length into the footing. A bridge pier on the Route two ten, Route five separation collapsed in the nineteen seventy-one San Fernando earthquake, Figure two point seven. Its bars went straight into the pile cap, with no bend, and not deep enough.
+
+91
+00:30:13,399 --> 00:30:15,358
+Why does a bar need a 'development length'?
+
+92
+00:30:16,599 --> 00:30:46,561
+A bar holds on to concrete only through bond, the grip along its surface. The force a bar can pass to the concrete equals the bond stress, times the bar's perimeter, times the embedded length. For the bar to reach its full yield force, f y times its area, that length must be long enough: L d equals f y times the bar diameter, over four times the design bond stress. With too short a length, the concrete lets go before the steel yields, and the bar simply slides out.
+
+93
+00:30:47,633 --> 00:31:00,715
+Without enough length or a bend, the strong shaking pulled the bars smoothly out of the cap, and the pier lost its connection to the ground. With a ninety degree bend and the full development length, the bar yields long before it can pull out.
+
+94
+00:31:02,999 --> 00:31:22,726
+Lesson three: provide enough transverse reinforcement, the ties or hoops, along the whole height of the pier. Piers with enough longitudinal steel, properly detailed, still failed in brittle shear because their ties were too far apart, as on the I ten freeway in the nineteen ninety-four Northridge earthquake, Figure two point eight.
+
+95
+00:31:24,199 --> 00:31:55,233
+Why do ties matter so much? As background: the shear capacity of a reinforced concrete section, V n, is the contribution of the concrete, V c, plus the contribution of the ties, V s. V s equals the tie area times its yield strength times the effective depth, divided by the spacing s. Each tie crossing a diagonal crack holds it closed. Wide spacing means fewer ties cross each crack, so the shear capacity is small, and the pier fails in shear before it can bend.
+
+96
+00:31:55,733 --> 00:32:12,506
+And here is the worst part. After the shear failure, the piers often collapsed under the gravity load alone, as at the I one eighteen Mission Gothic undercrossing. That is why shear failure was recognised, already in the nineteen seventies, as an undesirable mode of damage.
+
+97
+00:32:14,799 --> 00:32:31,773
+Lesson four is subtler. Some piers had enough ties, spaced uniformly along the height, and they still failed in shear, right inside the plastic hinge region, as in a bridge in the nineteen seventy-one San Fernando earthquake, Figure two point nine. Why there?
+
+98
+00:32:32,266 --> 00:33:05,253
+Two reasons, and both get worse as the hinge works harder. First, a higher shear demand: the hinge develops its overstrength moment, larger than the design moment, and the shear rises with it. Second, a lower shear capacity: in the hinge, wide flexural cracks open and close with every cycle, and the rough faces of the cracks get ground smooth. The concrete's shear contribution relies on those faces locking together, called aggregate interlock, and it fades with ductility. The two curves cross, and the hinge fails in shear.
+
+99
+00:33:05,733 --> 00:33:22,836
+The fix is closely spaced transverse reinforcement in the plastic hinge region, designed for the overstrength shear with a reduced concrete contribution. This is ductile detailing, and these observations, together, led to capacity design and the intra-member strength hierarchy we met earlier.
+
+100
+00:33:26,133 --> 00:33:45,637
+If a pier is designed with all these checks, the preferred mode really happens. A pier of the Ruffner Avenue overcrossing in the Northridge earthquake formed a flexural hinge at its base: cover concrete spalled, but the core stayed confined, the bars held, and the pier stood, Figure two point ten. Damage, but no collapse.
+
+101
+00:33:48,333 --> 00:34:12,345
+Section two point two point four, foundations. Foundations are designed to pass all the forces to the soil without being damaged. The main reason is access: after an earthquake, it is very difficult to reach a damaged foundation to repair it. Open foundations on competent soil, and well foundations on soft soil, have generally performed well. Pile foundations have not always.
+
+102
+00:34:12,666 --> 00:34:40,913
+In the nineteen ninety-five Kobe earthquake, pile heads, just below the pile cap, were severely damaged, Figure two point eleven. Some piles had their bars pulled out of the cap, because the development length was too short. Others had enough bars, formed plastic hinges at the head, and then failed in shear, because there were too few ties in that hinge region. These are exactly the same failure modes as in piers. So piles need the same design and detailing checks.
+
+103
+00:34:43,599 --> 00:35:11,243
+Section two point two point five, the soil. The most severe soil-related bridge failures are caused by liquefaction. The Showa bridge in the nineteen sixty-four Niigata earthquake, and the Lo Gallardo bridge in the nineteen eighty-five Chile earthquake, both collapsed because the soil liquefied, the foundations and piers settled by different amounts, and the spans fell, Figure two point twelve. What is liquefaction? Let us build it from scratch.
+
+104
+00:35:12,733 --> 00:35:40,632
+A saturated loose sand is a skeleton of grains with water in the gaps. The weight above, the total stress sigma, is shared between the water pressure u and the grain-to-grain contact stress, called the effective stress, sigma dash, equal to sigma minus u. And here is the key: sand has no glue. Its shear strength comes only from friction between grains, tau f equals sigma dash times tan phi dash. No effective stress, no strength.
+
+105
+00:35:41,099 --> 00:36:05,130
+Now shake it. Loose grains want to pack down into the gaps. But the shaking is fast, and the water cannot escape in time. So the load shifts from the grains to the water: u rises, and sigma dash falls. If u rises until it equals sigma, the effective stress is zero, the shear strength is zero, and the sand behaves like a heavy liquid. That is liquefaction.
+
+106
+00:36:08,399 --> 00:36:36,074
+On liquefied soil, foundations lose support and sink, tilt and slide, each by a different amount. The spans lose their seats and fall. Beyond liquefaction, local loss of bearing capacity has also brought bridges down. The lesson: investigate the local site conditions, including the liquefaction potential, before designing a bridge. Keep this in mind, because this thesis assumes hard rock, so soil failures are outside its scope.
+
+107
+00:36:39,166 --> 00:36:47,495
+Quick check. In a strong earthquake, where do we want a single-column pier to take its damage? Four options on the screen.
+
+108
+00:36:51,833 --> 00:37:02,503
+Option b, a ductile flexural hinge. Shear failure is sudden and brittle. Foundations are never meant to be damaged. And the bearings are what keep the deck on the pier.
+
+109
+00:37:05,133 --> 00:37:25,010
+Quick recap. The pier should take the damage as a ductile bending hinge, never a brittle shear failure, and good detailing makes that happen: bars curtailed and developed properly, and enough ties, especially in the hinge. Foundations must stay undamaged. And soil failures are real, but this thesis sits on hard rock.
+
+110
+00:37:28,700 --> 00:37:45,843
+Section two point three. Six countries, six rule books, one question: how safe is safe enough? Spoiler: they don't all agree, and the way they disagree is exactly why this thesis exists. Let's see how the bridge design Standards put all these ideas into practice.
+
+111
+00:37:48,133 --> 00:38:14,170
+Table two point three lists them. India, with IRC, RDSO and the Bureau of Indian Standards. Europe, with the Eurocodes from CEN. The United States, with AASHTO and California's CALTRANS. Japan, with the Japan Road Association. New Zealand, with NZTA and NZS. And Canada, with CSA. The thesis refers to each by the name of its publishing organisation.
+
+112
+00:38:16,466 --> 00:38:44,121
+To estimate the earthquake demand, every Standard prescribes four basic elements: earthquake zones or contours, return periods, soil classification, and design response spectra. Hazard assessment provides the numbers. Countries use different hazard assessment techniques, but represent these four elements in much the same way. And all six Standards are built on the concept of uniform hazard, which we will define properly in section two point four point two.
+
+113
+00:38:47,400 --> 00:39:19,370
+All the Standards today use damage, directly or indirectly, as the basis of their performance levels. But they measure it at different levels. At the material level, as a strain in a fibre of steel or concrete. At the section level, as curvature. At the member level, as rotation of the hinge. And at the structure level, as displacement at the top. These four are linked: strain builds curvature, curvature over the hinge length gives rotation, and rotation times the height gives displacement.
+
+114
+00:39:21,666 --> 00:39:58,406
+Table two point four says at which earthquake intensities each Standard's performance levels must be achieved. India, and AASHTO in the United States, set only a displacement-based no-collapse check, at a single level, the maximum considered earthquake in India and a one thousand year return period in AASHTO. CALTRANS checks displacement ductility at two levels. JRA, rotation ductility at two levels. CEN, NZS and NZTA work like CALTRANS, but at three levels. Only Canada's CSA measures damage by material strain, at three levels.
+
+115
+00:39:58,900 --> 00:40:21,844
+Now, by current convention, the distinguishing feature of performance-based design is setting multiple performance objectives at multiple levels of intensity. So the thesis concludes that the current versions of the Indian Standards and AASHTO do not follow conventional performance-based design. Notice what that means for India in particular: a single, deterministic check.
+
+116
+00:40:24,133 --> 00:41:22,918
+Table two point five collects the rules for the nonlinear analysis that checks performance. The Indian Standards have no such provisions. CEN and CSA let you choose between nonlinear static analysis, N S A, and nonlinear response history analysis, N R H A, depending on how critical the bridge is; all the others require N R H A for every bridge. The minimum number of ground motions ranges from three to eleven. Every Standard except CEN asks for near-fault effects and for scaling of the ground motions. CALTRANS wants a site-specific target spectrum; the others use their own Standard spectrum. And all of them recommend using all three components of the ground motion, two horizontal and one vertical. Hold on to that last point: it is the reason this thesis does tri-directional analysis. We will learn what N S A, N R H A, and ground motion scaling are in section two point five.
+
+117
+00:41:25,200 --> 00:42:03,217
+Standards sort bridges into categories, like Normal, Important and Critical, using three broad criteria: the hazard at the site, which is the natural threat; the vulnerability of the bridge, meaning how robust its structural system is; and the exposure, meaning the likely loss to the natural and built environment if the bridge is disrupted. Table two point six shows how each Standard uses them. Only AASHTO and CSA include the hazard, quantitatively. Most include vulnerability qualitatively, but CSA does it quantitatively. And all except AASHTO include exposure, qualitatively.
+
+118
+00:42:05,900 --> 00:42:21,873
+Some Standards go one step further and state an acceptable absolute collapse risk, in Table two point seven. Several of them do it through a number called the reliability index, beta. Let us learn what beta is, because the conversion is simple and powerful.
+
+119
+00:42:22,366 --> 00:43:00,345
+Define a safety margin g, equal to the resistance R minus the load effect S. Failure means g less than zero. Because R and S are uncertain, g has a probability distribution, here a normal distribution with mean mu g and standard deviation sigma g. The reliability index beta is how many standard deviations the mean sits above zero: beta equals mu g over sigma g. And the probability of failure is the red tail below zero, which for a normal distribution is capital Phi of minus beta, where capital Phi is the standard normal cumulative distribution function.
+
+120
+00:43:02,633 --> 00:43:18,879
+One more tool. If the annual probability of failure is P one, the probability of at least one failure in n independent years is one minus one minus P one, to the power n. With these two tools, we can check the numbers in the Standards ourselves.
+
+121
+00:43:19,366 --> 00:43:43,224
+CEN, the Eurocode, gives reliability indices for a fifty year reference period: three point three, three point eight and four point three for bridge classes one, two and three. For class two, beta three point eight gives capital Phi of minus three point eight, about seven point two times ten to the minus five, which is the zero point zero zero seven percent in fifty years that the thesis lists.
+
+122
+00:43:43,700 --> 00:44:00,846
+AASHTO's commentary uses beta three point five for a seventy-five year design life. That is about two point three times ten to the minus four in seventy-five years. Converted to fifty years, it becomes zero point zero one five percent, exactly the value in the table.
+
+123
+00:44:01,333 --> 00:44:15,950
+CSA uses an annual reliability index between two point five and four point zero. Beta two point five is an annual probability of about zero point six percent, which compounds over fifty years to nearly twenty-seven percent!
+
+124
+00:44:16,433 --> 00:44:29,880
+and beta four is about zero point one six percent in fifty years. That is the range of zero point one five to twenty-six point seven six percent in Table two point seven: an enormous range to use in design.
+
+125
+00:44:32,166 --> 00:45:11,402
+Here is the full table. India, CALTRANS and Japan are silent about acceptable risk. And for the others, the thesis points out that it is unclear whether these values even apply to earthquake design: the AASHTO value is only for basic loads other than wind and earthquake, and the Eurocode and CSA values are general. New Zealand's NZS states an earthquake collapse risk between zero point zero zero five and zero point five percent in fifty years, for any type of structure. The thesis also reminds us that the acceptable value depends on social, economic, political, historical and cultural factors.
+
+126
+00:45:13,700 --> 00:45:55,711
+Finally, an important observation. All six Standards follow the concept of uniform hazard: every site is designed for the intensity with the same chance of being exceeded. But it has gradually been understood that uniform hazard does not always give uniform risk, because structural capacities vary from bridge to bridge, and the shape of the hazard curve varies from region to region. For example, a study of buildings in France found an average collapse risk of zero point zero four five percent in fifty years. But in Paris, a low-seismicity region, it was zero point zero zero one five percent, and in the Pyrenees, a high-seismicity region, zero point four percent.
+
+127
+00:45:56,200 --> 00:46:17,911
+For the sake of argument, suppose the acceptable collapse risk is zero point five percent in fifty years. All three are within the limit, so all are acceptable. But look: the risk across the country differs by a factor of more than two hundred and fifty. Buildings in Paris are far safer than they need to be, which means material was spent where it was not needed. This is why the thesis argues for a target lower bound as well, as we saw in section one point two point one: a band, not just a ceiling.

@@ -1,0 +1,667 @@
+1
+00:00:00,000 --> 00:00:00,221
+Among many models, five are well validated. Park, Priestley and Gill: Kent-Park with a confinement factor, square columns only. Sheikh and Uzumeri: parabola, flat plateau, then a straight drop, and it considers axial load. Mander, Priestley and Park: built on Popovics, with a mechanics-based confining pressure, valid for circular, square and rectangular sections, cyclic loading and different strain rates. Kappos: adjusts for the tying arrangement. And Saatcioglu and Razvi: mechanics-based too, but with no ultimate strain.
+
+2
+00:00:00,710 --> 00:00:20,994
+The catch with all of them? Each was fitted to its own experiments, limited in geometry, material, loading and supports. With no closed-form expression purely from mechanics, no single model is universal. Still, one is used far more than the others, because it was checked against so many tests: Mander, Priestley and Park.
+
+3
+00:00:23,277 --> 00:00:37,190
+Here's how Mander works, in four steps. First, the lateral confining pressure: half of an effectiveness factor k e, which accounts for that arching, times the hoop steel ratio rho s, times the hoop yield strength.
+
+4
+00:00:37,677 --> 00:00:52,711
+Second, the confined strength, from a failure surface fitted to triaxial tests. Third, the strain at the confined peak: five times the strength gain, added on. Fourth, the Popovics curve through that peak. The standard forms are on screen.
+
+5
+00:00:55,010 --> 00:01:16,711
+And here's what it produces. On the left, grades from M20 to M50 with the same hoops. On the right, M40 with hoop spacing from 75 to 225 millimetres. The dashed curve is unconfined M40 for comparison. I've used a 500 millimetre core and 12 millimetre hoops, just to show the trends.
+
+6
+00:01:17,210 --> 00:01:37,613
+Closer hoops: higher strength and far more strain capacity. That's why seismic codes are so fussy about hoop spacing! Now, the plot twist I promised. Look at the peaks on the left. As the grade goes up, the strain at the confined peak goes down. But for unconfined concrete, it went up! What?
+
+7
+00:01:39,610 --> 00:01:42,333
+Why does a stronger grade peak earlier when confined?
+
+8
+00:01:43,577 --> 00:02:07,273
+Here's the reason. The same hoops give the same confining pressure, whatever the grade. But for a stronger concrete, that pressure is a smaller fraction of its strength. So the relative strength gain is smaller. And in Mander's law, the peak strain grows with that relative gain. Smaller gain, earlier peak. Stronger concrete simply gets less help from the same hoops!
+
+9
+00:02:08,344 --> 00:02:27,037
+One last honest point. Mander ties the ultimate compressive strain to the fracture of the hoops, through an energy balance. The thesis notes that this gives unrealistically high ultimate strains. So the ultimate strain needs care, and that matters later, when crushing of the core becomes a damage state.
+
+10
+00:02:29,110 --> 00:02:37,708
+Check your understanding. Same hoops, stronger concrete. Does the strain at the confined peak go up or down? And why?
+
+11
+00:02:42,044 --> 00:02:51,911
+It goes down. The same hoops give stronger concrete a smaller relative boost, so the confined peak arrives earlier. That's the plot twist from a minute ago.
+
+12
+00:02:54,544 --> 00:03:14,993
+Quick recap! In tension, the averaged Reinhardt law wins. In compression, three classic unconfined laws. Hoops squeeze the core, so it gets stronger and much more ductile. Mander is the workhorse, with one caution on ultimate strain. So our virtual pier is built! Next: how do we shake it?
+
+13
+00:03:18,678 --> 00:03:35,983
+Our virtual pier is built. Every fibre knows how to behave. So now the fun part: how do we load it? There are two ways. Push it slowly sideways, or shake it with a real earthquake. Which one tells the truth? Let's find out!
+
+14
+00:03:38,678 --> 00:03:56,137
+Nonlinear static analysis, classically called pushover analysis. You push the model sideways in small displacement steps, so slowly that there are basically no accelerations. At every step you record the base shear. Plot it against the displacement, and you get the capacity curve.
+
+15
+00:03:56,611 --> 00:04:24,748
+It was developed in the 1990s as an extension of the equivalent static force method, using the same lateral force pattern. But here's the key: it is not meant to give design forces or stresses. Its job is to show the overall nonlinear behaviour. How far can the bridge deform? Which members get damaged, and in what order? Are there sudden jumps in strength or stiffness that would concentrate damage in one place?
+
+16
+00:04:27,044 --> 00:04:45,136
+Push it back and forth, a cyclic pushover, and you learn even more. The loops get softer: stiffness degradation. Their peaks drop: strength deterioration. They get pinched near the middle, as cracks open and close. And the area inside each loop is the energy the pier dissipates.
+
+17
+00:04:47,411 --> 00:04:59,060
+So what's the catch? Pushover relies on a single mode shape and a load pattern that never changes. But as a structure yields, its behaviour changes, and higher modes can join in.
+
+18
+00:04:59,544 --> 00:05:21,033
+If higher modes matter, a fixed pattern overestimates the response in some places and underestimates it in others. That's why researchers built smarter versions: adaptive pushover, by Bracci and co-workers, and Gupta and Kunnath. Modal pushover, by Chopra and Goel. And coupled nonlinear static analysis, by Camara and Astiz.
+
+19
+00:05:23,011 --> 00:05:27,593
+So, is pushover useless for bridges? Have a guess before I answer!
+
+20
+00:05:28,811 --> 00:05:51,632
+Not at all! It works well whenever the fundamental mode dominates. And that happens when the piers have symmetric stiffness, or when the deck is relatively stiffer than the piers. With elastomeric bearings, or modern pot and spherical bearings, the deck usually is stiffer than the bearing and pier system. So pushover suits a wide range of bridges. Good news!
+
+21
+00:05:54,911 --> 00:06:11,721
+Now the realistic one: nonlinear response history analysis. We solve the equation of motion, step by step in time. Mass times acceleration, plus damping times velocity, plus the restoring force, equals minus mass times the ground acceleration.
+
+22
+00:06:12,211 --> 00:06:37,922
+The restoring force is the nonlinear part. The stiffness matrix is updated at every time step, to follow both material and geometric nonlinearity. And so, in one go, it captures everything pushover misses: forces from acceleration and velocity, degradation and deterioration, forces moving from one member to another, and higher modes. The price: you need real earthquake records as input.
+
+23
+00:06:40,211 --> 00:06:56,720
+Here's a single yielding pier, with a period of 0.8 seconds, riding a synthetic earthquake. On top, the ground acceleration. Below, the top displacement. On the right, its force against displacement. Watch the loops appear the moment it yields.
+
+24
+00:06:57,211 --> 00:07:08,656
+And there it is. Every loop is energy dissipated by yielding. The pier ends with a permanent offset, a residual displacement. A pushover could never show you that sequence.
+
+25
+00:07:10,644 --> 00:07:13,767
+Why do we need many ground motions, not just one?
+
+26
+00:07:15,011 --> 00:07:40,034
+Because every earthquake is unique. Same intensity, different frequency content, different duration, different order of pulses, and so a very different response. That spread is called record-to-record variability. So we need several records. And since each has its own intensity, we scale them all to a common target intensity. Which brings two big questions: which records, and how to scale them?
+
+27
+00:07:43,311 --> 00:08:02,489
+Selection starts from one principle: the records must be compatible with the hazard at the site. Far from the fault, the key is that their spectral shape matches the target spectrum over the relevant period range, as Haselton and co-workers stressed. Then come magnitude, distance, fault mechanism and local soil.
+
+28
+00:08:02,978 --> 00:08:19,978
+Near a fault, there's a second must: velocity pulses. When the rupture travels towards the site, the waves pile up into one big, long pulse. That's directivity. And the permanent ground offset gives a fling-step. One pulse like this can hit a bridge like a battering ram.
+
+29
+00:08:22,278 --> 00:08:38,659
+And how many records? Common practice is three, in the AASHTO specifications and the Japanese road bridge code. Seven, in Eurocode 8 and Caltrans. Or eleven, in the Canadian code. But the right number is still an open research question.
+
+30
+00:08:39,144 --> 00:08:52,992
+It depends on what you want: which response, means or the full distribution, how accurate, maximum or collapse, and how inelastic the bridge gets. So, as Luco and Cornell said, check that your number is sufficient before you use it.
+
+31
+00:08:55,678 --> 00:09:13,839
+An earthquake's intensity depends on three features: amplitude, frequency content, and duration of strong shaking. Scale all three, and you've destroyed the real record. So you scale one feature at a time, and estimate the variability from the other two. Most strategies scale amplitude.
+
+32
+00:09:14,311 --> 00:09:40,255
+The intensity measure, I M, is the yardstick you scale to. Scalar ones: peak ground acceleration, P G A. Spectral acceleration at the fundamental period, S A of T one. The spectrum over a period range, T L to T U. Or spectrum intensity, the area under the spectrum, which goes back to Housner in 1952 and Arias in 1969.
+
+33
+00:09:42,544 --> 00:09:54,634
+Let's try it. The red curve is the target spectrum. Here are five records, as they were recorded. Look at the spread! Our pier has a fundamental period of one second.
+
+34
+00:09:55,111 --> 00:10:11,788
+Option one: scale each record so its spectral acceleration at T one hits the target exactly. Watch: they all pass through one point! The spread there drops to zero. Studies by Shome and others showed this gives lower dispersion in the response than P G A scaling.
+
+35
+00:10:12,278 --> 00:10:20,108
+But look away from T one. At longer periods, the records still disagree a lot. And a yielding pier doesn't stay at T one!
+
+36
+00:10:22,078 --> 00:10:24,183
+Why scale over a period range instead?
+
+37
+00:10:25,411 --> 00:10:43,916
+Because a pier cracks and yields as it shakes, and that softens it. Softer means a longer period: period elongation. So the spectrum at longer periods matters too. Scaling over a range, S A from T L to T U, minimises the error between the record and the target over that whole range.
+
+38
+00:10:45,011 --> 00:10:58,552
+So, option two: pick one factor per record that fits the target best over the whole band, here from half a second to two seconds. Nothing passes exactly through one point, but every record now hugs the target across the band.
+
+39
+00:10:59,044 --> 00:11:17,541
+When should you use which? S A of T one is structure-specific: perfect to check a design against its own design-level intensity. P G A is structure-independent. More scatter, yes, but it's the same yardstick for every bridge, so you can compare different bridges at the same location.
+
+40
+00:11:19,811 --> 00:11:39,792
+Real earthquakes shake in three directions at once. Vector-valued intensity measures, with several parameters, reduce the scatter further, and reveal how spectral shape drives the response. For bi-directional analysis, the usual strategy combines the two horizontal components into one spectrum, and scales that to the target.
+
+41
+00:11:40,278 --> 00:12:00,060
+And the vertical component? Recent earthquakes showed it can be severe, at least near faults, so tri-directional analysis matters. But for tri-directional analysis there's only one scaling strategy available: take the scale factor from the bi-directional method, and apply the same factor to the vertical component too.
+
+42
+00:12:02,044 --> 00:12:04,129
+Why one factor for every component?
+
+43
+00:12:05,378 --> 00:12:28,270
+Because the ratio between the components is part of the earthquake's character. Scale X by two and Z by three, and you've invented a ground motion nature never made. One factor for all keeps the record natural. But notice: just one strategy for tri-directional scaling, borrowed from two directions. Hmm. Sounds like room for improvement, doesn't it?
+
+44
+00:12:29,344 --> 00:12:47,261
+Two more tools exist. Spectral matching tweaks a record's frequency content until its spectrum follows the target closely. And duration-based scaling, by Bradley, combines spectrum intensity with Arias intensity, a measure of earthquake energy, within the strong-motion duration.
+
+45
+00:12:49,544 --> 00:13:11,071
+Quick recap! Pushover shows capacity and damage order, and works well for most bridges. Response history is the realistic one, with many records, chosen by spectral shape and scaled with care, one factor for all three components. So we can shake our bridge. But what question are we actually asking? That's next!
+
+46
+00:13:14,744 --> 00:13:38,854
+Imagine you own a bridge. You could ask three very different questions. One: how does it behave if the design-level shaking hits? Two: what happens if that famous 1971 San Fernando earthquake happens again? Three: how often will my bridge be damaged over the next 50 years? Each question has its own kind of evaluation. Let's see them.
+
+47
+00:13:41,544 --> 00:13:59,179
+Intensity-based evaluation checks the bridge under one defined level of shaking, whatever its likelihood and whatever its source. That level comes from a target response spectrum, usually the five percent damped elastic one. Think: design-level earthquake, or maximum considered earthquake.
+
+48
+00:13:59,677 --> 00:14:19,075
+Using a fragility curve, the probability of reaching a damage state at each intensity, you read off one number. In this made-up example, with a median of 0.8 g and a dispersion of 0.5, at the design intensity of 0.4 g there's about a 8 percent chance of that damage state.
+
+49
+00:14:19,544 --> 00:14:38,854
+That's great for checking code compliance, and for early design checks. But notice what's missing. It never asks how likely that shaking is. The answer is conditional on the intensity. So it can't tell you the damage or loss to expect over the bridge's design life. Not a tool for long-term risk.
+
+50
+00:14:41,544 --> 00:14:55,987
+Scenario-based evaluation looks at one specific earthquake event: a magnitude and a source-to-site distance. First, a quick hazard step works out how hard that event would likely shake the site, like step three of the hazard assessments we saw earlier.
+
+51
+00:14:56,477 --> 00:15:21,598
+If you want the consequences of the plausible worst case, you run step three of D E H A for that worst-case scenario, and get one target spectrum. If you want all the possible shaking levels from that event, from the uncertainty in the attenuation relations, you run step three of P E H A, and get many target spectra. That spread, shown here in amber, is the big difference from intensity-based evaluation.
+
+52
+00:15:21,944 --> 00:15:38,925
+Multiply the fragility by the spread of shaking and add it all up, and you get the chance of damage for that event. With lognormal curves, it even has a neat closed form. Here, for a median shaking of 0.5 g with a spread of 0.6, about 27 percent.
+
+53
+00:15:39,410 --> 00:15:59,924
+It answers the owner's what-if questions beautifully, especially for a bridge near a major active fault. What happens to my bridge in San Fernando if the 1971 earthquake happens again? But it ignores every other earthquake in the region, and how likely each one is. Its result is conditional on that one event.
+
+54
+00:16:02,610 --> 00:16:19,700
+Time-based evaluation is the big one. It considers all the earthquakes that might happen at the site over a defined period, one year, fifty, a hundred. It joins two ingredients: the hazard curve from a rigorous P E H A, on the left, telling how often each intensity is exceeded...
+
+55
+00:16:20,177 --> 00:16:30,795
+...and the fragility of the bridge from response history analyses, on the right. Combine them, and you get how often a damage, loss or disruption threshold is exceeded per year.
+
+56
+00:16:33,077 --> 00:16:48,964
+Here's the integral, the heart of performance-based earthquake engineering. The annual rate of reaching a damage state equals the fragility at each intensity, times how often that intensity occurs, which is the slope of the hazard curve, summed over all intensities.
+
+57
+00:16:49,444 --> 00:17:16,640
+With a power-law hazard curve and a lognormal fragility, there's even a lovely closed form. Plug in our example: a hazard of one in 475 years at 0.4 g with slope 2.5, and the same fragility. The damage state is reached about once in 1230 years. Over a 50-year life, that's a 4.0 percent chance. Now that's a number an owner can plan with!
+
+58
+00:17:18,610 --> 00:17:20,524
+Why bother with all this extra work?
+
+59
+00:17:21,744 --> 00:17:52,211
+Because it's the only one of the three that covers everything: all the sources, magnitudes, distances, wave paths and site conditions, each weighted by how likely it is. Its answer is real risk, a rate or a probability over time. That's what owners need for long-term decisions about investment, insurance or retrofit, balancing acceptable losses against the cost of reducing them. Yes, it's data-hungry and compute-hungry. But it turns complex behaviour into numbers you can act on.
+
+60
+00:17:54,110 --> 00:18:12,470
+Here they are side by side. And here's why this matters for the thesis. Its whole goal is uniform risk: piers whose chance of damage over their life is the same, wherever they're built. That's a time-based question. So time-based evaluation is the engine under everything that's coming.
+
+61
+00:18:15,544 --> 00:18:22,314
+Pause and pick. Which type of evaluation gives the absolute risk that uniform risk-based design needs?
+
+62
+00:18:26,644 --> 00:18:35,642
+Option c, time-based. It's the only one that considers every possible event, weighted by how often it happens, so it gives real risk over time.
+
+63
+00:18:38,277 --> 00:19:00,056
+Quick recap! Intensity-based asks about one shaking level. Scenario-based asks about one event. Time-based asks about all events over time, and gives real risk, which is exactly what uniform risk needs. But one thing is still missing. Damage itself. How do we even measure it? That's next!
+
+64
+00:19:04,544 --> 00:19:17,544
+Picture this. The shaking has just stopped. An inspector walks up to a pier, looks at it, and has to answer one question. How damaged is it? And can traffic go back on the bridge tonight?
+
+65
+00:19:18,044 --> 00:19:33,565
+This thesis uses damage as its definition of performance. So how we describe damage, and how we put a number on it, is not a side detail. It's the heart of everything that follows. Let's see what the literature offers, and where it falls short.
+
+66
+00:19:36,244 --> 00:19:49,659
+Damage in a reinforced concrete pier shows up as six things you could actually see, or measure. Engineers call them phenomenological damage states. Three happen to the concrete, and three to the longitudinal bars.
+
+67
+00:19:50,144 --> 00:20:00,062
+First, cracking. Concrete is weak in tension, so the tension face cracks early. Hairline cracks. Annoying, but not dangerous on their own.
+
+68
+00:20:00,544 --> 00:20:08,268
+Then the bars on the tension side yield. They stretch past their elastic limit, and the pier starts to keep some permanent deformation.
+
+69
+00:20:08,744 --> 00:20:19,515
+On the compression side, the cover concrete, the outer skin with no hoops around it, spalls. It flakes off. This is the first damage that really looks scary to the public.
+
+70
+00:20:20,010 --> 00:20:26,172
+Push further, and the confined core itself crushes. Now the pier is losing its ability to carry the deck.
+
+71
+00:20:26,644 --> 00:20:34,541
+With the cover gone, the compression bars have nothing to hold them in. Between the hoops, they bow outwards. That's buckling.
+
+72
+00:20:35,010 --> 00:20:43,481
+And finally a bar fractures. Often a bar that buckled, and then got pulled straight again in the next cycle. At this point, collapse is near.
+
+73
+00:20:43,977 --> 00:20:56,594
+Notice something, though. I told you a neat order: crack, yield, spall, crush, buckle, fracture. Hold on to that thought. Whether that order is always true turns out to be the whole story of this section.
+
+74
+00:20:58,877 --> 00:21:21,913
+Design codes that use performance-based design describe performance through damage, plus what the bridge must still do after the earthquake. CALTRANS in the U S and C S A in Canada grade damage as minimal, moderate or major, and link each grade to some of these damage states. New Zealand's N Z T A uses minor, moderate and extensive, but doesn't say how you'd recognise them.
+
+75
+00:21:22,410 --> 00:21:30,182
+So the codes speak in the language of damage states. Keep that in mind, because the tools we're about to meet mostly speak in numbers.
+
+76
+00:21:32,877 --> 00:21:50,769
+From the nineteen eighties onwards, researchers tried to boil damage down to a single number: a damage index, D I. Figure two point thirty six sorts them. They are based either on static characteristics, like displacement and stiffness, or on dynamic ones, like period and damping.
+
+77
+00:21:51,244 --> 00:22:11,649
+The static ones split again. Non-cumulative indices only look at the worst moment. Cumulative ones also count how many times the pier was pushed back and forth. And why would that matter? Because a pier that swings to its peak once is in better shape than one that swings there ten times. Each cycle grinds a bit more.
+
+78
+00:22:13,944 --> 00:22:31,510
+To make these concrete, let's take the nonlinear oscillator from the last part. Period zero point eight seconds, yield force twenty two percent of its weight, hit by one of our records. Here's its force-displacement history. Every one of these loops is energy turned into damage and heat.
+
+79
+00:22:32,010 --> 00:22:59,299
+The first and simplest: the displacement ductility damage index. Ductility demand over ductility capacity. Our oscillator reached a ductility of 3.6, and say its capacity is eight. So the index is 0.45. Zero means no damage, one means collapse. Simple, and conceptually solid. But it only sees the single worst moment, and says nothing about which damage states happened.
+
+80
+00:22:59,777 --> 00:23:21,328
+Next, the flexural stiffness index. Originally the ratio of initial stiffness to secant stiffness, which runs from one to infinity, awkward. So it was flipped to one minus secant over initial, which runs from zero to one. It feels the stiffness loss, but once the peak is reached, it freezes, even though the pier keeps swinging and getting more damaged.
+
+81
+00:23:21,810 --> 00:23:38,310
+That's why cumulative indices were born. The plastic rotation index adds up the plastic rotation of every half cycle, and divides by the yield rotation. For our run, about 9. Notice the problem? That's not between zero and one at all.
+
+82
+00:23:38,777 --> 00:23:56,921
+The hysteretic energy index adds up the energy in all the loops, and divides by the elastic strain energy at yield. Our pier: about 17. Again, it runs from one to infinity, so one member might collapse at ten, another at fifty. Different numbers for the same event: collapse.
+
+83
+00:23:57,410 --> 00:24:16,966
+The combined index, the famous Park and Ang index, fixes that. It adds the ductility term to a scaled energy term, with a factor beta, here 0.1, that normalises the energy against the plastic energy capacity. Result: 0.55, back between zero and one, and still counting cycles.
+
+84
+00:24:17,444 --> 00:24:37,206
+And the two dynamic ones. The natural period index watches the period lengthen as the pier softens. Since stiffness is the only thing that changes the period, it behaves much like the stiffness index. The damping index compares current damping with initial damping, but measuring damping reliably in every cycle is very hard.
+
+85
+00:24:37,677 --> 00:24:46,074
+A small note: the thesis describes these indices in words. The formulas here are the usual forms from the original papers it cites.
+
+86
+00:24:48,044 --> 00:24:50,743
+Why does the range zero to one matter so much?
+
+87
+00:24:51,977 --> 00:25:05,125
+Because design needs one fixed meaning. If collapse is one point zero for every pier, you can set limits and compare bridges. If one pier collapses at ten and another at fifty, the number means nothing on its own.
+
+88
+00:25:07,710 --> 00:25:11,056
+Park-Ang is the favourite. So what's wrong with it?
+
+89
+00:25:12,277 --> 00:25:35,885
+It's the most used index because it was verified against lots of experiments. But it was developed for loading in one direction. Later studies extended it to two. Nobody has done it for three directions. And that beta factor is empirical, fitted to limited tests. So for tri-directional shaking, which is exactly what this thesis does, it's on thin ice.
+
+90
+00:25:39,177 --> 00:25:53,113
+For single-column piers, where the damage concentrates in the pier, it's far more useful to know which damage states happened, and how severe, than to have one overall number. So modern methods read strains. There are two families.
+
+91
+00:25:53,610 --> 00:26:08,463
+Three dimensional finite element methods define damage as the free energy of the damaged material over the elastic free energy. They can catch any damage mode, anywhere. Beautiful, but way too expensive for a designer's Tuesday afternoon.
+
+92
+00:26:08,944 --> 00:26:17,951
+Fibre element methods are the practical ones. A frame model, with fibre hinges at the spots where damage will happen, and you read the strains in the fibres.
+
+93
+00:26:18,444 --> 00:26:37,116
+But most of them take a shortcut. Instead of watching the cover, the core and the bars all at once, they calibrate from experiments. When was spalling seen? What was the cover strain then? Then they monitor just one or two locations, and infer the rest. And that hides an assumption.
+
+94
+00:26:39,410 --> 00:26:56,465
+Here's why that assumption is dangerous. This is the pier's cross-section, bending. The strain is a straight line: compression on top, where the cover concrete is, tension at the bottom, where the bars are. The dashed line is the neutral axis, where the strain is zero.
+
+95
+00:26:56,944 --> 00:27:12,923
+Because the strain is linear, the ratio of bar strain to cover strain is just d minus c, over c. With little axial load, the neutral axis sits high. The bars are far from it, so they're strained a lot. They yield before the cover spalls.
+
+96
+00:27:13,410 --> 00:27:22,991
+Now add axial load. Say the vertical component of the earthquake presses down on the pier. The neutral axis moves down, and watch what happens.
+
+97
+00:27:23,477 --> 00:27:41,241
+The order flips! Now the cover spalls before the bars yield. Same pier, same materials, different axial load, different sequence of damage. So a method calibrated on a fixed sequence can simply get it wrong when the vertical shaking changes the axial load from moment to moment.
+
+98
+00:27:43,910 --> 00:27:53,010
+Put it together, and the thesis finds a three-fold inadequacy. The existing methods can't serve design, evaluation and inspection all at the same time.
+
+99
+00:27:53,510 --> 00:28:09,179
+One. In design. The codes describe damage as damage states, but the classical indices can't draw clean lines between those states with their numbers. Is point four spalling? Is it crushing? Nobody can say.
+
+100
+00:28:09,677 --> 00:28:22,943
+Two. In performance evaluation. The strain-based methods presume the order of damage, and we just watched the vertical component rearrange that order. So they don't carry over to tri-directional analysis.
+
+101
+00:28:23,410 --> 00:28:39,787
+Three. In post-earthquake inspection. In a computer, you can read the strain at one fibre and infer the rest. In the field, the inspector from our opening can't measure a strain inside the pier. They can only see cracks, spalling, exposed bars.
+
+102
+00:28:40,277 --> 00:28:59,549
+And here's the teaser. Chapter three builds something called the damage envelope, and a new damage index where the whole-number part tells you which damage states happened, and the decimal part tells you how far into the last one you are. One number that an inspector, a designer and an analyst can all read. Pretty clever, right?
+
+103
+00:29:01,844 --> 00:29:23,437
+Quick recap. Six damage states, which codes use to grade damage. Classical indices squeeze damage into one number, and Park and Ang is the favourite, but only for one or two directions. Strain methods presume an order of damage that axial load can flip. And so, a three-fold inadequacy, which chapter three sets out to fix.
+
+104
+00:29:27,911 --> 00:29:49,884
+Now we can say how damaged a pier is. But a designer has to decide before any earthquake has happened. So the real question isn't how damaged. It's how likely. In everyday English, risk just means something bad might happen. In earthquake engineering, it's precise: the probability of exceeding a specific performance level, like a damage state.
+
+105
+00:29:50,377 --> 00:30:01,168
+And that risk is a convolution of two things. The hazard, how hard and how often the ground shakes here. And the vulnerability, how easily this bridge gets damaged by that shaking.
+
+106
+00:30:03,844 --> 00:30:18,898
+Remember uniform hazard from section two point four? The hazard is built so that the design spectrum has the same chance of being exceeded at every natural period. And the country is split into earthquake zones, which have different shaking at that same chance.
+
+107
+00:30:19,377 --> 00:30:36,530
+Bridges are sorted into categories by how bad their failure would be. Critical bridges should face the lowest risk: they shouldn't be damaged at all. Normal bridges may be damaged, but must not collapse, so they're allowed the highest risk. Important bridges sit in between.
+
+108
+00:30:38,811 --> 00:30:49,942
+Let's build equation two point ten ourselves. It's only three steps. An earthquake with a return period T R has a chance of one over T R of being exceeded in any one year.
+
+109
+00:30:50,411 --> 00:30:54,671
+So the chance it is not exceeded in one year is one minus one over T R.
+
+110
+00:30:55,144 --> 00:31:04,347
+Treat the years as independent. The chance it's never exceeded in T D years is that, multiplied T D times: raised to the power T D.
+
+111
+00:31:04,844 --> 00:31:10,736
+And the chance it is exceeded at least once is one minus all of that. That's equation two point ten.
+
+112
+00:31:12,211 --> 00:31:34,172
+Flip it around and you get the famous numbers. Ten percent in fifty years? A return period of 475 years. Five percent: 975. Two percent: 2475. So that four seventy five you keep hearing about isn't magic. It's just ten percent in fifty years.
+
+113
+00:31:36,444 --> 00:31:46,533
+Figure two point thirty seven plots that equation. Design life T D along the bottom, return period up the side, and one curve for each probability of exceedance.
+
+114
+00:31:47,011 --> 00:32:05,810
+The draft Indian code, I S eighteen ninety three of twenty twenty five, uses three of these points at fifty years. Four seventy five years for Normal bridges, nine seventy five for Important, and twenty four seventy five for Critical. The more critical the bridge, the rarer the earthquake it's designed for.
+
+115
+00:32:06,277 --> 00:32:21,085
+Some codes talk in return periods, some in probabilities, but they all follow this rule. They just pick different design lives: fifty years in the Indian draft, seventy five in AASHTO, C S A and CALTRANS, and a hundred in New Zealand.
+
+116
+00:32:23,077 --> 00:32:25,837
+Why does the return period climb with design life?
+
+117
+00:32:27,077 --> 00:32:38,916
+Because a longer life gives the earthquake more chances to happen. If you still want only ten percent over a hundred years, each single year has to be safer, so you design for a rarer, stronger earthquake.
+
+118
+00:32:41,811 --> 00:33:04,297
+Earthquakes are low-probability, high-consequence events, so we need probabilistic answers. There are two flavours of risk. Conditional risk says: suppose an earthquake of this intensity happens. What's the chance of reaching this damage state? Absolute risk drops the suppose. It counts every earthquake, weighted by how likely it is at this location.
+
+119
+00:33:06,977 --> 00:33:24,083
+First, cloud analysis. Our example bridge has a period of zero point eight seconds, and we want its performance at an intensity of zero point seven g. We pick records whose intensity is already near that, say zero point five to one g, and we don't scale them at all.
+
+120
+00:33:24,577 --> 00:33:39,513
+Run the analysis, plot every result, and you get a scattered cloud: that's the name. Now we assume demand is lognormal, so we fit a straight line by least squares, in log-log space. Yielding happens at a drift of two hundred millimetres.
+
+121
+00:33:40,011 --> 00:34:00,937
+At zero point seven g, the line gives a median drift, and the scatter around the line gives the spread. That defines a lognormal distribution, drawn sideways here. The area above two hundred millimetres is the conditional risk of yielding: 55% for our toy cloud. The thesis's example gives fifty seven percent.
+
+122
+00:34:02,911 --> 00:34:05,227
+Cloud analysis: what's good and what's risky?
+
+123
+00:34:06,477 --> 00:34:23,423
+The good part: the records aren't scaled, so they keep their real character. The risky part: the whole thing leans on a straight line. Over a narrow range of intensity, fine. Over a wide range, the median and spread don't really follow a straight line, and the errors pile up.
+
+124
+00:34:26,711 --> 00:34:36,541
+Single stripe analysis takes another route. Every record is scaled to exactly the intensity we care about, zero point seven g, and then analysed.
+
+125
+00:34:36,877 --> 00:34:55,063
+The results line up in one vertical stripe: hence the name. From the stripe we simply compute the median and the spread, fit a lognormal, and read off the chance of exceeding two hundred millimetres: 63% here, and sixty eight percent in the thesis's example. No regression line needed.
+
+126
+00:34:57,044 --> 00:34:58,834
+So is single stripe simply better?
+
+127
+00:35:00,077 --> 00:35:14,501
+It's more accurate, because there's no regression assumption. But every record has to be scaled, which brings in all the scaling headaches from part E. And since everything sits at one intensity, it only serves intensity-based evaluation.
+
+128
+00:35:17,777 --> 00:35:30,491
+Absolute risk is what uniform risk really needs, because it is about a category of bridges in a region, not one hypothetical earthquake. Equation two point eleven comes from the total probability theorem.
+
+129
+00:35:30,977 --> 00:35:50,587
+Read it slowly. For every intensity level, take the chance of reaching the damage state at that intensity: that's the fragility function, from our nonlinear analyses. Multiply by how often that intensity happens at location L: the slope of the hazard curve. Then add it up over all intensities.
+
+130
+00:35:51,077 --> 00:36:05,451
+The hazard part we already have, from equation two point five for a site-specific study, or two point eight from a code. The fragility part has to come from nonlinear response history analysis. And there are two popular ways to do it.
+
+131
+00:36:08,144 --> 00:36:20,173
+Multiple stripes analysis simply repeats the single stripe at several intensity levels. Here, six levels, twenty records each. Red dots crossed two hundred millimetres, blue ones didn't.
+
+132
+00:36:20,644 --> 00:36:41,836
+Two ways to turn stripes into a fragility. Parametric: fit a lognormal to each stripe, and read the chance of passing two hundred millimetres. Those are the hollow pink circles. Empirical: just count. At the first level, 0 of twenty records yielded. At the fourth, 18 of twenty. Those are the solid blue dots.
+
+133
+00:36:42,311 --> 00:36:58,315
+They land more or less on top of each other. But counting is simpler, and makes no assumption about the distribution. And look at the stripes on the left: their spread grows with intensity. So the straight-line assumption of cloud analysis doesn't hold across a wide range.
+
+134
+00:37:00,011 --> 00:37:29,332
+Now we need a smooth curve through those points. The best tool is maximum likelihood estimation. Each record either reached the damage state or it didn't, a yes or no. So at each level, the count follows a binomial distribution. We pick the median theta and spread beta that make the counts we actually saw most likely. Here, theta comes out at 0.65 g and beta at 0.34. That green curve is the fragility function.
+
+135
+00:37:31,311 --> 00:37:33,921
+Why binomial likelihood, not a least squares fit?
+
+136
+00:37:35,144 --> 00:37:49,530
+Because the data is yes or no. Damage state reached, or not. A binomial count describes exactly that kind of data, so it gives each stripe the weight its records deserve, instead of treating probabilities like ordinary measurements.
+
+137
+00:37:52,811 --> 00:38:09,301
+Incremental dynamic analysis works the other way round. Take one suite of records. Scale each one up, step by step, running an analysis every time, until it pushes the pier past the damage state. Join the points and you get one I D A curve per record.
+
+138
+00:38:09,777 --> 00:38:28,638
+A small detail the thesis is proud of: it puts intensity on the horizontal axis and demand on the vertical one, the opposite of most papers. Why? Because demand depends on intensity, and the independent variable belongs on the x axis. Mathematicians everywhere nod.
+
+139
+00:38:29,111 --> 00:38:48,927
+Mark where each curve crosses two hundred millimetres: the blue dots. Below any intensity, count how many records have already crossed, divide by the total, and you get the empirical fragility points. Fit a lognormal, and there's the fragility curve: median 0.60 g, spread 0.55.
+
+140
+00:38:50,911 --> 00:38:53,875
+IDA is so neat. What's the catch?
+
+141
+00:38:55,111 --> 00:39:16,873
+The catch is that the same records get scaled to every intensity. But real small earthquakes and real big ones are different animals: different duration, different frequency content. Scaling a small one up five times doesn't make it a big one. Fixes include truncated I D A with maximum likelihood, or multiple stripes with a fresh record set for each level.
+
+142
+00:39:19,744 --> 00:39:44,238
+Let's line them up. Cloud and single stripe give conditional risk at one intensity. Multiple stripes and I D A give the whole fragility curve, which feeds the absolute risk of equation two point eleven. Multiple stripes is the most realistic, at the price of more effort. And cloud analysis is also used for fragility, if you have a big enough set of records to cover a wide range.
+
+143
+00:39:46,311 --> 00:40:00,917
+Let's use equation two point ten. A design life of fifty years, and shaking with a return period of two thousand four hundred and seventy-five years. What's the chance it is exceeded during the design life? Grab a calculator.
+
+144
+00:40:07,244 --> 00:40:23,312
+One minus, one minus one over two four seven five, to the power fifty. That's zero point zero two, about two percent. Do the same with four hundred and seventy-five years and you get about ten percent. Those are the two classic design levels.
+
+145
+00:40:25,944 --> 00:40:45,244
+Quick recap. Equation two point ten links probability, design life and return period. Conditional risk comes from cloud or single stripe analysis. Absolute risk, equation two point eleven, needs a fragility curve, from multiple stripes with maximum likelihood, or from I D A.
+
+146
+00:40:51,144 --> 00:41:11,955
+We've walked through two hundred years of earthquake engineering in one chapter. So, what's missing? Gap one. Codes design for uniform hazard. But as we saw in chapter one, uniform hazard does not give uniform risk. Bridges have different capacities, and hazard curves have different shapes in different regions.
+
+147
+00:41:12,444 --> 00:41:26,300
+Gap two. Designing so that every bridge in a category has the same risk, for single-column piers, is barely explored. And performance-based design needs several rounds of revisions, but nobody tells you how to cut them down.
+
+148
+00:41:26,777 --> 00:41:32,822
+Gap three. Doing all of this with all three components of shaking at once is even less trodden.
+
+149
+00:41:33,310 --> 00:41:51,242
+And with tri-directional analysis, three specific challenges stand in the way. How to identify and quantify damage. How to select and scale the ground motions. And which intensity measure gives the most efficient fragility. Plus, the three-fold inadequacy we met a moment ago.
+
+150
+00:41:53,910 --> 00:42:10,861
+Figure two point forty two puts the whole thesis in one table. Risk equals hazard times vulnerability. What do codes expect? Risk that's the same for every bridge in a category, in every zone. The hazard is uniform across regions and periods.
+
+151
+00:42:11,344 --> 00:42:30,433
+Status? The hazard part is done: it really is uniform. But the risk is not uniform, and neither is the vulnerability. So if risk must be equal, and hazard is fixed, there's only one knob left to turn. The vulnerability. In other words, the structural design.
+
+152
+00:42:30,910 --> 00:42:36,737
+And that's the fix: design recommendations specific to each bridge category, and each zone.
+
+153
+00:42:39,010 --> 00:42:51,705
+So the thesis focuses on the structural design of single-column R C piers, through three design parameters. The axial load ratio: how hard the deck presses on the pier, relative to its strength.
+
+154
+00:42:52,177 --> 00:42:57,150
+The percentage of longitudinal reinforcement: the vertical bars that carry bending.
+
+155
+00:42:57,644 --> 00:43:14,597
+And the percentage of transverse reinforcement: the hoops that confine the core and hold the bars from buckling. Remember Mander's model? This is where it pays off. The goal: prescribe these three for each zone and each category, so that risk comes out uniform across the country.
+
+156
+00:43:16,877 --> 00:43:42,531
+So, the aim: a category-wise uniform risk-based earthquake-resistant design procedure for single-column R C piers, using tri-directional nonlinear response history analysis. Four objectives get us there. One: a way to identify and quantify damage that works for risk, and also for design, evaluation and inspection. That's the three-fold inadequacy, solved. Chapter three.
+
+157
+00:43:43,010 --> 00:43:48,897
+Two: methods to scale ground motions for tri-directional analysis, and find the most efficient one.
+
+158
+00:43:49,377 --> 00:43:54,863
+Three: a design procedure that delivers uniform risk, with strategies to cut down the revisions.
+
+159
+00:43:55,344 --> 00:44:04,722
+And four: specific design recommendations for Indian bridge piers that engineers can use straight away. Not just a paper result, a practical tool.
+
+160
+00:44:07,410 --> 00:44:27,935
+Finally, the scope: exactly what kind of bridge is studied. Here's a sketch, like figure two point forty three. A straight, horizontal bridge, with simply supported box girder spans of twenty metres, on modern bearings: restrained, guided, and free. Each pier is a single column, slender, with height more than three times its width.
+
+161
+00:44:28,410 --> 00:44:47,270
+And the fine print. Square solid sections, bending in single curvature, governed by flexure, loaded concentrically. The damage method itself is wider: it also handles eccentric loads, and rectangular and circular sections. Concrete grade M thirty five, steel Fe five hundred.
+
+162
+00:44:47,744 --> 00:45:03,584
+Hard rock underneath, so an open foundation with a fixed base and no soil-structure interaction. Traffic from a one-way, three-lane road on a twelve metre carriageway, plus dead loads. Shear failure is still checked, even though the piers are flexure-governed.
+
+163
+00:45:04,077 --> 00:45:16,694
+And the risk estimates are semi-probabilistic: the only spread considered is record-to-record variability of the ground motions. The examples focus on collapse risk, but the procedure works for any damage state.
+
+164
+00:45:18,677 --> 00:45:20,483
+Why fence the scope in so tightly?
+
+165
+00:45:21,710 --> 00:45:37,506
+Because every extra variable multiplies the number of tri-directional analyses, and each one is expensive. Fixing the rest lets the effect of the three design knobs shine through. The method stays general. Only the recommendations are specific.
+
+166
+00:45:39,777 --> 00:45:59,912
+And that's chapter two! Look how far we've come. Design codes and their design earthquakes. Hazard, deterministic and probabilistic. How to model a pier, right down to the stress-strain laws. How to push it and shake it. And finally damage, risk and fragility, and the gaps this thesis fills.
+
+167
+00:46:00,410 --> 00:46:16,576
+Chapter three opens with a quote from Mete Sozen. Damage assessment is not about pointing fingers. It's about learning, evolving, and protecting lives. Next time, we build the damage envelope, and that clever new damage index. See you there!
