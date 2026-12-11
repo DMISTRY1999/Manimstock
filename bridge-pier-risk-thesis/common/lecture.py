@@ -120,7 +120,7 @@ class LectureScene(Scene):
             self.play(*[FadeOut(m) for m in mobs], run_time=run_time)
 
     def set_corner(self, text: str):
-        lab = Text(text, font_size=18, color=MUTED).to_corner(DL, buff=0.25)
+        lab = Text(text, font_size=15, color=MUTED).to_corner(DL, buff=0.12)
         if self.corner is None:
             self.corner = lab
             self.play(FadeIn(lab), run_time=0.4)
