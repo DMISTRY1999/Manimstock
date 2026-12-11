@@ -6,7 +6,7 @@ Single-Column RC Bridge Piers involving Tri-directional Nonlinear Analysis".
 
 | Chapter | Topic | Folder | Status |
 |---|---|---|---|
-| 1 | Introduction | `ch01_introduction/` | in progress |
+| 1 | Introduction | `ch01_introduction/` | rendered, 55.7 min, awaiting review |
 | 2 | Review of literature | `ch02_literature/` | planned |
 | 3 | Identification and quantification of structural damage | `ch03_damage/` | planned |
 | 4 | Evaluation of risk | `ch04_risk/` | planned |
