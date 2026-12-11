@@ -1,6 +1,8 @@
 #!/bin/bash
 # Render one chapter (default 1080p, 30 fps; RES=3840,2160 QUAL=2160p30 for 4K) with narration, in two parallel streams,
 # then join the scenes into one MP4 with subtitles and a narration script.
+# --no_latex_cleanup: the two streams share one Tex folder, and manim's cleanup deletes every
+# non-SVG file there, which can break a formula the other stream is compiling at that moment.
 #
 # usage: tools/render_chapter.sh <chapter_dir> <media_dir> <out_dir> "<title>" file:Scene file:Scene ...
 # e.g.   tools/render_chapter.sh ch01_introduction /tmp/m4k /tmp/out "Bridge Pier Thesis Chapter 1 Introduction" \
@@ -17,7 +19,7 @@ run_stream() {   # every other scene, so the two streams share the work
   for ((i=start; i<${#items[@]}; i+=2)); do
     f=${items[$i]%%:*}; s=${items[$i]##*:}
     echo "START $s $(date +%T)"
-    (cd "$ROOT" && $MANIM --resolution ${RES:-1920,1080} --frame_rate 30 --media_dir "$MEDIA" \
+    (cd "$ROOT" && $MANIM --resolution ${RES:-1920,1080} --frame_rate 30 --no_latex_cleanup --media_dir "$MEDIA" \
         "$CH/$f.py" "$s" > "$MEDIA/log_$s.txt" 2>&1)
     echo "END $s rc=$? $(date +%T)"
   done

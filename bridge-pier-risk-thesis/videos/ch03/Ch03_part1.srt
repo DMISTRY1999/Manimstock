@@ -1,0 +1,423 @@
+1
+00:00:00,000 --> 00:00:12,189
+Chapter three! And this is the big one. This is where the thesis stops reviewing other people's work and builds its own tool. Identification and quantification of structural damage.
+
+2
+00:00:13,466 --> 00:00:17,024
+Let me start with a number. Twenty two point four seven.
+
+3
+00:00:17,500 --> 00:00:43,149
+Right now that's just a number. But by the end of this video, you'll read it the way a doctor reads an X ray. You'll look at it and say: ah, this pier cracked, its bars yielded, its cover concrete spalled off, and then its bars buckled. And it's almost halfway towards the next damage state. All of that, from one number! Sounds like magic? It's not. It's arithmetic, done very cleverly.
+
+4
+00:00:44,433 --> 00:00:53,659
+The chapter opens with Mete Sozen again. Damage assessment is not about pointing fingers. It's about learning, evolving, and protecting lives.
+
+5
+00:00:54,133 --> 00:01:13,528
+Why start there? Because our whole design philosophy, remember, is damage permitted, but no collapse. We let piers get damaged on purpose! So we had better understand exactly how damage starts, and how it grows. That understanding shows us the weak spots, and tells us how to fix them.
+
+6
+00:01:15,800 --> 00:01:45,262
+Quick memory check. Chapter two ended with a problem in three parts. One: design codes describe damage in states, like spalling or buckling, but the classical damage indices give you a number from zero to one that can't tell you which states happened. Two: the modern strain-based methods quietly assume an order of damage, and vertical shaking can change that order. Three: an inspector after an earthquake can see spalling and buckled bars, but can't read strains inside the pier.
+
+7
+00:01:45,733 --> 00:01:55,074
+So the goal of this chapter is wonderfully simple to say. One damage index that a designer, an analyst, and an inspector can all read, and agree on.
+
+8
+00:01:57,366 --> 00:02:06,670
+So here's what you'll be able to do by the end of this lecture. Six things, and by the last one, that mysterious twenty two point four seven will read like a sentence.
+
+9
+00:02:09,600 --> 00:02:34,109
+Here's the core idea, and I love it. Look at the top of a pier from above. It can move in x, and in y. Now imagine drawing fences around it. The first fence marks how far the top must move before the concrete cracks. The next one, before the bars yield. Then spalling, then buckling, then crushing. The thesis calls this set of fences the damage envelope.
+
+10
+00:02:34,600 --> 00:02:46,418
+Then you shake the pier with an earthquake, and trace where its top goes. Every time the path crosses a fence, a new damage state has happened. No guessing the order. The fences tell you.
+
+11
+00:02:46,900 --> 00:03:06,815
+So the method needs two kinds of analysis. A uni-directional nonlinear static analysis, Uni N S A, builds the fences. That's the capacity of the pier. And a tri-directional nonlinear response history analysis, Tri N R H A, draws the path. That's the demand from the earthquake.
+
+12
+00:03:08,800 --> 00:03:15,216
+But wait. Why two analyses? Why not just do everything in one big dynamic run?
+
+13
+00:03:16,466 --> 00:03:37,918
+Because the fences belong to the pier. They don't care which earthquake comes. So you build them once, slowly and carefully, with fibres and strains. The path is different for every ground motion, and a risk study needs hundreds of them. So the dynamic runs can stay quick. Capacity once, demand many times. That's efficient!
+
+14
+00:03:40,800 --> 00:03:57,142
+And the method has three steps. One: choose material models that can tell the six damage states apart by their strains. Two: build the damage envelope with the static analysis. Three: run the dynamic analysis and read off the damage sequence and the damage index.
+
+15
+00:03:57,633 --> 00:04:09,422
+That's also the plan for this video. Materials first, then the envelope, then the index, and then we test it against real shake table experiments. Ready? Let's build it.
+
+16
+00:04:14,900 --> 00:04:40,109
+Quick question. If you could put a tiny strain gauge on every fibre inside a pier, how would you know it had spalled? Easy: the cover concrete's compressive strain passed its limit. That's the trick of this whole chapter. All six damage states are identified from strains. Cracking and spalling of the cover concrete. Crushing of the core concrete. And yielding, buckling and fracture of the bars.
+
+17
+00:04:40,583 --> 00:05:12,641
+One boundary first. Everything here is about flexure, bending. The thesis does not model shear plasticity. Shear deformation is still included, elastically, by using Timoshenko frame elements. To keep that honest, the piers must be slender: height over the largest cross-section dimension above three. And at every instant of the analysis, the shear demand is compared with the shear capacity. If shear would fail, the design is revised, following capacity design, so shear can't happen.
+
+18
+00:05:14,616 --> 00:05:18,241
+Why does slenderness matter so much here? Why three?
+
+19
+00:05:19,491 --> 00:05:35,512
+Because short, stocky piers like to fail in shear, and shear failure is sudden and brittle. It doesn't walk politely through cracking, yielding, spalling and so on. Slender piers bend first, so those six flexural damage states really do tell the story of their damage.
+
+20
+00:05:38,784 --> 00:06:15,313
+Here's the cast. Five existing material laws, each fine-tuned a little, without making them complicated. In tension: the Ramberg Osgood model for the bars, and the Reinhardt model for concrete. In compression: Carreira and Chu for unconfined cover concrete, Mander, Priestley and Park for the confined core, and for the bars, Ramberg Osgood up to buckling, then Dhakal and Maekawa after it. Three more models help pin down specific damage strains: Kent and Park for spalling, Zahn, Park and Priestley for crushing, and Papia, Russo and Zingone for the buckling stress.
+
+21
+00:06:17,984 --> 00:06:37,422
+Bars in tension get the Ramberg Osgood law, equation three point one. Originally it was written for metal alloys like stainless steel and aluminium. Look at its shape: the strain is an elastic part, stress over E s, plus a nonlinear part, epsilon p times stress over yield to the power alpha.
+
+22
+00:06:38,918 --> 00:06:59,958
+Why this model? Modern high yield strength deformed bars, H Y S D bars, the ones in today's piers, don't have a flat yield plateau. Old mild steel yields and then stays flat for a while. H Y S D bars curve smoothly from elastic into hardening. Ramberg Osgood draws exactly that smooth knee.
+
+23
+00:07:00,451 --> 00:07:26,293
+And what does yield even mean when there's no plateau? The 0.2 percent proof stress. Draw a line parallel to the elastic slope, starting at a strain of 0.002. Where it meets the curve, that's f y. Plug f equals f y into the equation, and you get exactly that: f y over E s, plus 0.002. Neat, the definition is built right in.
+
+24
+00:07:28,284 --> 00:07:37,903
+Here's a subtle one. Most models give stress as a function of strain. This one gives strain as a function of stress. Why would the thesis want that?
+
+25
+00:07:39,153 --> 00:07:55,919
+Because later we compute the buckling stress of a bar first. And the damage state is defined by a strain. With strain as a function of stress, you just plug the buckling stress in, and out pops the buckling strain. No inverting, no iterating. Very handy.
+
+26
+00:07:58,801 --> 00:08:09,204
+The exponent alpha controls how sharp the knee is. The thesis fits it to the ratio of ultimate to yield strength, f u over f y, in equation three point one point one.
+
+27
+00:08:10,701 --> 00:08:21,797
+Let's play with it. Here's alpha against f u over f y, and next to it the stress strain curve of a 500 megapascal bar. Watch what happens as I slide the ratio.
+
+28
+00:08:24,767 --> 00:08:35,967
+At 1.1, alpha is about 45. A huge exponent means a very sharp knee, and almost no hardening: the bar can't get much stronger than its yield. Now slide up.
+
+29
+00:08:39,434 --> 00:09:05,217
+At 1.55, alpha drops to about 10: a gentle knee and lots of hardening. Real H Y S D bars sit anywhere between 1.10 and 1.60. But the average for commonly available bars is about 1.27, so the thesis uses 1.25. And then alpha is 19.3817, exactly the value the thesis quotes. I checked!
+
+30
+00:09:10,567 --> 00:09:36,292
+Grab a drinking straw, hold it at both ends, and push. It bows sideways and gives up. That's buckling. Now, a longitudinal bar in a pier is exactly that: a long, thin column of steel. While the cover concrete is there, the bar is held in place. But once the cover spalls off, all that holds the bar is the ties, every S v millimetres. Between two ties, the bar is on its own.
+
+31
+00:09:36,767 --> 00:09:51,061
+Up to buckling, the bar in compression follows the same Ramberg Osgood law, equation three point two. Just with compressive stress and strain, and it stops at the buckling stress, f b. So the whole game is: what is f b?
+
+32
+00:09:53,333 --> 00:10:13,376
+Background time! In 1744, Leonhard Euler worked out the load at which a straight elastic column suddenly bows: pi squared E I over K L squared. E I is the bending stiffness. L is the length. And K is the effective length factor, which depends on how the ends are held.
+
+33
+00:10:13,867 --> 00:10:30,853
+Divide by the bar's area. For a round bar, I over A is diameter squared over 16. So the buckling stress is pi squared E over 16, times diameter over effective length, squared. Two things make a bar safe: a fat bar, and a short effective length.
+
+34
+00:10:31,333 --> 00:10:40,580
+Fixed ends halve the effective length, and halving the length makes the buckling load four times bigger. Remember that factor of four. It's coming back.
+
+35
+00:10:42,867 --> 00:11:05,569
+Now, real ties are not rigid walls. They are steel legs, and steel stretches. So each tie acts like a spring holding the bar sideways. If the springs are stiff, the bar buckles neatly between two ties, nearly fixed at each. If they are soft, the bar pushes the ties out and buckles over several spacings at once. That's much worse.
+
+36
+00:11:06,067 --> 00:11:40,668
+The thesis measures this with a stiffness factor. Step one, equation three point three: gamma, the tie stiffness. Each tie leg is a spring of stiffness E A over its length: the hardening modulus of the tie steel, about three percent of E s, so 6000 megapascals, times the tie's area, over the maximum leg spacing. For circular hoops the thesis uses the core diameter in the same role. Then equation three point four compares it with the bar's own bending stiffness over one spacing: gamma times S v cubed, over E r L times I L.
+
+37
+00:11:42,967 --> 00:12:02,789
+Russo, in 1988, turned that factor into a slenderness multiplying factor, C c, read from a chart. This is figure three point two. I've drawn its trend: when the ties are soft, C c is small, the bar acts long. When the ties are stiff, C c climbs towards four.
+
+38
+00:12:03,267 --> 00:12:30,600
+Why four? Look at equation three point five, the buckling stress. It's Euler's formula from a moment ago, with the spacing S v as the length, and C c sitting right where the effective length factor was. C c equal to one is a pinned span between two ties. C c equal to four is a fixed span: there's our factor of four! And one over root C c times S v over phi L is the modified slenderness, lambda.
+
+39
+00:12:32,900 --> 00:12:50,473
+But here's the twist. Euler assumed elastic steel. A pier bar usually buckles after it has passed yield, when the steel is already soft. So which E do we use? The thesis uses E r L, the reduced modulus. Let me show you why it's in between.
+
+40
+00:12:50,800 --> 00:13:16,771
+Look at the bar's cross section at the moment it starts to bow. On one side, the bending adds compression: that steel keeps loading, along the soft curve, with the small tangent modulus E t L. On the other side, bending takes compression away: that steel unloads, elastically, with the full E s. Because the unloading side is so much stiffer, the neutral axis shifts towards it, until the two sides balance.
+
+41
+00:13:17,267 --> 00:13:39,028
+The result is a mixture. E r L is a weighted blend of the two, so it sits between E t L and E s. Equations three point six to three point six point three are this balance written out for a circle, with an angle theta that locates the neutral axis. And the tangent modulus comes straight from Ramberg Osgood, equation three point six point one.
+
+42
+00:13:41,300 --> 00:14:09,032
+Now we see the problem. f b depends on E r L. But E r L depends on f b, through the tangent modulus. Chicken and egg! So the thesis iterates, in seven steps. Get the tie stiffness. Guess E r L equals 200 gigapascals. Compute the stiffness factor, read C c, get f b. From f b, get a new E r L. Repeat until nothing changes.
+
+43
+00:14:11,300 --> 00:14:46,272
+Figure three point four turns this into a picture, and it's a lovely one. Take an example bar: 25 millimetres, held by 12 millimetre ties every 125 millimetres. The modulus runs along the bottom on a log scale, from 1 to 200 gigapascals. The orange curve is equation three point five: for each E r L, the buckling stress. The blue curve is equation three point six: for each f b, the reduced modulus. The bar has to satisfy both at once. So the answer is where they cross.
+
+44
+00:14:46,767 --> 00:15:02,172
+Watch the iteration hop towards it. Start at 200 gigapascals. At first the buckling stress comes out higher than the ultimate strength, which is impossible, so it's capped there. Then the modulus drops, and drops, until the hops close in on the crossing.
+
+45
+00:15:02,500 --> 00:15:16,599
+It settles at a buckling stress of about 532 megapascals, with a reduced modulus of about 14 gigapascals. Notice something surprising? The buckling stress is higher than the yield stress of 500!
+
+46
+00:15:18,567 --> 00:15:21,456
+So how on earth can a bar buckle above its yield stress?
+
+47
+00:15:22,700 --> 00:15:44,788
+Because H Y S D steel keeps hardening after yield. Its tangent modulus is small, but not zero. With some stiffness left, the bar can still resist bowing beyond f y. Steel with a flat yield plateau is different: on the plateau its tangent stiffness is zero, so it buckles the moment it yields. That difference is going to matter in a minute.
+
+48
+00:15:47,667 --> 00:16:13,102
+Figure three point three shows the whole family. Slenderness along the bottom, buckling stress up the side, for three strength ratios. On the right, slender bars buckle elastically, and all three curves are the same Euler curve, because elastic buckling doesn't care how strong the steel is. On the left, stocky bars buckle inelastically, above yield, and now the strength ratio matters: more hardening, higher buckling stress.
+
+49
+00:16:13,600 --> 00:16:25,713
+And once f b is known, the buckling strain falls straight out of Ramberg Osgood. That's equation three point fifteen, and exactly why we wanted strain as a function of stress. Told you it would pay off!
+
+50
+00:16:31,200 --> 00:16:46,335
+So the bar has buckled. Does it suddenly carry nothing? No. It bows more and more, and its average compressive stress slowly falls. The thesis describes that descent with the Dhakal Maekawa model, from 2002.
+
+51
+00:16:46,833 --> 00:17:15,514
+But there's a catch. Dhakal and Maekawa built and tested their model with steel that has a yield plateau. For that steel, as we just saw, buckling happens right at yield. So their model takes the buckling stress equal to f y. For H Y S D bars that's wrong, because they buckle inelastically above yield. So the thesis makes one change: the descent starts at the buckling stress from the seven step iteration. The rest of the model stays as it was.
+
+52
+00:17:17,800 --> 00:17:42,154
+Equation three point seven has three branches. First, from the buckling strain to a strain epsilon star, the stress drops away from the tension curve, f s t, linearly in strain, until it reaches f star. Second, beyond epsilon star, it falls along a straight line with slope two percent of E s. And third, it never drops below 20 percent of f y: a buckled bar still props up a little.
+
+53
+00:17:42,633 --> 00:18:07,669
+Where is the corner point? Equations three point seven point one and three point seven point two. Both shrink as the bar gets more slender, S v over phi L, and as the steel gets stronger. A slender bar reaches its corner at a smaller strain, and at a lower stress. Makes sense: slender bars give up sooner. The strain ratio is kept between 7 and the ultimate strain ratio.
+
+54
+00:18:09,966 --> 00:18:25,769
+Here it is, calculated for a 500 megapascal bar, 20 millimetres thick, with ties every 160. Blue is tension. Red is compression. They agree until the buckling point, at about 506 megapascals.
+
+55
+00:18:26,266 --> 00:18:36,400
+And the salient points: the buckling point, the corner point epsilon star on the tension curve, the matching point on the compression curve, and the floor at 0.2 f y.
+
+56
+00:18:38,400 --> 00:18:41,998
+Why does the buckled bar carry less than a straight bar at the same strain?
+
+57
+00:18:43,233 --> 00:18:59,311
+Because once it bows, it's bending. Bending piles extra stress onto the inside of the curve and takes it off the outside. The inner fibres yield early and the outer ones unload. So the average stress over the section falls, even while the average strain keeps growing.
+
+58
+00:19:02,000 --> 00:19:09,735
+Check your understanding. Why can a high-strength deformed bar buckle above its yield stress, when a bar with a flat yield plateau can't?
+
+59
+00:19:14,066 --> 00:19:25,475
+Because the H Y S D bar keeps hardening after yield, so it still has some stiffness left to resist bowing. On a flat plateau the stiffness is zero, so that bar buckles the moment it yields.
+
+60
+00:19:28,100 --> 00:19:57,541
+Quick recap of the steel. All six damage states are read from strains. Bars in tension follow Ramberg Osgood, with alpha 19.38 for a strength ratio of 1.25. The buckling stress comes from a seven step iteration, treating ties as springs and using the reduced modulus. H Y S D bars can buckle above yield. And after buckling, Dhakal Maekawa takes over, starting from the real buckling stress. Next up: concrete!
+
+61
+00:20:03,433 --> 00:20:20,635
+Concrete next. And concrete has a famous weakness: it hates being pulled. Its tensile strength is only about a tenth of its compressive strength. So why model tension at all? Because cracking is our very first damage state, and cracking is a tension story.
+
+62
+00:20:21,133 --> 00:20:31,248
+The Reinhardt model, from 1984. A straight line with slope E c up to the tensile strength f t. Then a curved, softening tail down to zero.
+
+63
+00:20:31,733 --> 00:21:01,008
+The pieces. Tensile strength: 0.259 times f c k to the two thirds. For M 35 concrete that's about 2.8 megapascals. The cracking strain is f t over E c, and E c comes from the Indian bridge code, I R C 112. That gives about 32 gigapascals here, so the concrete cracks at a strain of only about 86 millionths. Tiny! And the tail ends at four times that strain.
+
+64
+00:21:02,999 --> 00:21:06,251
+But why four? It looks suspiciously round.
+
+65
+00:21:07,499 --> 00:21:30,718
+Good eye. After cracking, the strain isn't really a strain any more. It's a crack opening, smeared over the length of the element. Reinhardt's crack opening law says at what opening the crack carries no more stress. Divide that opening by the mesh size used in this study, and you land at about four times the cracking strain. So four comes from the mesh, not from thin air.
+
+66
+00:21:31,799 --> 00:21:41,740
+One more thing. Confinement doesn't change tension: ties squeeze concrete, they don't stop it cracking. So the same tension law serves both the cover and the core.
+
+67
+00:21:44,433 --> 00:22:06,166
+Now compression, starting with the cover concrete, which has no ties outside it to hold it in. The thesis uses Carreira and Chu, 1985. It's built on Popovics' famous single-expression curve: one formula that rises, peaks, and falls, all in one go. And it was validated for cylinder strengths from 10 to 70 megapascals.
+
+68
+00:22:07,666 --> 00:22:25,495
+Watch what strength does to the shape. The weak 20 megapascal concrete has a broad, gentle peak and a long tail. The strong 60 megapascal concrete has a sharp peak and a steep fall. That's what beta does: it grows with the cube of strength, so stronger concrete is more brittle.
+
+69
+00:22:27,766 --> 00:23:06,599
+Small detail, big effect. Which strength goes into these formulas? The models were calibrated on cylinders crushed in direct compression. But Indian designers specify cube strength, f c k. A cube is squat, and the platens grip it, so it reads higher. Times 0.8 converts cube to cylinder. Then concrete in a bending member performs a bit below a cylinder in pure compression, so times 0.85. Together: f c p equals 0.67 f c k. Ring a bell? It's the same 0.67 in the Indian code's stress block!
+
+70
+00:23:09,299 --> 00:23:33,330
+Now the core, inside the ties. Here's a party trick. Squeeze a sponge in your fist and press down on it: it's much harder to crush. Concrete is the same. When you press concrete, it tries to bulge sideways. The ties resist that bulge, so they squeeze back. That sideways squeeze is the confining pressure, and it makes the core both stronger and far more ductile.
+
+71
+00:23:33,799 --> 00:23:55,567
+Mander, Priestley and Park, 1988, turned that into equations. Same Popovics shape again. But the peak is now the confined strength f c c p, and the strain at the peak grows five times as fast as the strength gain. Ten percent stronger means fifty percent more strain at peak. Confinement buys ductility much more than strength.
+
+72
+00:23:57,866 --> 00:24:13,722
+How much stronger? For a circular pier, equation three point ten point four. Feed in the effective confining pressure f l prime: half of the confinement effectiveness K e, times the volumetric ratio of ties, times their yield stress.
+
+73
+00:24:14,199 --> 00:24:19,477
+Let's turn the squeeze up. Grey is the cover concrete. Red is the core.
+
+74
+00:24:22,966 --> 00:24:35,253
+More squeeze, and the red peak climbs, and slides far to the right. And notice the root and the minus sign in the formula: the benefit grows more and more slowly. Doubling the ties doesn't double the gain.
+
+75
+00:24:38,733 --> 00:24:43,162
+Why that effectiveness factor K e? Isn't all the tie steel working?
+
+76
+00:24:44,399 --> 00:25:06,921
+Not quite. Between two hoops, the squeeze travels through the concrete in arches. The concrete outside those arches, near the surface between the hoops, gets no squeeze at all. So only the effectively confined area counts. K e is that area over the core area. Spread the hoops out, the arches get deeper, and K e drops.
+
+77
+00:25:09,799 --> 00:25:37,660
+Square piers, like our representative pier, are harder. A circular hoop squeezes evenly, like a belt. A square tie pulls straight between corners, so it only really pushes where bars are held by ties or cross ties. In between, the concrete arches again, now in plan as well. K e for a rectangle, the thesis's K three r, subtracts those arch areas: the sum of the clear spacings squared, over six times the core area.
+
+78
+00:25:42,133 --> 00:25:58,949
+And since a rectangle can be confined differently in x and y, there are two confining stresses, f M x and f M y. Mander's chart, figure three point six, turns that pair into the strength gain. When they are equal, it gives the same answer as the circular formula.
+
+79
+00:26:01,233 --> 00:26:25,794
+Last piece. Earthquakes don't push once, they push back and forth. So each law needs rules for unloading and reloading. Concrete follows Mander's cyclic rules. Bars follow Prager's isotropic hardening rule, from 1955: every time the bar yields further, its yield surface grows equally in tension and compression. We met these rules back in chapter two.
+
+80
+00:26:31,267 --> 00:26:43,795
+The laws tell the analysis how materials behave. But we also need six alarm thresholds: the strain at which each damage state is declared. Think of six smoke detectors, each tuned to a different fire.
+
+81
+00:26:47,267 --> 00:26:52,144
+Here's the full set. Let's go through them, because each one has a story.
+
+82
+00:26:53,633 --> 00:27:00,425
+Cracking: the strain at peak tensile stress, straight from Reinhardt. Same as equation three point eight point two.
+
+83
+00:27:01,900 --> 00:27:20,682
+Spalling. The Carreira Chu curve has no end point, it's silent on that. So the thesis borrows Kent and Park, 1971. Their formula gives the strain where the falling branch has dropped to half the peak stress. When cover concrete has lost half its strength, it's coming off.
+
+84
+00:27:22,967 --> 00:27:35,352
+Crushing is more interesting. Mander's tests were pure axial compression, and they declared the core crushed when the first hoop snapped. The thesis says: that's not realistic for a pier. Two reasons.
+
+85
+00:27:36,967 --> 00:28:01,225
+So the thesis takes Zahn, Park and Priestley's convention from 1990. Scale the spalling strain by the same factor that confinement scales the peak strain. Remember that one plus five times the strength gain? Same factor. Crushing strain over spalling strain equals confined peak strain over unconfined peak strain. Simple and self-consistent.
+
+86
+00:28:03,500 --> 00:28:27,689
+Yielding: with no plateau, yield is the 0.2 percent proof point, so the yield strain is 0.002 plus f y over E s. For a 500 megapascal bar, that's 0.0045. Notice: more than double the elastic strain of 0.0025. Buckling: plug f b into Ramberg Osgood, as we saw.
+
+87
+00:28:28,167 --> 00:28:51,839
+And fracture. Pull a bar once in a testing machine and it stretches to about fifteen percent before it snaps. But in an earthquake, it's bent back and forth, sometimes buckled and straightened again. That's low-cycle fatigue, like bending a paperclip until it breaks. So the thesis takes a modest five percent, for every grade, every number of cycles, every tie spacing.
+
+88
+00:28:53,833 --> 00:28:58,686
+But wouldn't a cleverer model, one that counts cycles or strain rate, be more accurate?
+
+89
+00:28:59,933 --> 00:29:23,575
+Maybe! But here's the catch. The alarm thresholds must be known before the analysis, because the damage envelope is drawn from them. A limit that depends on the number of cycles is only known after the earthquake analysis has run. So it can't be used to draw the fences. The thesis is honest about it: any other model can be swapped in, as long as it gives fixed strains.
+
+90
+00:29:26,467 --> 00:29:35,083
+Figure three point seven puts the alarms on the curves. On the left, concrete in compression: grey cover, red core. On the right, a bar.
+
+91
+00:29:35,400 --> 00:29:59,867
+For M 35 concrete and 500 megapascal bars: spalling at 0.0041, crushing at 0.013. Yield at 0.0045, buckling at 0.0088, fracture at 0.05. And cracking at a minuscule 86 millionths, way too small to see on this scale. Six alarms, ready.
+
+92
+00:30:05,366 --> 00:30:23,455
+Fine-tuned models are nice. But do they work? The thesis checks them against five real columns, tested under slow, reversed cyclic pushes, by Gill, Ghee, Tanaka, and two by Bae. They're modelled in SAP 2000, with these material laws and alarm strains.
+
+93
+00:30:23,932 --> 00:30:31,966
+Figure three point eight shows a typical section: square or rectangular, ties around the edge bars, cross ties inside, loaded along y.
+
+94
+00:30:34,266 --> 00:30:54,134
+Table three point one has every input. Heights from one and a half to three metres. Axial loads up to almost 8000 kilonewtons. Concrete from 21 to 43 megapascals. And every row below is computed from the equations we've just built: buckling stresses, confined strengths, and so on.
+
+95
+00:30:54,632 --> 00:31:09,145
+Notice GillS3. Its steel has a strength ratio of 1.695, way above the usual. That much hardening pushes its buckling stress to 538, way above its 375 yield.
+
+96
+00:31:11,432 --> 00:31:24,002
+Now, I didn't want to just trust the table. So I recomputed the strains from the equations, using the table's inputs. Here's what came out. Thesis value on the left, my value on the right.
+
+97
+00:31:24,332 --> 00:31:46,290
+Every one matches, to the rounding! The yield strains, the buckling strains from Ramberg Osgood, Kent Park's spalling strains, the Zahn crushing strains, and Reinhardt's tensile strengths. That tells us two things. The equations as written in the thesis are the ones actually used. And now we really understand where every number in that table comes from.
+
+98
+00:31:48,966 --> 00:32:11,280
+Figure three point nine compares force against displacement, test against analysis. The initial stiffness matches all five within 0.82 percent. The peak strength of the first three within 1.78 percent. For the two Bae columns, the analysis overshoots the peak by about 8 and 12 percent. Still reasonable for a cyclic test.
+
+99
+00:32:13,566 --> 00:32:29,572
+What about how far a column can deflect before it's done? The thesis defines that as crushing of the core or buckling of the bars, whichever comes first. Only the Bae columns were pushed that far in the lab. The other three clearly had more to give, but the tests stopped.
+
+100
+00:32:29,899 --> 00:32:50,969
+The real Bae columns reached 5.26 and 22.15 percent more deformation than the analysis predicted. Why? In the lab, the strength faded gradually after the bars buckled. In the analysis, it drops suddenly. So the analysis calls it a day a bit early. That's the safe side to be wrong on.
+
+101
+00:32:51,466 --> 00:33:04,281
+And the first appearance of each damage state, cracking, yielding, spalling, buckling or crushing, lined up with what the experimenters saw. So the material ensemble passes. We can trust it to raise the alarms.
+
+102
+00:33:06,366 --> 00:33:14,581
+Quick check. Keep the same hoops, but space them further apart. What happens to K e, and to the confined core?
+
+103
+00:33:18,899 --> 00:33:30,080
+K e drops. The arches between the hoops get deeper, so a smaller part of the core is actually squeezed. Less squeeze means less extra strength, and above all, less ductility.
+
+104
+00:33:32,699 --> 00:34:02,314
+Recap time! Concrete in tension follows Reinhardt. The cover follows Carreira Chu, the core follows Mander, where the squeeze buys ductility. The strength used is 0.67 times the cube strength. Six alarm strains come from equations three point eleven to three point fifteen, with fracture at five percent. And the whole ensemble reproduces five real column tests. Next, we build the pier model, and then, finally, the damage envelope!
+
+105
+00:34:07,800 --> 00:34:31,110
+Remember the bridge from chapter two: simply supported decks, sitting on bearings, on single-column piers. The deck can't pass a bending moment into the pier top. So the pier is a vertical cantilever: fixed at the base, free at the top, bending in single curvature, like a flagpole in the wind. And the soil is assumed hard and competent, so the base is fully fixed.
+
+106
+00:34:34,933 --> 00:34:38,583
+Inside the computer, the pier becomes a single line, a one dimensional frame element. At the top, the pier cap is a rigid link. Most of the height stays elastic. And at the base, where the moment is biggest, sits a plastic hinge of length L p. That's where all the damage will happen.
