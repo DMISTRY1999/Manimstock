@@ -25,6 +25,9 @@ Each screen carries a small label saying whose statement it is:
 | Chapter | Video (MP4 parts) | Lecture notes | Code |
 |---|---|---|---|
 | Part I, Ch 1: The big picture | [`videos/`](videos/README.md) (narrated 1080p version being rendered) | [`notes/PartI_Ch01.md`](notes/PartI_Ch01.md) | [`part1/ch01`](part1/ch01) |
+| Part I, Ch 2: The Winkler model behind oxCaisson | scenes written and tested; 1080p render queued after Ch 1 | [`notes/PartI_Ch02.md`](notes/PartI_Ch02.md) | [`part1/ch02`](part1/ch02) |
+| Part I, Ch 3: oxCaisson-LE in homogeneous soil | scenes written and tested; render queued | [`notes/PartI_Ch03.md`](notes/PartI_Ch03.md) | [`part1/ch03`](part1/ch03) |
+| Part I, Ch 4: Soil whose stiffness changes with depth | scenes written, tests running; render queued | [`notes/PartI_Ch04.md`](notes/PartI_Ch04.md) | [`part1/ch04`](part1/ch04) |
 | everything else | in progress, chapter by chapter | | |
 
 Finished videos are stored in [`videos/`](videos/README.md) as ordinary MP4 files of about 30 minutes
