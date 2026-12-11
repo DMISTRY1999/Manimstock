@@ -9,6 +9,8 @@ Every word in that title will matter, and by the end of the series you will be a
 
 This first video covers Chapter One, the Introduction. It is short in the thesis, about ten pages, but it carries the whole motivation of the work. So we will go slowly, and wherever the thesis assumes something you may not have met yet, like inertia forces, random processes, backbone curves or probability of exceedance, we will stop and build it from the ground up.
 
+Here are today's learning objectives. By the end of this lecture you should be able to do six things. Explain why earthquake loading is different from every other loading. Write the equation of motion for a structure on shaking ground, and say what each term means. Tell the two kinds of uncertainty apart, and stationary from non-stationary processes. Describe the design philosophy of damage permitted, no collapse, and what it costs. List the reasons bridges are more vulnerable than buildings. And define risk-targeted and uniform risk-based design. Keep these six in mind; we will tick them off as we go.
+
 The chapter opens with a famous quotation from Newmark and Rosenblueth, two founders of earthquake engineering. Earthquake engineering is to the rest of engineering what psychiatry is to the rest of medicine: a study of pathological cases, to gain insight into the structure of normal beings.
 
 What does that mean for us? Under everyday loads a structure is calm. It stays elastic, nothing cracks, and its hidden weaknesses stay hidden. An earthquake is the extreme case. It pushes the structure to its limits, and suddenly you see where it is strong and where it is weak.
@@ -18,7 +20,7 @@ So why should a student of structures care about this?
 Because an earthquake is a stress test of the whole structure. The thesis says it plainly: the core intent of earthquake engineering is to understand how a structure behaves and to identify its strengths and weaknesses. Those lessons, about load paths, about ductility, about which element fails first, improve design whatever the loading is.
 
 
-## C1S01_EighteenLoads  (starts at 00:02:08)
+## C1S01_EighteenLoads  (starts at 00:02:53)
 
 Section one point zero asks a simple question. Why is earthquake loading special? To answer it, the thesis first lists every loading that can act on a structure. It counts eighteen of them.
 
@@ -45,7 +47,7 @@ Because the earthquake never pushes on the structure directly. What the fault ru
 Watch. The ground moves to the right, the base follows, and the mass is left behind for an instant. The column bends, and that bending is where the force comes from. Then the mass catches up and overshoots, and the story repeats.
 
 
-## C1S02_StaticDynamic  (starts at 00:05:19)
+## C1S02_StaticDynamic  (starts at 00:06:11)
 
 The second way to sort loadings is static versus dynamic. The thesis gives the rule: it depends on the magnitude of the inertial effects caused by the rate at which the load is applied. If inertial effects are small, the load is static. If they are significant, the load is dynamic. To really understand that sentence, we need Newton's second law and one equation of motion.
 
@@ -89,8 +91,12 @@ Notice that imposed load appears twice. Is that a mistake? No. The same name can
 
 And in the random column, only two names: wind and earthquake. Those are the two most random dynamic loadings. Hold on to them; they are about to be compared head to head.
 
+Let me check that this has landed. A pier has a natural period of one second, and the ground shakes harmonically at one hertz. What happens, and what limits the response?
 
-## C1S03_DeterministicRandom  (starts at 00:12:41)
+This is resonance. The forcing frequency equals the natural frequency, so the stiffness and inertia terms cancel. Only damping is left to limit the response. The amplification becomes one over two zeta, which is about ten for five percent damping. That is why real ground motions, with energy near a pier's period, are so dangerous.
+
+
+## C1S03_DeterministicRandom  (starts at 00:14:25)
 
 Among dynamic loadings, the thesis draws one more line. If the variation of the loading in time has a recognisable pattern throughout its duration, the loading is deterministic. If it has no recognisable pattern, it is random. This is Figure one point one.
 
@@ -104,8 +110,12 @@ If a random load can never be predicted, how can we design for it?
 
 We stop trying to predict the exact history. Instead, we describe it with statistics: its mean, its variance, its probability distribution, its frequency content. Then design asks a probabilistic question: how likely is it that the load, or the structural response, will exceed some level? That single change of question is the seed from which the whole risk-based design of this thesis grows.
 
+A quick check. Which of these four is a random dynamic loading? A machine running at constant speed, a blast wave from a known charge, wind on a long-span deck, or the self-weight of the deck?
 
-## C1S04_Uncertainty  (starts at 00:14:28)
+The answer is c, wind. Its future history cannot be predicted, only described statistically. The machine is periodic and deterministic. The blast is deterministic but aperiodic. And self-weight is static.
+
+
+## C1S04_Uncertainty  (starts at 00:16:52)
 
 Next, the thesis makes a point that sounds obvious but has deep consequences. All eighteen loadings, and all our estimates of them, carry uncertainty. Some more than others. So we can never be one hundred percent sure about a particular estimate of a loading's intensity.
 
@@ -136,7 +146,7 @@ Here is the same idea as a picture. The amber curve is the true distribution of 
 The lesson the thesis draws is simple. It is of prime importance to account for uncertainties, both kinds, if we want real confidence in our estimates of loading intensity. Hold on to that. It is exactly what risk-based design will do.
 
 
-## C1S05_Stationarity  (starts at 00:18:46)
+## C1S05_Stationarity  (starts at 00:21:20)
 
 Among all eighteen loadings, earthquake and wind are the two most random dynamic loadings. So why does the thesis call earthquakes special, and not wind? The answer comes from the theory of random vibrations, and one word: stationarity. To understand it, we need one more tool, the random process.
 
@@ -160,8 +170,12 @@ And why does that demand a different design approach?
 
 Because each filter removes one of our usual comforts. Non-stationary randomness is highly complex to characterise, even with sophisticated statistical tools. And because it is a displacement loading, the forces it creates depend on the structure itself, on its stiffness, strength and mass. The comfortable logic of conventional design, take a known load and check the strength, no longer fits. Earthquakes, the thesis concludes, require special attention among all eighteen loadings, and earthquake-resistant design needs a different approach.
 
+Check your understanding. Why do we call an earthquake ground motion non-stationary, while a few minutes of steady wind can be treated as stationary?
 
-## C1S06_History  (starts at 00:22:33)
+Because the statistics of the earthquake change with time. Its intensity builds up, stays strong for a few seconds, and then decays, and its frequency content shifts too. Over a few minutes, steady wind keeps roughly the same mean and variance, so its statistics do not depend on when you look.
+
+
+## C1S06_History  (starts at 00:25:43)
 
 Section one point one turns from loading to design. It opens with a short history. Over the past one hundred and fifty years, earthquake-resistant design has grown from a practice based on observation into a sophisticated engineering method.
 
@@ -176,7 +190,7 @@ After the Second World War, computers and experiments changed everything. Respon
 By the end of the twentieth century, earthquake-resistant design had become an internationally recognised discipline, supported by universities, research institutes and Standards organisations. That is the field this thesis belongs to.
 
 
-## C1S07_DesignPhilosophy  (starts at 00:23:58)
+## C1S07_DesignPhilosophy  (starts at 00:27:06)
 
 Section one point one point one is about design philosophy. Traditional design focused on preventing failure, and it assumed the loads to be deterministic. Pick a load, multiply it by a safety factor, make sure the member stays strong enough. That works well when the uncertainty is mild, or when the variability can be characterised.
 
@@ -217,7 +231,7 @@ Good question, and the answer confirms the whole idea. Testing machines are run 
 So the conclusion of Figure one point three: since an earthquake imposes displacement demands, the inherent inelasticity of the structure, even past its peak strength, can be used. A force loading cannot be continued once the peak is reached.
 
 
-## C1S08_ForceDemand  (starts at 00:29:25)
+## C1S08_ForceDemand  (starts at 00:32:49)
 
 There is one more consequence of displacement loading, and it is subtle. Since the earthquake imposes displacement demands, the force demand it induces depends on the structure's own capacity, its backbone curve.
 
@@ -235,10 +249,18 @@ So the elastic structure reaches delta d with force V e. A structure with half t
 
 The ratio of the elastic force to the yield strength is the response reduction factor, R. The ratio of the peak displacement to the yield displacement is the ductility demand, mu. Under the equal displacement approximation, R is about equal to mu. And so codes let you design for V e divided by R, a much smaller force, on one condition: the structure must have the ductility, the displacement capacity, to reach delta d without collapsing. That is why seismic codes insist on careful detailing, such as closely spaced confining hoops in the plastic hinge zone.
 
+Let us put numbers on it, as a worked example. Suppose an elastic pier would need one thousand kilonewtons to stay elastic, and would reach a peak displacement of forty millimetres.
+
+The code allows a response reduction factor of four. So we design the pier for one thousand divided by four, two hundred and fifty kilonewtons.
+
+With the same initial stiffness, the weaker pier yields at a quarter of the displacement, ten millimetres.
+
+But by equal displacement it still reaches forty millimetres. So its ductility demand is forty over ten, four, equal to R. Seventy-five percent of the force has been saved, and the price is a pier that must deform four times beyond yield without collapsing.
+
 Keep in mind that this reduced-force design is exactly what the thesis will question later: does a pier designed this way end up with an acceptable, and uniform, risk of collapse? The thesis also notes that the approach to allowing damage in bridges is different from the conventional approach for buildings. That comparison is next.
 
 
-## C1S09_BridgesBuildings  (starts at 00:32:22)
+## C1S09_BridgesBuildings  (starts at 00:36:34)
 
 Section one point one point two compares bridges and buildings. Globally, the most common building system is the moment-resisting frame, an M R F: beams and columns joined rigidly so that the joints transfer moments. For bridges, the most common substructure varies from country to country, even region to region, depending on available space, local practice, economy and aesthetics.
 
@@ -286,8 +308,12 @@ Because it means that, for this kind of bridge, the bridge's fate is the pier's 
 
 Let us collect the seven differences. Configuration, vibration units, natural modes, damping, redundancy, P delta effects, and the design principle. And the thesis's conclusion: owing to the displacement-based loading of earthquakes and the high uncertainty attached to them, design shifted from elastic design towards damage-permitted-no-collapse design, and for single-column bridges, all of that damage is concentrated in the pier.
 
+Let us test that list. Which of these is not a reason a single-column bridge is more vulnerable than a building? Little redundancy, lower damping, many higher modes contributing, or larger P delta effects?
 
-## C1S10_CollapseProof  (starts at 00:39:56)
+The odd one out is c. A bridge responds mostly in its fundamental mode; it is the building with many storeys that has important higher modes. The other three are genuine reasons for the extra vulnerability of bridges.
+
+
+## C1S10_CollapseProof  (starts at 00:44:59)
 
 Section one point one point three asks an uncomfortable question. Does no-collapse design ensure collapse-proof structures? The thesis's answer is no, and the reasoning is worth following carefully, because it leads straight to the idea of risk.
 
@@ -321,8 +347,12 @@ Multiply the fragility by how frequently each intensity occurs, and add up over 
 
 Lambda C equals the integral of the probability of collapse given an intensity x, times the absolute slope of the hazard curve at x. Do not worry if this feels fast. We will build every piece of it slowly in Chapters Two and Four. For now, take away the key point of Section one point one point three: theoretical risk estimates are never zero, but they can be kept within acceptable limits. Those limits are subjective, and depend on several factors, which the thesis discusses in Section two point three of Chapter Two.
 
+One question before we move on. Can a pier designed to the no-collapse philosophy have exactly zero probability of collapse?
 
-## C1S11_RiskBased  (starts at 00:44:34)
+No. The ground motion it will meet is uncertain, and so is its own capacity. The two distributions always overlap a little, so the probability of collapse is never zero. What design can do is keep it within an acceptable limit.
+
+
+## C1S11_RiskBased  (starts at 00:50:07)
 
 Section one point two, risk-based design. Besides the risk of collapse, the risks of other damage states may also matter: slight damage, moderate damage, extensive damage. And risk can be expressed in words that matter to people who are not engineers.
 
@@ -349,7 +379,7 @@ With uniform risk in each category, the consequences of an earthquake can be ant
 So the core intent of category-wise uniform risk-based design is not only to keep the risk below an acceptable upper bound, but also above a target lower bound, so that risk estimates stay uniform for a given category.
 
 
-## C1S12_IntentOrganisation  (starts at 00:48:31)
+## C1S12_IntentOrganisation  (starts at 00:54:09)
 
 Section one point three states the intent of the study. Given the importance of uniform risk for bridges of the same category in a region, the primary intent is to develop a category-wise uniform risk-based earthquake-resistant design procedure for single-column reinforced concrete bridge piers.
 
@@ -423,4 +453,4 @@ Question 6. Why does uniform risk need a lower bound as well as an upper bound? 
 
 To keep risk uniform, and so predictable, within a category, and avoid spending resources unevenly.
 
-That is the end of Chapter One. In the next video, Chapter Two, we review the literature: design approaches from force-based to risk-based, damage indices, fragility, hazard, and the gaps that this thesis sets out to fill. See you there.
+That is the end of Chapter One. In the next video, Chapter Two, we review the literature: design approaches from force-based to risk-based, damage indices, fragility, hazard, and the gaps that this thesis sets out to fill. See you in the next lecture.

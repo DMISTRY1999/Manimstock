@@ -1,0 +1,387 @@
+1
+00:00:00,000 --> 00:00:21,508
+Welcome. This is a lecture series on one PhD thesis, from start to finish. The thesis is called Uniform Risk-Based Earthquake-Resistant Design of Single-Column R C Bridge Piers, involving Tri-directional Nonlinear Analysis. It was written by Trishit Chandra at I I T Madras, in 2025.
+
+2
+00:00:22,000 --> 00:00:41,885
+Every word in that title will matter, and by the end of the series you will be able to explain each of them. Uniform risk. Earthquake-resistant design. Single-column piers. Tri-directional. Nonlinear. Let me underline them one by one, because each is a promise of something we will learn.
+
+3
+00:00:43,366 --> 00:01:05,722
+This first video covers Chapter One, the Introduction. It is short in the thesis, about ten pages, but it carries the whole motivation of the work. So we will go slowly, and wherever the thesis assumes something you may not have met yet, like inertia forces, random processes, backbone curves or probability of exceedance, we will stop and build it from the ground up.
+
+4
+00:01:08,000 --> 00:01:46,282
+Here are today's learning objectives. By the end of this lecture you should be able to do six things. Explain why earthquake loading is different from every other loading. Write the equation of motion for a structure on shaking ground, and say what each term means. Tell the two kinds of uncertainty apart, and stationary from non-stationary processes. Describe the design philosophy of damage permitted, no collapse, and what it costs. List the reasons bridges are more vulnerable than buildings. And define risk-targeted and uniform risk-based design. Keep these six in mind; we will tick them off as we go.
+
+5
+00:01:47,800 --> 00:02:05,216
+The chapter opens with a famous quotation from Newmark and Rosenblueth, two founders of earthquake engineering. Earthquake engineering is to the rest of engineering what psychiatry is to the rest of medicine: a study of pathological cases, to gain insight into the structure of normal beings.
+
+6
+00:02:07,700 --> 00:02:24,840
+What does that mean for us? Under everyday loads a structure is calm. It stays elastic, nothing cracks, and its hidden weaknesses stay hidden. An earthquake is the extreme case. It pushes the structure to its limits, and suddenly you see where it is strong and where it is weak.
+
+7
+00:02:26,833 --> 00:02:29,329
+So why should a student of structures care about this?
+
+8
+00:02:30,566 --> 00:02:51,105
+Because an earthquake is a stress test of the whole structure. The thesis says it plainly: the core intent of earthquake engineering is to understand how a structure behaves and to identify its strengths and weaknesses. Those lessons, about load paths, about ductility, about which element fails first, improve design whatever the loading is.
+
+9
+00:02:55,900 --> 00:03:08,017
+Section one point zero asks a simple question. Why is earthquake loading special? To answer it, the thesis first lists every loading that can act on a structure. It counts eighteen of them.
+
+10
+00:03:10,300 --> 00:03:27,034
+Here they are. Dead load, imposed load, snow, earth pressure, construction load, prestress, wind, liquid pressure, machine vibration, blast and impact. Then creep, shrinkage, elastic shortening, solar temperature, fire, earthquake, and foundation settlement.
+
+11
+00:03:27,533 --> 00:03:43,397
+The first way to sort them is by their type of action. Some loadings act as forces. Others act as imposed displacements, or deformations. The thesis calls these two families force loads and displacement effects. This is Table one point one.
+
+12
+00:03:46,866 --> 00:04:02,702
+Take a simple cantilever, a column fixed at the base. On the left, I push its top with a known force P. That is a force load. I decide the force. How far the top moves is then the structure's business. It depends on the stiffness.
+
+13
+00:04:03,200 --> 00:04:20,822
+On the right, I do something different. I take hold of the ground and move the base sideways by a known amount, delta. That is a displacement effect. I decide the movement. The force that develops is now the structure's business: it is the stiffness times the deformation it is forced into.
+
+14
+00:04:22,800 --> 00:04:25,332
+Does a displacement effect always create a force?
+
+15
+00:04:26,566 --> 00:04:49,896
+No, and this is a lovely subtlety. A displacement effect creates force only when the structure is not free to follow the movement. A free steel bar that warms up simply gets longer, and carries no stress at all. Clamp both ends, and the very same warming produces a large compressive force. So with displacement effects, the force depends on the structure, not just on the load.
+
+16
+00:04:52,766 --> 00:05:13,007
+Now the table. Eleven force loads on the left: dead, imposed, snow, earth pressure, construction, prestress, wind, liquid pressure, machine vibration, blast and impact. Seven displacement effects on the right: creep, shrinkage, elastic shortening, solar temperature, fire temperature, earthquake, and foundation settlement.
+
+17
+00:05:15,000 --> 00:05:23,514
+Look where earthquake sits. Not with wind, which pushes on a structure, but with settlement and shrinkage. Earthquake is a displacement effect.
+
+18
+00:05:25,800 --> 00:05:28,852
+Why is an earthquake a displacement effect and not a force?
+
+19
+00:05:30,100 --> 00:05:54,138
+Because the earthquake never pushes on the structure directly. What the fault rupture sends out is ground motion. The ground under the foundation moves back and forth, and drags the base of the structure with it. The mass on top wants to stay where it is, so it lags behind, and the column bends. Every force in the structure comes from its own mass and its own stiffness reacting to that imposed movement.
+
+20
+00:05:55,633 --> 00:06:09,691
+Watch. The ground moves to the right, the base follows, and the mass is left behind for an instant. The column bends, and that bending is where the force comes from. Then the mass catches up and overshoots, and the story repeats.
+
+21
+00:06:13,400 --> 00:06:37,757
+The second way to sort loadings is static versus dynamic. The thesis gives the rule: it depends on the magnitude of the inertial effects caused by the rate at which the load is applied. If inertial effects are small, the load is static. If they are significant, the load is dynamic. To really understand that sentence, we need Newton's second law and one equation of motion.
+
+22
+00:06:40,033 --> 00:07:00,203
+Picture a bridge pier carrying a deck. Almost all the mass is in the deck, up at the top. The column is the spring that holds it. So we lump everything into one mass, m, on top of one spring of stiffness k. One mass, moving sideways: a single degree of freedom. We call it an S D O F system.
+
+23
+00:07:00,700 --> 00:07:12,295
+Newton's second law for that mass gives the equation of motion: m times the acceleration, plus c times the velocity, plus k times the displacement, equals the applied load p of t.
+
+24
+00:07:12,766 --> 00:07:33,811
+Each term is a force. m u double dot is the inertia force: the resistance of the mass to being accelerated. c u dot is the damping force, energy lost to friction and cracking. k u is the elastic restoring force from the bent column. And p of t is the load. The equation says the load is shared between these three.
+
+25
+00:07:35,800 --> 00:07:37,281
+So when is a load 'static'?
+
+26
+00:07:38,500 --> 00:08:05,631
+When the load changes so slowly that the mass hardly accelerates. Then the inertia term m u double dot is tiny, the damping term is tiny too, and the equation collapses to k u equals p. The spring alone carries the load, exactly as in your static analysis courses. But when the load changes quickly, the acceleration is large, the inertia force is large, and we cannot ignore it. That is a dynamic load.
+
+27
+00:08:08,500 --> 00:08:28,940
+But slow compared to what? Every structure has its own clock. Pull the mass aside and let go, and it swings back and forth at its natural circular frequency, omega n, equal to the square root of k over m. The time for one full swing is the natural period, T n, equal to two pi times the square root of m over k.
+
+28
+00:08:29,433 --> 00:08:43,782
+A heavy deck on a slender column has a long period. A light, stocky structure has a short period. A load is 'slow' if it builds up over a time much longer than T n, and 'fast' if it builds up in a time comparable to, or shorter than, T n.
+
+29
+00:08:47,066 --> 00:09:04,699
+Here is the classic experiment. Apply a load that rises in a straight line from zero to a final value p zero, over a rise time t r, and then stays constant. The static answer would be p zero over k. I plot the displacement divided by that static value.
+
+30
+00:09:05,666 --> 00:09:38,606
+Green: the load takes four natural periods to build up. The structure follows it almost perfectly and settles at one. That is static behaviour. Blue: rise time equal to one period. Interesting, still exactly one. Amber: half a period, and the response overshoots to about one point six. Red: the load appears almost instantly, and the displacement shoots to two, twice the static value, and keeps oscillating. Same final load, very different peaks. The only thing that changed was the speed.
+
+31
+00:09:39,100 --> 00:10:03,997
+For this ramp load, the peak can be written exactly. The dynamic amplification factor is one plus the absolute value of sine of pi t r over T n, divided by pi t r over T n. As t r over T n grows large, the second term dies away and we recover the static answer of one. As it shrinks to zero, the term tends to one, and the factor tends to two.
+
+32
+00:10:06,266 --> 00:10:26,103
+A second classic case is a load that oscillates like a sine wave, with frequency omega. The steady-state amplitude, divided by the static displacement, is the deformation response factor R d. Here xi is the damping ratio: the damping as a fraction of the critical damping that would stop all oscillation.
+
+33
+00:10:26,600 --> 00:11:08,467
+Three regions. On the far left, the load is slow, omega much less than omega n, and R d is one: static. On the far right, the load is so fast that the mass cannot follow it at all, and the response becomes small. And in the middle, when the loading frequency matches the natural frequency, we get resonance. With five percent damping the response is ten times the static value, which is off the top of this plot. This is exactly why earthquakes with energy near a structure's natural period are so dangerous, and why damping matters so much. Keep this picture in mind: it is the seed of the response spectrum, which we will meet in Chapter Two.
+
+34
+00:11:10,766 --> 00:11:24,645
+Now let us write this equation for an earthquake. No one pushes on the mass. Instead, the ground moves by u g of t. The total displacement of the mass is the ground movement plus the deformation of the column, u.
+
+35
+00:11:25,133 --> 00:11:39,892
+The spring and damper only feel the relative movement, u. But Newton's law cares about the true, total acceleration of the mass. So the inertia force uses u t double dot, and there is no external force on the right-hand side at all.
+
+36
+00:11:40,366 --> 00:11:53,590
+Substitute u t double dot equals u g double dot plus u double dot, and move the ground term to the right. We get m u double dot plus c u dot plus k u equals minus m times the ground acceleration.
+
+37
+00:11:55,566 --> 00:11:57,721
+Then isn't the earthquake a force after all?
+
+38
+00:11:58,966 --> 00:12:31,197
+It looks like one, but notice what kind of force it is. Minus m u g double dot is an effective force. Nobody applies it. It is the bookkeeping that appears when we describe the motion relative to the moving ground. And it is proportional to the structure's own mass. A heavier deck gets a bigger effective force from the very same earthquake. The actual internal force, k u, depends on how the structure's own stiffness and damping respond. That is precisely what it means for the earthquake to be a displacement effect.
+
+39
+00:12:34,066 --> 00:13:00,282
+With that in hand, Table one point two sorts all eighteen loadings. Static loadings on the left: dead load, imposed load in buildings, snow, earth pressure, construction, prestress, liquid pressure, and all the slow displacement effects, creep, shrinkage, elastic shortening, solar temperature, settlement and fire. Then the dynamic loadings, split into two groups we will study next: deterministic ones, and random ones.
+
+40
+00:13:02,266 --> 00:13:31,841
+Notice that imposed load appears twice. Is that a mistake? No. The same name can be static in one context and dynamic in another. In a building, imposed load means people, furniture and equipment, which hardly ever cause real dynamic action. On a bridge, imposed load means moving vehicles, which do. Context decides. The same is true of earth pressure, construction and liquid pressure loads, which also appear in both columns.
+
+41
+00:13:34,333 --> 00:13:45,210
+And in the random column, only two names: wind and earthquake. Those are the two most random dynamic loadings. Hold on to them; they are about to be compared head to head.
+
+42
+00:13:47,300 --> 00:13:57,334
+Let me check that this has landed. A pier has a natural period of one second, and the ground shakes harmonically at one hertz. What happens, and what limits the response?
+
+43
+00:14:01,666 --> 00:14:24,089
+This is resonance. The forcing frequency equals the natural frequency, so the stiffness and inertia terms cancel. Only damping is left to limit the response. The amplification becomes one over two zeta, which is about ten for five percent damping. That is why real ground motions, with energy near a pier's period, are so dangerous.
+
+44
+00:14:28,133 --> 00:14:45,431
+Among dynamic loadings, the thesis draws one more line. If the variation of the loading in time has a recognisable pattern throughout its duration, the loading is deterministic. If it has no recognisable pattern, it is random. This is Figure one point one.
+
+45
+00:14:47,699 --> 00:15:05,627
+Deterministic first. The upper-left curve is periodic: it repeats itself exactly after a fixed interval, like the force from an unbalanced rotating machine. Know one cycle, and you know the whole history. You can write it as a function of time, F of t plus T equals F of t.
+
+46
+00:15:06,099 --> 00:15:25,844
+The lower-left curve is aperiodic. It does not repeat, but it still has a clear, describable shape. A blast pressure, for example: a sudden peak, a decay, a small negative phase, and then nothing. Impact loads are similar. We can still write a formula for it, so it is still deterministic.
+
+47
+00:15:26,333 --> 00:15:43,951
+Now the right side. Random loading. There is no recognisable pattern. At any instant, you cannot say what the next value will be. Here are three records of the same kind of random loading. Same process, same statistics, three completely different histories.
+
+48
+00:15:45,933 --> 00:15:49,743
+If a random load can never be predicted, how can we design for it?
+
+49
+00:15:50,966 --> 00:16:15,737
+We stop trying to predict the exact history. Instead, we describe it with statistics: its mean, its variance, its probability distribution, its frequency content. Then design asks a probabilistic question: how likely is it that the load, or the structural response, will exceed some level? That single change of question is the seed from which the whole risk-based design of this thesis grows.
+
+50
+00:16:19,433 --> 00:16:31,852
+A quick check. Which of these four is a random dynamic loading? A machine running at constant speed, a blast wave from a known charge, wind on a long-span deck, or the self-weight of the deck?
+
+51
+00:16:36,199 --> 00:16:50,926
+The answer is c, wind. Its future history cannot be predicted, only described statistically. The machine is periodic and deterministic. The blast is deterministic but aperiodic. And self-weight is static.
+
+52
+00:16:54,966 --> 00:17:11,519
+Next, the thesis makes a point that sounds obvious but has deep consequences. All eighteen loadings, and all our estimates of them, carry uncertainty. Some more than others. So we can never be one hundred percent sure about a particular estimate of a loading's intensity.
+
+53
+00:17:13,799 --> 00:17:32,275
+Before we classify uncertainty, we need a tool to describe it. Suppose I measure the wind speed at one location, again and again, thousands of times. Each measurement is a little different. A quantity like that, whose value we can only describe by its chances, is called a random variable.
+
+54
+00:17:32,766 --> 00:17:52,452
+Plot how often each range of values occurs, and scale the bars so their total area is one. With more and more measurements, the jagged histogram settles onto a smooth curve. That curve is the probability density function. The area under it between two values is the probability that the variable falls between them.
+
+55
+00:17:52,932 --> 00:18:12,896
+Two numbers summarise it. The mean, mu, is the centre, the long-run average. The standard deviation, sigma, is the typical spread around the mean; its square is the variance. Remember these words, mean, variance and distribution. The thesis will use them in a moment to separate wind from earthquakes.
+
+56
+00:18:13,366 --> 00:18:25,177
+And one more idea that we will use again and again. The area in the far right tail, beyond some value, is the probability that the value is exceeded. Structural safety lives in these tails.
+
+57
+00:18:27,466 --> 00:18:45,556
+The thesis names two sources of uncertainty. Aleatory uncertainty comes from the natural randomness of the loading itself. The word comes from the Latin for a die. It is inherent, and it cannot be reduced. However carefully you study a fair die, you still cannot predict the next throw.
+
+58
+00:18:46,032 --> 00:19:01,409
+Epistemic uncertainty comes from our insufficient knowledge about the loading: our imperfect understanding and characterisation of it. The word comes from the Greek for knowledge. This kind can be reduced, by collecting more data or by building better models.
+
+59
+00:19:02,899 --> 00:19:18,312
+The thesis's example of aleatory uncertainty is the wind. Measured wind speed fluctuates rapidly and arbitrarily from one instant to the next. No amount of study will let you predict the gust at the next second. That randomness is part of nature.
+
+60
+00:19:21,599 --> 00:19:39,749
+For epistemic uncertainty, the thesis gives a striking example. At a certain location, ten years of measurements show a maximum wind speed of eighty-eight kilometres per hour. Each bar here is the strongest wind of one year. The numbers are illustrative, but the story is the thesis's.
+
+61
+00:19:40,232 --> 00:19:53,866
+If we designed for eighty-eight, we would feel safe. But historical records suggest that wind speeds of more than one hundred and fifty kilometres per hour can occur within two to three centuries. Let me run the clock forward.
+
+62
+00:19:55,866 --> 00:19:58,496
+Why did ten years of data mislead us so badly?
+
+63
+00:19:59,732 --> 00:20:28,147
+Because rare events are rare. A ten-year record will almost never contain the kind of wind that comes once in two hundred years. So the largest value we have seen is a gross underestimate of what is possible. Nothing about the wind changed between year ten and year two hundred. What changed is how much we know. That is why this is epistemic uncertainty, and why it can be reduced, by longer records, by historical data, and by better physical models.
+
+64
+00:20:32,032 --> 00:21:03,307
+Here is the same idea as a picture. The amber curve is the true distribution of the annual maximum wind. Nobody knows it exactly. Every time we estimate it from a finite record, we get a slightly different curve. With ten years of data, the estimates scatter widely. With fifty, less. With two hundred, they hug the truth. The aleatory scatter, the width of the amber curve itself, never goes away. The epistemic scatter, the disagreement between the estimates, does.
+
+65
+00:21:03,799 --> 00:21:18,857
+The lesson the thesis draws is simple. It is of prime importance to account for uncertainties, both kinds, if we want real confidence in our estimates of loading intensity. Hold on to that. It is exactly what risk-based design will do.
+
+66
+00:21:22,533 --> 00:21:42,242
+Among all eighteen loadings, earthquake and wind are the two most random dynamic loadings. So why does the thesis call earthquakes special, and not wind? The answer comes from the theory of random vibrations, and one word: stationarity. To understand it, we need one more tool, the random process.
+
+67
+00:21:44,533 --> 00:22:03,938
+A random variable was one number with a distribution. A random process is a whole function of time with a distribution. Think of four anemometers in four identical storms, or the same storm on four different days. Each gives a different history. The collection of all possible histories is called the ensemble.
+
+68
+00:22:04,433 --> 00:22:28,557
+Now freeze time at one instant, t one, and look down the ensemble. Across all the histories, the values at that instant have a mean and a variance. This is the ensemble mean, written E of v of t. Now slide the instant along. For wind, the ensemble statistics stay essentially the same: the mean wind speed and the spread of gusts around it do not depend on which instant you pick.
+
+69
+00:22:30,033 --> 00:22:39,077
+A process whose statistical parameters, mean, variance, distribution, do not change with time is called stationary. Time-invariant statistics.
+
+70
+00:22:42,366 --> 00:22:57,089
+Figure one point two puts the two side by side. On the left, wind velocity. It fluctuates randomly about a mean that is flat: the expected value E of v of t is constant in time. Wind is a stationary random process.
+
+71
+00:22:57,566 --> 00:23:22,532
+On the right, the ground acceleration of an earthquake. It starts quietly, builds up to a strong-motion phase lasting a few seconds, and then decays. The statistics of this process, the level of shaking that you should expect, its variance, change drastically from one instant to the next. The thesis marks this time-varying statistic as E of a of t. An earthquake is a non-stationary random process.
+
+72
+00:23:25,933 --> 00:23:41,304
+Here is a simple way to model what we just saw, and it explains the word non-stationary nicely. Take a stationary random signal, w of t, and multiply it by a deterministic envelope function, e of t, that rises, stays flat, and decays.
+
+73
+00:23:41,799 --> 00:24:07,942
+The product has a variance equal to e of t squared times the variance of w. Since e of t changes with time, the variance changes with time. That is non-stationarity in its plainest form. Real earthquakes are even harder: their frequency content also drifts during the shaking, with quick high-frequency waves arriving first and slower waves later. So both the amplitude and the frequency content are time-varying.
+
+74
+00:24:10,233 --> 00:24:28,974
+Now we can put the whole argument together, exactly as the thesis does. Of the eighteen loadings, seven act as displacement effects. Of those seven, only one is dynamic. That one is random. And it is non-stationary. One loading survives every filter: the earthquake.
+
+75
+00:24:30,966 --> 00:24:33,693
+And why does that demand a different design approach?
+
+76
+00:24:34,933 --> 00:25:08,788
+Because each filter removes one of our usual comforts. Non-stationary randomness is highly complex to characterise, even with sophisticated statistical tools. And because it is a displacement loading, the forces it creates depend on the structure itself, on its stiffness, strength and mass. The comfortable logic of conventional design, take a known load and check the strength, no longer fits. Earthquakes, the thesis concludes, require special attention among all eighteen loadings, and earthquake-resistant design needs a different approach.
+
+77
+00:25:11,466 --> 00:25:19,626
+Check your understanding. Why do we call an earthquake ground motion non-stationary, while a few minutes of steady wind can be treated as stationary?
+
+78
+00:25:23,966 --> 00:25:41,484
+Because the statistics of the earthquake change with time. Its intensity builds up, stays strong for a few seconds, and then decays, and its frequency content shifts too. Over a few minutes, steady wind keeps roughly the same mean and variance, so its statistics do not depend on when you look.
+
+79
+00:25:45,533 --> 00:26:00,826
+Section one point one turns from loading to design. It opens with a short history. Over the past one hundred and fifty years, earthquake-resistant design has grown from a practice based on observation into a sophisticated engineering method.
+
+80
+00:26:03,099 --> 00:26:16,194
+In the late nineteenth century, pioneers like Robert Mallet and John Milne laid the groundwork, by applying the young science of seismology to structural design. The thesis cites Reitherman's history of the field for this.
+
+81
+00:26:16,666 --> 00:26:24,597
+The twentieth century brought rapid progress, driven, sadly, by destruction. The 1906 San Francisco earthquake,
+
+82
+00:26:25,066 --> 00:26:33,866
+and the 1923 Kanto earthquake in Japan, motivated formal earthquake-resistant design Standards and better methods of analysis.
+
+83
+00:26:34,366 --> 00:26:50,584
+After the Second World War, computers and experiments changed everything. Response spectrum analysis, which grows straight out of the resonance curve we drew earlier, and shake table testing, where real structures are shaken in the laboratory, refined the design approaches.
+
+84
+00:26:51,066 --> 00:27:05,082
+By the end of the twentieth century, earthquake-resistant design had become an internationally recognised discipline, supported by universities, research institutes and Standards organisations. That is the field this thesis belongs to.
+
+85
+00:27:09,266 --> 00:27:29,979
+Section one point one point one is about design philosophy. Traditional design focused on preventing failure, and it assumed the loads to be deterministic. Pick a load, multiply it by a safety factor, make sure the member stays strong enough. That works well when the uncertainty is mild, or when the variability can be characterised.
+
+86
+00:27:30,466 --> 00:27:38,817
+For earthquakes, neither is true. The uncertainty is large, and the variability cannot be characterised. So what should we do?
+
+87
+00:27:41,099 --> 00:28:01,787
+To talk about damage, we need one picture that every chapter of this thesis uses. Take a pier and push its top sideways, slowly, with a force V. Record the top displacement, delta. Plot V against delta. The curve you get is the force-deformation curve, also called the backbone curve, or the pushover curve.
+
+88
+00:28:02,132 --> 00:28:13,299
+First, the elastic stage. The pier behaves almost like a spring. The concrete cracks on the tension side and the slope drops slightly, but if you let go, the top comes back.
+
+89
+00:28:13,799 --> 00:28:28,547
+Then yield. The longitudinal steel bars near the base, where the bending moment is largest, start to yield. Beyond this point the slope flattens dramatically. The pier keeps moving, but its resistance grows only slowly.
+
+90
+00:28:29,032 --> 00:28:42,326
+The resistance reaches its maximum. That peak is the lateral force capacity, V c. By now the base has formed a plastic hinge: a short zone where the steel yields repeatedly and the concrete cover begins to spall.
+
+91
+00:28:42,799 --> 00:29:02,846
+After the peak, the curve goes down. The core concrete crushes, bars may buckle, and the resistance falls. The pier can still move further, but it carries less and less force. At some point it can no longer hold itself up. That displacement is the lateral displacement capacity, delta c. Beyond it, collapse.
+
+92
+00:29:07,266 --> 00:29:25,628
+Here is the backbone curve again, in blue. Now suppose a severe earthquake demands a displacement of four and a half units. If we wanted the pier to stay elastic, undamaged, all the way there, it would have to follow the red line. It would have to resist a force more than four times its actual capacity.
+
+93
+00:29:26,099 --> 00:29:46,453
+That means a much bigger column, a much bigger foundation, far more steel and concrete, all for an event that may never happen during the bridge's life. The thesis puts it simply: designing structures to remain elastic, or undamaged, during severe earthquakes is not always feasible, because it would require resources beyond what is practical.
+
+94
+00:29:46,932 --> 00:29:59,151
+So the modest, practical approach is to permit controlled damage, without collapse. That principle is the foundation of earthquake-resistant design. The thesis calls it damage-permitted-no-collapse design.
+
+95
+00:30:01,432 --> 00:30:06,315
+Why does 'damage-permitted' work for earthquakes, but not for, say, a heavy load?
+
+96
+00:30:07,532 --> 00:30:24,901
+The thesis's answer is the one we prepared in the first part. An earthquake is a displacement loading. A displacement loading lets the structure use its inelastic reserve, even beyond the peak of the curve. A force loading does not. Figure one point three makes this precise.
+
+97
+00:30:29,199 --> 00:30:39,766
+On the left, displacement loading. The earthquake imposes a displacement demand. Suppose the demand is before the peak: delta pre d. We go along the axis to delta pre d, up to the curve, and read the force that develops: V pre d. The pier is damaged a little, but not collapsed.

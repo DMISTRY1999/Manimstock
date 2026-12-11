@@ -11,7 +11,7 @@ with page references to the thesis, are in [`../notes/`](../notes/).
 
 | Chapter | Files, in order | Length | Notes |
 |---|---|---|---|
-| 1 Introduction | `ch01/Ch01.mp4` | 55.7 min | first version (earlier voice); the Voice B lecture version replaces it next |
+| 1 Introduction | `ch01/Ch01_part1.mp4`, `ch01/Ch01_part2.mp4` | 61.3 min (30.7 + 30.8) | lecture version, Voice B, 1080p |
 
 How the files are made: `tools/render_chapter.sh` renders a chapter, and
 `tools/package_video.py` fits it under the size limit (it keeps the picture untouched and only
