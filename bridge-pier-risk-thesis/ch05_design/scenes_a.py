@@ -162,9 +162,10 @@ class C5S01_RiskBounds(LectureScene):
 
         hd = self.headline("The new promise: keep the risk inside a band")
         self.play(FadeIn(hd))
-        ax, labs = plot_axes([0, 3, 1], [0, 1.0, 0.25], 6.0, 4.6, "", "collapse risk in 50 years (%)", 20,
-                             xticks=[(0.5 + k, c) for k, c in enumerate(CATEGORIES)])
-        VGroup(ax, labs).shift(LEFT * 2.6 + DOWN * 0.4)
+        ax, labs = plot_axes([0, 3, 1], [0, 1.0, 0.25], 6.0, 4.3, "", "collapse risk in 50 years (%)", 20,
+                             xticks=[(0.5 + k, c) for k, c in enumerate(CATEGORIES)],
+                             yticks=[(v, f"{v:.2f}") for v in (0, 0.25, 0.5, 0.75, 1.0)])
+        VGroup(ax, labs).shift(LEFT * 2.6 + DOWN * 0.05)
         self.play(Create(ax), FadeIn(labs))
         bands = VGroup()
         for k, c in enumerate(CATEGORIES):
@@ -172,9 +173,8 @@ class C5S01_RiskBounds(LectureScene):
             r = Rectangle(width=ax.c2p(0.8, 0)[0] - ax.c2p(0.2, 0)[0], height=ax.c2p(0, hi)[1] - ax.c2p(0, lo)[1],
                           stroke_color=CAT_COL[c], fill_color=CAT_COL[c], fill_opacity=0.35)
             r.move_to([ax.c2p(0.5 + k, 0)[0], (ax.c2p(0, hi)[1] + ax.c2p(0, lo)[1]) / 2, 0])
-            t1 = Text(f"{hi:.2f}%", font_size=18, color=INK).next_to(r, UP, buff=0.06)
-            t2 = Text(f"{lo:.2f}%", font_size=18, color=MUTED).next_to(r, DOWN, buff=0.06)
-            bands.add(VGroup(r, t1, t2))
+            t1 = Text(f"{lo:.2f} to {hi:.2f} %", font_size=18, color=INK).next_to(r, UP, buff=0.08)
+            bands.add(VGroup(r, t1))
         side = VGroup(
             MathTex(r"R_{co,T}\ \le\ R_{co,pier}\ \le\ R_{co,MA}", font_size=40, color=ACCENT),
             Text("ceiling Rco,MA: maximum acceptable risk", font_size=22),
@@ -254,7 +254,7 @@ class C5S02_DesignKnobs(LectureScene):
             Text("H = 10 m, W = 7,694 kN", font_size=22, color=MUTED),
             Text(f"bars: {p['n']} Y{p['dia']}", font_size=22, color=ACCENT),
             Text(f"ties: {p['legs']} legs each way, Y12 @ 125 mm", font_size=22, color=GREEN_C),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.18).to_edge(RIGHT, buff=0.6).shift(UP * 1.9)
+        ).arrange(DOWN, aligned_edge=LEFT, buff=0.18).to_edge(RIGHT, buff=0.6).shift(UP * 1.6)
         self.play(FadeIn(facts[:2]))
         self.sync()
         self.say("Inside, eighty-eight bars of thirty-two millimetres run up the pier, and ties with eleven legs each "
@@ -311,7 +311,7 @@ class C5S02_DesignKnobs(LectureScene):
         self.sync()
         tiny = para("Detective note: the printed ρT values of Tables 5.1 to 5.3 all come out when the full width B is used "
                     "for Bc, not the slightly smaller core width.", size=20, color=MUTED, width=6.4)
-        tiny.next_to(k3, DOWN, buff=0.35).align_to(k3, LEFT)
+        tiny.to_edge(RIGHT, buff=0.4).to_edge(DOWN, buff=0.45)
         self.say("A tiny detective note for you. I checked all fifteen piers. The printed transverse ratios come out "
                  "exactly when you use the full width of the pier, not the slightly smaller core width inside the cover. "
                  "It's a small difference, about five percent, but now you know how the numbers were made.")
@@ -352,13 +352,13 @@ class C5S03_Procedure(LectureScene):
         ]
         boxes = VGroup()
         for n, txt, src, col in steps:
-            b = RoundedRectangle(width=5.9, height=0.62, corner_radius=0.1, stroke_color=col, fill_color=col, fill_opacity=0.12)
-            t = Text(f"#{n}  {txt}", font_size=19, color=INK)
-            if t.width > 5.6:
-                t.scale_to_fit_width(5.6)
-            s = Text(src, font_size=16, color=col)
+            b = RoundedRectangle(width=7.4, height=0.62, corner_radius=0.1, stroke_color=col, fill_color=col, fill_opacity=0.12)
+            t = Text(f"#{n}  {txt}", font_size=23, color=INK)
+            if t.width > 7.1:
+                t.scale_to_fit_width(7.1)
+            s = Text(src, font_size=19, color=col)
             boxes.add(VGroup(b, t.move_to(b), s.next_to(b, RIGHT, buff=0.2)))
-        boxes.arrange(DOWN, buff=0.14).shift(LEFT * 1.5 + DOWN * 0.35)
+        boxes.arrange(DOWN, buff=0.14).shift(LEFT * 0.9 + DOWN * 0.35)
         arrows = VGroup(*[Arrow(boxes[k][0].get_bottom(), boxes[k + 1][0].get_top(), buff=0.02, stroke_width=2,
                                 max_tip_length_to_length_ratio=0.5, color=MUTED) for k in range(7)])
         says = [
@@ -469,7 +469,7 @@ class C5S04_RiskEquation(LectureScene):
         dens = -np.gradient(lam, xs)
         dens_s = dens / dens.max()
         hz = curve(ax, xs, dens_s, PURPLE_C, 4)
-        hl = Text("hazard slope (zone VI), scaled", font_size=18, color=PURPLE_C).next_to(ax.c2p(0.3, 0.95), RIGHT, buff=0.1)
+        hl = Text("hazard slope (zone VI), scaled", font_size=18, color=PURPLE_C).next_to(ax.c2p(0.55, 0.9), RIGHT, buff=0.15)
         self.say("Let's play with it. The purple curve is the slope of the zone six hazard, how likely each level of "
                  "shaking is, scaled to fit. Most of the time, the shaking is small. Strong shaking is rare.")
         self.play(Create(hz), FadeIn(hl))
