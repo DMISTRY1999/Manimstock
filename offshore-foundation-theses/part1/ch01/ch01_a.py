@@ -20,6 +20,13 @@ class C1Base(Lecture):
 class S00_Intro(C1Base):
     def construct(self):
         # ---------------- title card
+        self.hook('How do you design hundreds of seabed foundations, each one as carefully as the best computer '
+                  'model allows, without waiting a hundred years?',
+                  ["Here's a question that sounds impossible.",
+                   'How do you design hundreds of seabed foundations, each one checked as carefully as the best '
+                   'computer model allows, without waiting a hundred years for the answer?',
+                   "By the end of this thesis, you'll know exactly how. And by the end of this lecture, you'll know "
+                   "why it's such a big deal."])
         t1 = T("Two Offshore Foundation Theses, Fully Explained", size=26, color=MUTED)
         t2 = T("Part I  ·  Suryasentana (2018)", size=34, color=ACCENT, weight=BOLD)
         t3 = T("Time-critical design methods for suction caisson foundations", size=34, weight=BOLD)
@@ -39,10 +46,10 @@ class S00_Intro(C1Base):
                   size=20, color=MUTED)
         VGroup(auth, auth2).arrange(DOWN, buff=0.15).next_to(g, DOWN, buff=0.6)
         self.play(FadeIn(auth), FadeIn(auth2))
-        self.say("Welcome. This is the first lecture of Part One: Stephen Suryasentana's 2018 Oxford "
-                 "doctoral thesis on time-critical design methods for suction caisson foundations. "
-                 "The work was supervised by Byron Byrne, Harvey Burd and Avi Shonberg, and supported by "
-                 "a scholarship from Ørsted, which was called DONG Energy at the time.")
+        self.say("Welcome! This is lecture one of Part One, and it's a good one. We're diving into Stephen "
+                 "Suryasentana's 2018 Oxford doctoral thesis: time-critical design methods for suction caisson "
+                 'foundations. It was supervised by Byron Byrne, Harvey Burd and Avi Shonberg, and funded by a '
+                 'scholarship from Ørsted, back when it was still called DONG Energy.')
         self.clear_stage()
         self.header("How this lecture works")
 
@@ -76,19 +83,18 @@ class S00_Intro(C1Base):
         rows.arrange(DOWN, aligned_edge=LEFT, buff=0.45).next_to(title, DOWN, buff=0.45)
         if rows.width > 13:
             rows.scale_to_fit_width(13)
-        self.say("Before we start, here is how this lecture works. The captions at the bottom are the "
-                 "narration. You can pause at any moment, and I recommend you do, especially at the "
-                 "derivations.", FadeIn(rows[0], shift=RIGHT * 0.2))
-        self.say("Whenever something happens, we will not just accept it. I will put up a card that "
-                 "asks: but why? or: but how? You get a few seconds to think, then the reasoning appears "
-                 "one step at a time. Try to answer before it does. That is where the real learning is.")
-        self.say("Labels tell you who is speaking. Blue means the statement is from the thesis. Purple "
-                 "means standard textbook background that I add so you can follow, for example soil "
-                 "mechanics or finite elements.", FadeIn(rows[1], shift=RIGHT * 0.2))
-        self.say("Gold means a number worked out here from the thesis's own data, and orange means an "
-                 "illustration with made-up numbers, used only to show how a formula behaves.")
-        self.say("And the four coloured boxes match the four boxes of the study guide: in plain words, "
-                 "why it works, worked example, and watch out.", FadeIn(rows[2], shift=RIGHT * 0.2))
+        self.say("Quick note on how this works. I'll talk you through everything, and the same words appear as "
+                 "captions at the bottom. Pause whenever you like. Honestly, at the derivations, I'd pause. A lot.", FadeIn(rows[0], shift=RIGHT * 0.2))
+        self.say("And here's the deal. We never just accept a result. Whenever something happens, a card pops up "
+                 'asking: but why? Or: but how? You get a few seconds to think. Then the reasoning appears, one '
+                 "step at a time. Try to beat it! That's where the real learning happens.")
+        self.say("Watch the little labels. They tell you who's talking. Blue means it comes straight from the "
+                 "thesis. Purple is textbook background I've added so you can follow along, like soil mechanics or "
+                 'finite elements.', FadeIn(rows[1], shift=RIGHT * 0.2))
+        self.say("Gold is a number we work out ourselves from the thesis's own data. And orange is an illustration "
+                 'with made-up numbers, just to show how a formula behaves.')
+        self.say('And the four coloured boxes match the four boxes in your study guide: in plain words, why it '
+                 'works, worked example, and watch out.', FadeIn(rows[2], shift=RIGHT * 0.2))
         self.clear_stage()
 
         # ---------------- the thesis in brief
@@ -98,13 +104,13 @@ class S00_Intro(C1Base):
         jk = jacket(base_y=-0.6, top_y=2.6, half_base=1.6, half_top=0.6, caisson_D=0.9, caisson_L=0.7)
         jk.shift(LEFT * 3.5)
         self.play(FadeIn(scene), Create(jk), run_time=2)
-        self.say("Here is the whole thesis in one paragraph. A suction caisson is a steel upside-down "
-                 "bucket: a short, wide cylinder called the skirt, closed at the top by a lid. It is sunk "
-                 "into the seabed by pumping water out from under the lid, and it can be removed by "
-                 "pumping water back in.")
-        self.say("Several caissons under a steel jacket frame can support an offshore wind turbine. A wind "
-                 "farm needs hundreds of such foundations, and choosing the best size for each one, and "
-                 "the best layout for the farm, means checking a very large number of candidate designs.")
+        self.say('Right. The whole thesis, in one paragraph. A suction caisson is a steel bucket, turned upside '
+                 'down. A short, wide cylinder called the skirt, closed at the top by a lid. You sink it into the '
+                 "seabed by pumping water out from under the lid. And when you're done? Pump water back in, and "
+                 'out it comes.')
+        self.say('Put a few caissons under a steel jacket frame, and you can hold up an offshore wind turbine. '
+                 'Now, a wind farm needs hundreds of these. Picking the best size for each one, and the best '
+                 'layout for the farm, means checking a huge number of candidate designs.')
         # fast vs slow
         fe = Square(side_length=1.6, color=RED).move_to(RIGHT * 2.0 + UP * 0.8)
         mesh = VGroup(*[Line(fe.get_left() + RIGHT * 0.2 * i + UP * 0.8, fe.get_left() + RIGHT * 0.2 * i + DOWN * 0.8,
@@ -113,9 +119,10 @@ class S00_Intro(C1Base):
                              stroke_width=1, color=RED) for i in range(1, 8)])
         fe_l = T("3DFE: accurate, but hours per run", size=22, color=RED).next_to(fe, DOWN)
         self.play(Create(fe), Create(mesh), FadeIn(fe_l))
-        self.say("The most accurate tool for a single check is three-dimensional finite element analysis, "
-                 "3DFE for short. But it is far too slow to run thousands of times. The fast traditional "
-                 "methods, meanwhile, are accurate only for the idealised soils and loads they were built for.")
+        self.say('The most accurate tool for one check is three-dimensional finite element analysis. 3DFE, for '
+                 "short. The trouble? It's far too slow to run thousands of times. And the fast traditional "
+                 "methods are only accurate for the idealised soils and loads they were built for. So you're "
+                 'stuck: fast, or right. Pick one.')
         # oxCaisson preview: slices on springs
         cx = 5.4
         slices = VGroup(*[Rectangle(width=0.9, height=0.28, fill_color=STEEL, fill_opacity=0.9,
@@ -128,21 +135,21 @@ class S00_Intro(C1Base):
         base_sp = spring([cx, 1.4 - 5 * 0.3 - 0.14, 0], [cx, 1.4 - 5 * 0.3 - 0.9, 0], coils=4, width=0.08,
                          stroke_width=2, color=GREEN)
         ox_l = T("oxCaisson: springs, seconds", size=20, color=GREEN).move_to([cx - 0.5, -1.6, 0])
-        self.say("The thesis closes this gap with oxCaisson, a family of fast spring models, also called "
-                 "Winkler models, of a suction caisson. The caisson becomes a vertical line of thin rigid "
-                 "slices. Each slice is held by soil springs, and one more set of springs acts at the base.",
+        self.say('This thesis says: why not both? Enter oxCaisson, a family of fast spring models of a suction '
+                 'caisson, also called Winkler models. The caisson becomes a vertical stack of thin rigid slices. '
+                 'Each slice is held by soil springs, and one more set of springs sits at the base.',
                  LaggedStart(*[FadeIn(s) for s in slices], lag_ratio=0.15),
                  LaggedStart(*[Create(s) for s in [*sp_l, *sp_r, base_sp]], lag_ratio=0.05),
                  FadeIn(ox_l), run_time=3.5)
         arrow = CurvedArrow(fe.get_top() + UP * 0.1, slices.get_top() + UP * 0.1 + LEFT * 0.2, angle=-PI / 3,
                             color=GOLD)
         cal = T("calibrate", size=22, color=GOLD).next_to(arrow, UP, buff=0.05)
-        self.say("The equations of the whole model are derived by the principle of virtual work, in "
-                 "Chapter 2. The springs are then tuned, step by step, so that the fast model reproduces "
-                 "slow 3DFE analyses of the same problem.", Create(arrow), FadeIn(cal))
-        self.say("The result runs in seconds and gives nearly the same answers as 3DFE. So hundreds of "
-                 "offshore wind foundations can be designed and optimised quickly. That one sentence is "
-                 "the entire motivation of the thesis.")
+        self.say('The equations of the whole model come from the principle of virtual work, in Chapter 2. Then the '
+                 'springs are tuned, step by step, until the fast model reproduces slow 3DFE analyses of the same '
+                 'problem.', Create(arrow), FadeIn(cal))
+        self.say('The result? It runs in seconds, and gives nearly the same answers as 3DFE. So hundreds of '
+                 'offshore wind foundations can be designed and optimised, fast. That one sentence is the whole '
+                 'motivation of the thesis.')
         self.why("If a set of springs can reproduce 3DFE, why bother running 3DFE at all?",
                  ["Springs are only a **shape** of model: their stiffness values are unknown until something "
                   "tells you what they should be.",
@@ -180,11 +187,11 @@ class S00_Intro(C1Base):
             tx.move_to(r)
             st = VGroup(r, tx).move_to([-4.3 + i * 0.55, -1.9 + i * 1.0, 0])
             steps.add(st)
-        self.say("Each later model adds one layer of realism. First, oxCaisson-LE, for linear elastic soil. "
-                 "Then soil whose stiffness changes with depth, then a flexible skirt.",
+        self.say('Each new model adds one layer of realism. First, oxCaisson-LE, for linear elastic soil. Then '
+                 'soil that gets stiffer with depth. Then a skirt that can flex.',
                  LaggedStart(*[FadeIn(s, shift=UP * 0.2) for s in steps[:3]], lag_ratio=0.4), run_time=3)
-        self.say("Then oxCaisson-NLE, for small-strain non-linear elastic soil. And finally oxCaisson-LEPP, "
-                 "for linear elastic, perfectly plastic soil, whose springs have yield surfaces.",
+        self.say('Then oxCaisson-NLE, for small-strain non-linear elastic soil. And finally, the big one: '
+                 'oxCaisson-LEPP, for linear elastic, perfectly plastic soil, whose springs have yield surfaces.',
                  LaggedStart(*[FadeIn(s, shift=UP * 0.2) for s in steps[3:]], lag_ratio=0.5), run_time=2)
         # limit-state curve on the right
         ax = Axes(x_range=[0, 10, 2], y_range=[0, 1.1, 0.5], x_length=4.6, y_length=3.2,
@@ -199,22 +206,22 @@ class S00_Intro(C1Base):
         l1 = T("FLS", size=20, color=ACCENT, weight=BOLD).next_to(ax.c2p(0.2, 0.2), LEFT, buff=0.15)
         l2 = T("SLS", size=20, color=GREEN, weight=BOLD).next_to(ax.c2p(1.5, 0.6), UP + LEFT, buff=0.1)
         l3 = T("ULS", size=20, color=GOLD, weight=BOLD).next_to(ax.c2p(7.5, 0.88), UP, buff=0.15)
-        self.say("On the right is why the family grows in this order. Every foundation must pass three "
-                 "checks, the limit states. They sit on different parts of the load versus displacement "
-                 "curve.", Create(ax), FadeIn(xl), FadeIn(yl), Create(curve), run_time=2.5)
-        self.say("The fatigue limit state, FLS, lives on the first straight part: millions of small loads, "
-                 "where the soil is almost elastic and stiffness is what matters.", Create(z1), FadeIn(l1))
-        self.say("The serviceability limit state, SLS, lives where the curve bends: larger working loads, "
-                 "where displacement and tilt must stay within limits.", Create(z2), FadeIn(l2))
-        self.say("And the ultimate limit state, ULS, is where the curve flattens at the capacity: failure "
-                 "under the extreme storm.", Create(z3), FadeIn(l3))
+        self.say("But why grow the family in this order? Here's the clue. Every foundation must pass three checks, "
+                 'called limit states. And each one lives on a different part of the load versus displacement '
+                 'curve.', Create(ax), FadeIn(xl), FadeIn(yl), Create(curve), run_time=2.5)
+        self.say('The fatigue limit state, FLS, lives on the first straight bit: millions of small loads, where '
+                 'the soil is almost elastic, and stiffness is what matters.', Create(z1), FadeIn(l1))
+        self.say('The serviceability limit state, SLS, lives where the curve bends: bigger working loads, where '
+                 'displacement and tilt have to stay within limits.', Create(z2), FadeIn(l2))
+        self.say("And the ultimate limit state, ULS, is out where the curve goes flat at the capacity. That's "
+                 'failure, in the worst storm.', Create(z3), FadeIn(l3))
         lnk = VGroup(
             Arrow(steps[0].get_right(), l1.get_left(), buff=0.1, color=ACCENT, stroke_width=3),
             Arrow(steps[3].get_right(), l2.get_left(), buff=0.1, color=GREEN, stroke_width=3),
             Arrow(steps[4].get_right(), l3.get_left(), buff=0.1, color=GOLD, stroke_width=3))
-        self.say("A linear elastic model can only address FLS. A non-linear elastic model reaches SLS. Only "
-                 "an elasto-plastic model with yield surfaces can address ULS. So only the last member of "
-                 "the family, oxCaisson-LEPP, can check all three.", LaggedStart(*[GrowArrow(a) for a in lnk],
+        self.say('So a linear elastic model can only handle FLS. A non-linear elastic one reaches SLS. And only an '
+                 "elasto-plastic model, with yield surfaces, can handle ULS. That's why only the last member of "
+                 'the family, oxCaisson-LEPP, can check all three. See how it all fits?', LaggedStart(*[GrowArrow(a) for a in lnk],
                                                                                lag_ratio=0.5), run_time=3)
         self.why("Why can a linear elastic model never check the ultimate limit state?",
                  ["A linear model says load = stiffness × displacement, **for every load**.",
@@ -255,22 +262,22 @@ class S00_Intro(C1Base):
         self.play(FadeIn(n1), FadeIn(n2), ar(n1, n2).animate.set_opacity(1), run_time=0.8)
         a12 = ar(n1, n2)
         self.add(a12)
-        self.say("Here is the reading map. Chapter 2 is the foundation for everything: every later model "
-                 "is just a choice of springs inside its framework. So Chapter 2 is the one to study most "
-                 "carefully.")
+        self.say("Here's your map for the whole thesis. Chapter 2 is the foundation of everything. Every later "
+                 'model is just a choice of springs inside its framework. So if you study one chapter really hard, '
+                 'make it Chapter 2.')
         el = VGroup(ar(n2, n3, ACCENT), n3, ar(n3, n4, ACCENT), n4, ar(n4, n5, ACCENT), n5, ar(n5, n6, GREEN), n6)
-        self.say("From Chapter 3 two lines of development branch out. The elastic line runs from Chapter 3, "
-                 "homogeneous soil, to Chapter 4, stiffness varying with depth, and Chapter 5, the flexible "
-                 "skirt, and then to Chapter 6, the non-linear elastic springs.",
+        self.say('From Chapter 3, the road splits in two. The elastic road goes from Chapter 3, uniform soil, to '
+                 'Chapter 4, stiffness changing with depth, then Chapter 5, the flexible skirt, and on to Chapter '
+                 '6, the non-linear elastic springs.',
                  LaggedStart(*[FadeIn(m) for m in el], lag_ratio=0.25), run_time=3.5)
         pl = VGroup(ar(n2, n7, GOLD), n7, ar(n7, n8, GOLD), n8, ar(n8, n9, GOLD), n9)
-        self.say("The plastic line runs from Chapter 7, computing failure envelopes, to Chapter 8, fitting "
-                 "convex formulas to them, and Chapter 9, the yield surfaces of oxCaisson-LEPP.",
+        self.say('The plastic road goes from Chapter 7, computing failure envelopes, to Chapter 8, fitting convex '
+                 'formulas to them, and Chapter 9, the yield surfaces of oxCaisson-LEPP.',
                  LaggedStart(*[FadeIn(m) for m in pl], lag_ratio=0.25), run_time=3)
         jn = VGroup(ar(n6, n10, GREEN), ar(n9, n10, GOLD), n10, n11, nA)
-        self.say("Chapter 10 brings the two lines together in a design optimisation: oxCaisson-NLE does the "
-                 "serviceability check and oxCaisson-LEPP the ultimate check. Chapter 11 sums up, and the "
-                 "Appendix supports Chapters 4, 6, 9 and 10 with derivations.",
+        self.say('Then Chapter 10 brings both roads together in a real design optimisation: oxCaisson-NLE does the '
+                 'serviceability check, and oxCaisson-LEPP the ultimate check. Chapter 11 wraps up, and the '
+                 'Appendix backs up Chapters 4, 6, 9 and 10 with derivations.',
                  LaggedStart(*[FadeIn(m) for m in jn], lag_ratio=0.25), run_time=3)
         self.clear_stage()
 
@@ -292,8 +299,9 @@ class S00_Intro(C1Base):
         if b.height > 5.2:
             b.scale_to_fit_height(5.2).next_to(title, DOWN, buff=0.35)
         self.play(FadeIn(title))
-        self.say("Chapter 1 has no numbered equations. It explains the gap between slow accurate methods and "
-                 "fast rough ones, introduces oxCaisson, and sets up the vocabulary for the rest of the thesis.")
+        self.say('Chapter 1 has no numbered equations. Phew! It explains the gap between slow, accurate methods '
+                 'and fast, rough ones, introduces oxCaisson, and sets up the vocabulary for everything that '
+                 'follows.')
         for i, item in enumerate(b):
             txt = ["First, what a suction caisson is and how it is installed.",
                    "Second, the three limit states that every foundation must pass.",
@@ -303,10 +311,16 @@ class S00_Intro(C1Base):
                    "And sixth, the limitations the author states honestly, plus the notation used everywhere "
                    "after this."][i]
             self.say(txt, FadeIn(item, shift=RIGHT * 0.2), run_time=0.8)
-        self.say("Along the way I will add the background you need: a little wind-energy physics, effective "
-                 "stress and seepage, the idea of a yield surface, the basics of finite elements, and the "
-                 "beam on springs. Let us begin.")
+        self.say("Along the way I'll give you the background you need: a bit of wind-energy physics, effective "
+                 'stress and seepage, the idea of a yield surface, finite element basics, and the beam on springs. '
+                 "Ready? Let's go!")
         self.clear_stage()
+        self.recap(['A suction caisson is an upside-down steel bucket, sucked into the seabed.',
+                    'oxCaisson is a family of fast spring models, tuned to match slow 3DFE.',
+                    'FLS, SLS and ULS sit on different parts of the load curve, so the family grows LE, then NLE, '
+                    'then LEPP.'],
+                   next_up="Why put wind turbines at sea at all? And why do bigger turbines make the foundation's job so "
+                           'much harder?')
 
 
 # =====================================================================================
@@ -314,6 +328,12 @@ class S01_OffshoreWind(C1Base):
     SECTION = "1.1 Why offshore wind"
 
     def construct(self):
+        self.hook("If you double a turbine's blade length, what happens to the power? And what happens to the "
+                  'foundation?',
+                  ['Quick question before we start.',
+                   "If you double the length of a turbine's blades, what happens to the power it makes? And what "
+                   'happens to the foundation holding it up?',
+                   "One of those answers is great news. The other one is a headache. Let's find out which is which."])
         self.section("Section 1", "Why offshore wind?", "onshore vs offshore, the cost story, and why turbines grow")
         self.tag("thesis")
         # onshore vs offshore
@@ -326,13 +346,13 @@ class S01_OffshoreWind(C1Base):
         self.play(FadeIn(land), FadeIn(sea), FadeIn(tw1), FadeIn(tw2), FadeIn(r1), FadeIn(r2), FadeIn(on), FadeIn(off))
         self.play(Rotate(r1, -TAU / 3, about_point=r1[-1].get_center()),
                   Rotate(r2, -TAU / 3, about_point=r2[-1].get_center()), run_time=2)
-        self.say("Wind power uses wind turbines to turn the energy of moving air into electricity. Turbines are "
-                 "normally grouped into wind farms, and a farm can be built on land, onshore, or at sea, offshore.")
+        self.say('Wind power turns the energy of moving air into electricity, using wind turbines. We group '
+                 'turbines into wind farms. And a farm can sit on land, onshore, or out at sea, offshore.')
         p1 = bullets(["cheaper to build", "cheaper to maintain"], size=22, bullet_color=GREEN).move_to(land).shift(RIGHT * 1.2)
         p2 = bullets(["less visual impact", "steadier, stronger wind"], size=22, bullet_color=GREEN).move_to(sea).shift(RIGHT * 1.0)
-        self.say("Onshore farms are cheaper to build and to maintain. Offshore farms have less visual impact, "
-                 "and the wind at sea is steadier and stronger, because there are no hills, trees or buildings "
-                 "to slow it down.", FadeIn(p1), FadeIn(p2))
+        self.say('Onshore farms are cheaper to build and to look after. So why bother going offshore? Two reasons. '
+                 'Less visual impact. And the wind at sea is steadier and stronger, because there are no hills, '
+                 'trees or buildings in the way to slow it down.', FadeIn(p1), FadeIn(p2))
         self.why("Why does 'stronger wind' matter so much? A little more wind cannot be worth that much... can it?",
                  ["The power carried by wind through an area A is the kinetic energy flowing through it per second.",
                   "Mass flowing per second = ρ·A·v.  Kinetic energy per unit mass = v²/2.",
@@ -359,10 +379,10 @@ class S01_OffshoreWind(C1Base):
             para("power coefficient Cp ≤ 16/27 ≈ 0.59 (Betz limit)", width_chars=18, size=20, color=PURPLE).move_to([4.8, -0.3, 0]))
         ars = VGroup(*[Arrow(l.get_top(), eq[k].get_bottom(), buff=0.1, stroke_width=2, color=MUTED)
                        for l, k in zip(lbls, (3, 4, 5, 6))])
-        self.say("This is the standard wind-power formula, background rather than thesis. The rotor can only "
-                 "capture a fraction C p of the power in the wind. Even an ideal rotor cannot exceed sixteen "
-                 "twenty-sevenths, about fifty-nine percent, the Betz limit, because the air must keep moving "
-                 "to leave the rotor.", LaggedStart(*[FadeIn(l) for l in lbls], lag_ratio=0.3),
+        self.say("Here's the standard wind-power formula. This is background, not thesis. The rotor can only grab "
+                 "a fraction, C p, of the power in the wind. Even a perfect rotor can't beat sixteen "
+                 "twenty-sevenths, about fifty-nine percent. That's the Betz limit. Why a limit? Because the air "
+                 'has to keep moving to get out of the way of the rotor!', LaggedStart(*[FadeIn(l) for l in lbls], lag_ratio=0.3),
                  LaggedStart(*[GrowArrow(a) for a in ars], lag_ratio=0.3), run_time=3)
         # rotor doubling
         self.play(FadeOut(lbls), FadeOut(ars))
@@ -372,13 +392,13 @@ class S01_OffshoreWind(C1Base):
         d2 = DoubleArrow(c2.get_left(), c2.get_right(), buff=0, color=INK, stroke_width=2, tip_length=0.15)
         t1 = T("D", size=24).next_to(d1, UP, buff=0.05)
         t2 = T("2D", size=24).next_to(d2, UP, buff=0.05)
-        self.say("Now the swept area. A equals pi D squared over four, so the area, and therefore the power, "
-                 "grows with the square of the rotor diameter.", GrowFromCenter(c1), GrowFromCenter(c2),
+        self.say('Now the swept area. A equals pi D squared over four. So the area, and the power with it, grows '
+                 'with the square of the rotor diameter.', GrowFromCenter(c1), GrowFromCenter(c2),
                  FadeIn(d1), FadeIn(d2), FadeIn(t1), FadeIn(t2))
         copies = VGroup(*[c1.copy() for _ in range(4)])
         targets = [c2.get_center() + v * 0.6 for v in (UL * 0.72, UR * 0.72, DL * 0.72, DR * 0.72)]
-        self.say("Double the diameter, and four of the small discs fit inside the big one. Four times the power "
-                 "from one tower, one foundation and one installation.",
+        self.say('Double the diameter, and look: four small discs fit inside the big one. Four times the power, '
+                 'from one tower, one foundation and one installation. Not a bad deal!',
                  *[c.animate.move_to(p) for c, p in zip(copies, targets)], run_time=2)
         x4 = T("× 4 power", size=36, color=GOLD, weight=BOLD).next_to(c2, RIGHT, buff=0.4)
         self.play(Write(x4))
@@ -402,11 +422,11 @@ class S01_OffshoreWind(C1Base):
             v = T(f"£{y}", size=22, color=col, weight=BOLD).next_to(r, UP, buff=0.08)
             bars.add(VGroup(r, l, v))
         self.play(Create(ax), FadeIn(ylab))
-        self.say("Offshore wind became cheap quickly. In 2012 the UK government set a target to cut the cost of "
-                 "offshore wind power by a third, to one hundred pounds per megawatt hour by 2020.",
+        self.say('And offshore wind got cheap, fast. In 2012 the UK government set a target: cut the cost of '
+                 'offshore wind power by a third, to one hundred pounds per megawatt hour, by 2020.',
                  FadeIn(bars[1], shift=UP * 0.3))
-        self.say("By 2016, four years early, the average cost had already fallen to ninety-seven pounds per "
-                 "megawatt hour, according to ORE Catapult in 2017.", FadeIn(bars[2], shift=UP * 0.3))
+        self.say('And by 2016? Four years early, the average cost had already dropped to ninety-seven pounds per '
+                 'megawatt hour, according to ORE Catapult in 2017. Target smashed!', FadeIn(bars[2], shift=UP * 0.3))
         ex = VGroup(
             T("Worked example", size=24, color=GOLD, weight=BOLD),
             Tex_(r"\tfrac{2}{3}\times 150 = 100", size=36),
@@ -417,16 +437,16 @@ class S01_OffshoreWind(C1Base):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.18).move_to([4.2, 0.4, 0])
         exr = SurroundingRectangle(ex, color=GOLD, buff=0.25, corner_radius=0.12, fill_color=GOLD, fill_opacity=0.06)
         self.tag("worked")
-        self.say("Let us check what that means. Down by a third to one hundred means the starting point was "
-                 "about one hundred and fifty, because two thirds of one fifty is one hundred.",
+        self.say("Let's check what that really means. Down by a third to one hundred means it started at about one "
+                 'hundred and fifty, because two thirds of one fifty is one hundred.',
                  FadeIn(bars[0], shift=UP * 0.3), Create(exr), FadeIn(ex[0]), Write(ex[1]), FadeIn(ex[2]))
-        self.say("And ninety-seven over one fifty is zero point six five. So the cost had fallen by about thirty "
-                 "five percent, a little more than the one-third target, four years ahead of schedule.",
+        self.say('And ninety-seven over one fifty is zero point six five. So the cost fell by about thirty five '
+                 'percent. A bit more than the one-third target, and four years ahead of schedule.',
                  Write(ex[3]), FadeIn(ex[4]), FadeIn(ex[5]))
         self.tag("thesis")
-        self.say("The fall in cost came mainly from economies of scale: bigger turbines and larger projects. "
-                 "Fewer, bigger turbines produce the same power, so there are fewer foundations to install and "
-                 "fewer machines to maintain for the same energy output.")
+        self.say('How did they do it? Mostly economies of scale: bigger turbines and bigger projects. Fewer, '
+                 'bigger turbines give the same power. So there are fewer foundations to install and fewer '
+                 'machines to look after, for the same energy.')
         self.clear_stage()
 
         # ---------------- bigger rotor -> much bigger moment
@@ -441,19 +461,19 @@ class S01_OffshoreWind(C1Base):
         hl = T("lever arm h", size=22, color=MUTED).next_to(h, RIGHT, buff=0.1)
         mom = curly_arrow([-2.5, -1.6, 0], radius=0.45, color=GOLD)
         ml = Tex_(r"M = T\,h", size=40, color=GOLD).next_to(mom, RIGHT, buff=0.3).shift(DOWN * 0.1)
-        self.say("There is a catch. A bigger rotor on a taller tower also pushes harder, with a longer lever arm. "
-                 "The wind pushes on the rotor with a force called the thrust, T.", GrowArrow(thrust), FadeIn(tl))
-        self.say("At the seabed, that thrust acting at height h above it gives an overturning moment, M equals T "
-                 "times h. The foundation has to resist this moment.", GrowFromCenter(h), FadeIn(hl),
+        self.say("But, there's a catch. A bigger rotor on a taller tower also pushes harder, and with a longer "
+                 'lever arm. The wind pushes on the rotor with a force called the thrust, T.', GrowArrow(thrust), FadeIn(tl))
+        self.say('Down at the seabed, that thrust, acting at height h above it, makes an overturning moment: M '
+                 'equals T times h. And the foundation has to resist it.', GrowFromCenter(h), FadeIn(hl),
                  Create(mom), Write(ml))
         eqs = VGroup(
             Tex_(r"T = \tfrac12\,\rho\,A\,v^2\,C_T \;\propto\; D^2", size=34),
             Tex_(r"h \;\text{grows with}\; D", size=34),
             Tex_(r"M = T\,h \;\propto\; D^3\ \ (\text{roughly})", size=34, color=GOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([3.3, 1.6, 0])
-        self.say("Thrust is also proportional to the swept area, so to D squared. The hub must sit higher to "
-                 "clear the waves with longer blades, so h grows with D too. Put together, the moment grows "
-                 "roughly with D cubed. Power grows with D squared, but the moment grows faster.",
+        self.say('Thrust is proportional to the swept area, so to D squared. And with longer blades the hub has to '
+                 'sit higher to clear the waves, so h grows with D too. Put them together, and the moment grows '
+                 'roughly with D cubed. Power grows with D squared, but the moment grows faster. Uh oh.',
                  LaggedStart(*[Write(e) for e in eqs], lag_ratio=0.6), run_time=4)
         self.tag("illustration")
         ill = VGroup(
@@ -464,16 +484,26 @@ class S01_OffshoreWind(C1Base):
             Tex_(r"h\approx150\,\mathrm{m}\ \Rightarrow\ M\approx 340\,\mathrm{MN\,m}", size=28, color=GOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.15).move_to([3.3, 1.5, 0])
         self.play(FadeOut(eqs))
-        self.say("To feel the size, take a modern fifteen megawatt class rotor, about two hundred and twenty "
-                 "metres across, at about eleven metres per second, with a thrust coefficient of about zero "
-                 "point eight. The swept area is about thirty-eight thousand square metres.",
+        self.say("Let's feel the size of it. Take a modern fifteen megawatt class rotor, about two hundred and "
+                 'twenty metres across, in wind at about eleven metres per second, with a thrust coefficient of '
+                 "about zero point eight. The swept area is about thirty-eight thousand square metres. That's "
+                 'around five football pitches!',
                  FadeIn(ill[0]), Write(ill[1]), Write(ill[2]))
-        self.say("The thrust is then about two point three meganewtons. Acting about one hundred and fifty "
-                 "metres above the seabed, that is an overturning moment of around three hundred and forty "
-                 "meganewton metres, before we even add the waves. That is what the foundation must carry.",
+        self.say('The thrust comes out at about two point three meganewtons. Acting about one hundred and fifty '
+                 "metres above the seabed, that's an overturning moment of roughly three hundred and forty "
+                 "meganewton metres. And we haven't even added the waves yet! That's what the foundation has to "
+                 'carry.',
                  Write(ill[3]), Write(ill[4]))
         self.wait(1)
         self.clear_stage()
+        self.matters('Bigger rotors mean more power per foundation, but the overturning moment at the seabed grows '
+                     'even faster, roughly with D cubed. So every new generation of turbine pushes the foundation '
+                     "harder. That's why a fast, accurate design method for the foundation is worth real money.")
+        self.recap(['Offshore wind is steadier and stronger, so turbines go to sea.',
+                    'Power grows with D squared, so turbines keep getting bigger.',
+                    'The overturning moment at the seabed grows roughly with D cubed.'],
+                   next_up='So what can actually hold up a turbine with three hundred and forty meganewton metres trying to '
+                           'tip it over?')
 
 
 # =====================================================================================
@@ -481,25 +511,29 @@ class S02_Foundations(C1Base):
     SECTION = "1.1 Foundation options"
 
     def construct(self):
+        self.hook('How can three small feet hold up a turbine better than one giant steel pile?',
+                  ["Here's a puzzle.",
+                   'How can three small feet hold up a giant turbine better than one massive steel pile?',
+                   "It sounds backwards. But there's a beautiful trick hiding in the geometry. Watch for it."])
         self.section("Section 2", "How do you hold a turbine up at sea?", "monopiles, jackets on suction caissons, and the alternatives")
         self.tag("thesis")
         sb = sea_and_seabed(sea_top=1.2, seabed=-0.8, bottom=-2.6)
         self.play(FadeIn(sb))
         mp = monopile(top=(-4.5, 1.8), seabed=-0.8, embed=1.5, d=0.45)
         mpl = T("monopile", size=24, color=GOLD, weight=BOLD).move_to([-4.5, 2.4, 0])
-        self.say("Most offshore wind turbines stand on monopiles, according to WindEurope in 2017. A monopile is a "
-                 "single large-diameter steel tube, driven, that is hammered, or drilled into the seabed. It "
-                 "carries the loads into the soil.", FadeIn(mp, shift=DOWN * 0.5), FadeIn(mpl))
+        self.say('So what holds these giants up? Mostly monopiles, according to WindEurope in 2017. A monopile is '
+                 'one big steel tube, driven, which means hammered, or drilled into the seabed. It carries the '
+                 'loads down into the soil.', FadeIn(mp, shift=DOWN * 0.5), FadeIn(mpl))
         bend = VGroup(*[Arrow([-5.6, -0.8 - 0.3 * i, 0], [-4.75, -0.8 - 0.3 * i, 0], buff=0, stroke_width=3,
                               color=RED, max_tip_length_to_length_ratio=0.3) for i in range(1, 5)])
         bend2 = VGroup(*[Arrow([-3.4, -0.8 - 0.3 * i, 0], [-4.25, -0.8 - 0.3 * i, 0], buff=0, stroke_width=3,
                                color=RED, max_tip_length_to_length_ratio=0.3) for i in range(1, 5)])
-        self.say("A monopile resists the whole overturning moment by bending, and by pushing sideways on the soil "
-                 "along its embedded length.", FadeIn(bend), FadeIn(bend2))
+        self.say('A monopile fights the whole overturning moment by bending, and by pushing sideways on the soil '
+                 'all along its buried length.', FadeIn(bend), FadeIn(bend2))
         dl = DoubleArrow([-2.9, 1.2, 0], [-2.9, -0.8, 0], buff=0, color=WATER, stroke_width=2, tip_length=0.12)
         dll = T("> 40 m deep", size=20, color=WATER).next_to(dl, RIGHT, buff=0.1)
-        self.say("As turbines grow, and as water gets deeper, more than about forty metres, monopiles become "
-                 "uneconomically large.", GrowFromCenter(dl), FadeIn(dll))
+        self.say('But as turbines grow, and the water gets deeper, beyond about forty metres, monopiles get '
+                 'uneconomically huge.', GrowFromCenter(dl), FadeIn(dll))
         self.why("Why does deep water make a monopile disproportionately bigger?",
                  ["In deeper water the load from waves and wind acts **higher above the seabed**: a longer "
                   "lever arm, so a bigger moment at the mudline.",
@@ -527,50 +561,51 @@ class S02_Foundations(C1Base):
         jk = jacket(base_y=-1.2, top_y=1.6, half_base=1.7, half_top=0.6, caisson_D=0.9, caisson_L=0.8)
         tw, rot = turbine(hub=(0, 3.0), tower_base=(0, 1.72), rotor_r=0.75)
         self.play(FadeIn(sb), Create(jk), FadeIn(tw), FadeIn(rot), run_time=2)
-        self.say("The alternative studied in this thesis is a multi-legged steel frame, a jacket, standing on "
-                 "suction caissons. This is thesis Figure 1.1.")
+        self.say("So here's the alternative this thesis studies: a multi-legged steel frame, called a jacket, "
+                 'standing on suction caissons. This is thesis Figure 1.1.')
         info = VGroup(
             T("Borkum Riffgrund 1, 2014", size=24, color=GOLD, weight=BOLD),
             T("first 'suction bucket jacket' for offshore wind", size=20),
             T("installed by Ørsted (then DONG Energy)", size=20, color=MUTED),
             T("three-legged jacket on suction caissons", size=20, color=MUTED),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.1).move_to([-4.3, 2.4, 0])
-        self.say("Ørsted, then called DONG Energy, installed the first suction bucket jacket for offshore wind in "
-                 "2014, at the Borkum Riffgrund 1 wind farm, thesis Figure 1.2. It was a three-legged jacket on "
-                 "suction caissons.", FadeIn(info, shift=LEFT * 0.2))
-        self.say("The oil and gas industry had used suction caissons for many years, mainly to anchor offshore "
-                 "structures, for example Bye and others in 1995, Byrne and Houlsby in 2003, and Houlsby, Ibsen "
-                 "and Byrne in 2005. But this was a first for offshore wind.")
+        self.say("And it's real! Ørsted, then called DONG Energy, installed the first suction bucket jacket for "
+                 "offshore wind in 2014, at the Borkum Riffgrund 1 wind farm. That's thesis Figure 1.2. A "
+                 'three-legged jacket, on suction caissons.', FadeIn(info, shift=LEFT * 0.2))
+        self.say('The oil and gas industry had used suction caissons for years, mostly to anchor offshore '
+                 'structures. For example Bye and others in 1995, Byrne and Houlsby in 2003, and Houlsby, Ibsen '
+                 'and Byrne in 2005. But for offshore wind, this was a first.')
         self.play(FadeOut(info))
         self.tag("background")
         thrust = Arrow([-3.2, 3.0, 0], [-0.8, 3.0, 0], buff=0, color=RED, stroke_width=7)
-        self.say("Now, why can several small feet beat one big pile? Watch what the frame does with the wind "
-                 "thrust.", GrowArrow(thrust))
+        self.say("Now here's a puzzle. How can a few small feet beat one massive pile? Watch what the frame does "
+                 'with the wind thrust.', GrowArrow(thrust))
         up = Arrow([-1.7, -2.4, 0], [-1.7, -1.4, 0], buff=0, color=GREEN, stroke_width=7)
         dn = Arrow([1.7, -1.3, 0], [1.7, -2.3, 0], buff=0, color=RED, stroke_width=7)
         ul = T("pull", size=24, color=GREEN, weight=BOLD).next_to(up, LEFT, buff=0.1)
         dnl = T("push", size=24, color=RED, weight=BOLD).next_to(dn, RIGHT, buff=0.1)
         self.play(Rotate(VGroup(jk, tw, rot), angle=-0.03, about_point=[1.7, -1.2, 0]), run_time=0.8)
         self.play(Rotate(VGroup(jk, tw, rot), angle=0.03, about_point=[1.7, -1.2, 0]), run_time=0.8)
-        self.say("The jacket turns most of the overturning moment into a push-pull pair of vertical loads on its "
-                 "feet. The downwind leg is pushed down, the upwind leg is pulled up. A wide frame has a long "
-                 "lever arm between its feet, so the vertical forces needed are modest.",
+        self.say('Did you see it? The jacket turns most of the overturning moment into a push-pull pair of '
+                 'vertical loads on its feet. The downwind leg gets pushed down. The upwind leg gets pulled up. '
+                 'And because a wide frame has a long lever arm between its feet, the vertical forces it needs are '
+                 'modest.',
                  GrowArrow(up), GrowArrow(dn), FadeIn(ul), FadeIn(dnl))
         eq = VGroup(Tex_(r"M \approx \Delta V \cdot s", size=40, color=GOLD),
                     Tex_(r"\Rightarrow\ \Delta V \approx \frac{M}{s}", size=40, color=GOLD)).arrange(DOWN, buff=0.2)
         eq.move_to([4.7, 1.6, 0])
         s_ar = DoubleArrow([-1.7, -0.6, 0], [1.7, -0.6, 0], buff=0, color=MUTED, stroke_width=2, tip_length=0.12)
         s_l = T("s", size=24, color=MUTED).next_to(s_ar, UP, buff=0.05)
-        self.say("With two legs a distance s apart, the moment is balanced by a couple: M is about delta V times s, "
-                 "so delta V is about M over s. The wider the frame, the smaller the push and pull.",
+        self.say('With two legs a distance s apart, a couple balances the moment: M is about delta V times s, so '
+                 'delta V is about M over s. The wider the frame, the gentler the push and pull.',
                  GrowFromCenter(s_ar), FadeIn(s_l), Write(eq))
         ill = VGroup(T("Illustration", size=20, color=ORANGE, weight=BOLD),
                      Tex_(r"M = 340\,\mathrm{MN\,m},\ s = 30\,\mathrm{m}", size=28),
                      Tex_(r"\Delta V \approx 340/30 \approx 11\,\mathrm{MN}", size=28)).arrange(DOWN, aligned_edge=LEFT, buff=0.12)
         ill.next_to(eq, DOWN, buff=0.4)
-        self.say("With our illustrative three hundred and forty meganewton metres and legs thirty metres apart, "
-                 "each foot sees roughly eleven meganewtons of push or pull: large, but a vertical load, which "
-                 "a wide caisson carries efficiently.", FadeIn(ill))
+        self.say('With our three hundred and forty meganewton metres, and legs thirty metres apart, each foot sees '
+                 "roughly eleven meganewtons of push or pull. That's big. But it's a vertical load, and a wide "
+                 'caisson carries vertical load really efficiently.', FadeIn(ill))
         self.why("If the jacket turns the moment into push and pull, why does the thesis insist every caisson is "
                  "analysed for all six load components (6DoF)?",
                  ["The horizontal thrust must still reach the seabed: it is **shared as horizontal forces** on the feet.",
@@ -608,15 +643,22 @@ class S02_Foundations(C1Base):
             l = T(name, size=20, color=GOLD if "caisson" in name else INK, weight=BOLD).next_to(mob, UP, buff=0.15)
             l.set_y(2.6)
             labs.add(l)
-        self.say("Other foundation options exist. Gravity-based foundations are heavy bases that rely on their own "
-                 "weight. Piled jackets are jackets pinned to the seabed by piles. And floating foundations are "
-                 "moored rather than fixed.", LaggedStart(*[FadeIn(VGroup(m_, l)) for (m_, _), l in zip(items, labs)],
+        self.say('There are other options too. Gravity-based foundations are heavy bases that just sit there on '
+                 'their own weight. Piled jackets are jackets pinned down by piles. And floating foundations are '
+                 'moored, not fixed at all.', LaggedStart(*[FadeIn(VGroup(m_, l)) for (m_, _), l in zip(items, labs)],
                                                            lag_ratio=0.3), run_time=4)
-        self.say("Which one is chosen depends on many factors, such as water depth, soil conditions and turbine "
-                 "size. This thesis is about the caisson feet of the fourth option.",
+        self.say('Which one wins depends on lots of things: water depth, soil conditions, turbine size. This '
+                 'thesis is all about the caisson feet of the fourth option.',
                  Indicate(labs[3], color=GOLD, scale_factor=1.3))
         self.wait(1)
         self.clear_stage()
+        self.matters('On a real jacket, the push-pull trick turns a giant overturning moment into vertical loads on '
+                     'each caisson. So designing a suction caisson for offshore wind is mostly about how it carries '
+                     'vertical load, plus some horizontal load and moment, on each leg.')
+        self.recap(['Most turbines stand on monopiles, but they get huge in deep water.',
+                    'A jacket turns the overturning moment into push and pull on its feet: delta V is about M over s.',
+                    'Borkum Riffgrund 1, in 2014, was the first suction bucket jacket for offshore wind.'],
+                   next_up='So how do you get a giant steel bucket into the seabed without a single hammer blow?')
 
 
 # =====================================================================================
@@ -624,6 +666,11 @@ class S03_Caisson(C1Base):
     SECTION = "1.1 The suction caisson"
 
     def construct(self):
+        self.hook('How do you push a giant steel bucket into the seabed without touching it?',
+                  ['Try this one.',
+                   'How do you push a giant steel bucket deep into the seabed, without hammering it, and without '
+                   'touching it at all?',
+                   "The answer is just water. And a pump. Let's see how."])
         self.section("Section 3", "What a suction caisson is, and how it goes in",
                      "skirt, lid, soil plug, and installation by suction")
         self.tag("thesis")
@@ -632,17 +679,17 @@ class S03_Caisson(C1Base):
         self.play(FadeIn(sb), FadeIn(cs))
         lid_l = T("lid", size=24, color=STEEL).next_to(cs[0], UP, buff=0.12)
         sk_l = T("skirt", size=24, color=STEEL).next_to(cs[1], LEFT, buff=0.15)
-        self.say("A suction caisson is also called a suction bucket, a bucket foundation or a skirted foundation. "
-                 "It is a circular steel upside-down bucket. The thin cylindrical wall is the skirt, and the top "
-                 "plate is the lid.", FadeIn(lid_l), FadeIn(sk_l))
+        self.say("Meet the star of the show: the suction caisson. You'll also hear suction bucket, bucket "
+                 "foundation, or skirted foundation. It's a circular steel bucket, upside down. The thin "
+                 'cylindrical wall is the skirt, and the top plate is the lid.', FadeIn(lid_l), FadeIn(sk_l))
         Dar = DoubleArrow(cs[1].get_left() + UP * 1.3, cs[2].get_right() + UP * 1.3, buff=0, color=MUTED, stroke_width=2,
                           tip_length=0.12)
         Dl = T("diameter D", size=20, color=MUTED).next_to(Dar, UP, buff=0.05)
         Lar = DoubleArrow(cs[2].get_right() + RIGHT * 0.3 + UP * 0.9, cs[2].get_right() + RIGHT * 0.3 + DOWN * 0.9,
                           buff=0, color=MUTED, stroke_width=2, tip_length=0.12)
         Ll = T("skirt length L", size=20, color=MUTED).next_to(Lar, RIGHT, buff=0.1)
-        self.say("Two numbers describe its size: the diameter D and the skirt length L. Suction caissons are short "
-                 "and wide: L over D is typically below about one, very different from a slender pile.",
+        self.say('Two numbers describe its size: the diameter D, and the skirt length L. Suction caissons are '
+                 'short and wide. L over D is usually below about one. Very different from a long, skinny pile.',
                  GrowFromCenter(Dar), FadeIn(Dl), GrowFromCenter(Lar), FadeIn(Ll))
         # installation sequence
         self.play(FadeOut(VGroup(Dar, Dl, Lar, Ll)))
@@ -656,8 +703,8 @@ class S03_Caisson(C1Base):
             return g
         st1 = show_step(1, "Self-weight penetration")
         self.play(FadeIn(st1))
-        self.say("Its key advantage over a monopile is the way it is installed, thesis Figure 1.3. Step one: it "
-                 "first sinks partway into the seabed under its own weight.",
+        self.say("Its big advantage over a monopile? The way it's installed. That's thesis Figure 1.3. Step one: "
+                 'it sinks partway into the seabed under its own weight.',
                  grp.animate.shift(DOWN * 1.2), run_time=2.5)
         plug = Rectangle(width=3.12, height=0.75, fill_color=SOIL, fill_opacity=0.95, stroke_width=0)
         plug.move_to([0, -0.4 - 0.375, 0])
@@ -669,8 +716,8 @@ class S03_Caisson(C1Base):
         water_in.stretch_to_fit_height(cs[0].get_bottom()[1] - plug.get_top()[1])
         water_in.next_to(plug, UP, buff=0)
         self.add(water_in); self.bring_to_front(cs, lid_l)
-        self.say("Now the skirt tip has cut into the soil and sealed itself. The water inside the bucket, between "
-                 "the lid and the soil plug, is trapped. It cannot escape around the tip.")
+        self.say('Now the skirt tip has cut into the soil and sealed itself. The water inside the bucket, between '
+                 "the lid and the soil plug, is trapped. It can't sneak out around the tip.")
         st2 = show_step(2, "Pump water out: suction")
         pump = VGroup(Rectangle(width=0.4, height=0.5, fill_color=GREEN, fill_opacity=1, stroke_width=0),
                       T("pump", size=16, color=BG)).arrange(ORIGIN)
@@ -678,8 +725,9 @@ class S03_Caisson(C1Base):
         self.play(ReplacementTransform(st1, st2), FadeIn(pump))
         out = VGroup(*[Arrow(pump.get_top(), pump.get_top() + UP * 0.6 + RIGHT * 0.3 * k, buff=0, color=WATER,
                              stroke_width=3) for k in (-1, 0, 1)])
-        self.say("Step two: pumps remove the water trapped under the lid. The pressure inside drops below the "
-                 "pressure outside, and this pressure difference pushes the caisson the rest of the way down.",
+        self.say('Step two: pumps suck out the water trapped under the lid. The pressure inside drops below the '
+                 'pressure outside. And that pressure difference pushes the caisson the rest of the way down. No '
+                 'hammer needed!',
                  LaggedStart(*[GrowArrow(a) for a in out], lag_ratio=0.2))
         down = VGroup(*[Arrow(UP * 0.55, DOWN * 0.1, buff=0, color=GOLD, stroke_width=5).move_to(cs[0].get_top() + UP * 0.45 + RIGHT * x)
                         for x in (-1.2, -0.6, 0, 0.6)])
@@ -719,13 +767,13 @@ class S03_Caisson(C1Base):
         pl1 = Tex_(r"p_{\text{out}} = \gamma_w h", size=32, color=WATER).next_to(top_ar, UP, buff=0.1)
         pl2 = Tex_(r"p_{\text{in}} = \gamma_w h", size=32, color=WATER).next_to(bot_ar, DOWN, buff=0.1)
         self.play(FadeIn(lid), GrowFromEdge(top_ar, UP), GrowFromEdge(bot_ar, DOWN), Write(pl1), Write(pl2))
-        self.say("Here is the lid as a free body. Before pumping, the outside pressure on top, gamma w h, equals "
-                 "the inside pressure underneath. Net force: zero.")
+        self.say("Let's look at the lid on its own, as a free body. Before pumping, the outside pressure on top, "
+                 'gamma w h, equals the inside pressure underneath. Net force: zero.')
         bot_short = VGroup(*[Arrow(DOWN * 0.35, ORIGIN, buff=0, color=WATER, stroke_width=4).next_to(lid, DOWN, buff=0).shift(RIGHT * x)
                              for x in np.linspace(-1.7, 1.7, 7)])
         pl2b = Tex_(r"p_{\text{in}} = \gamma_w h - s", size=32, color=RED).next_to(bot_short, DOWN, buff=0.1)
-        self.say("After pumping, the inside pressure is lower by the suction s. The arrows underneath shrink. The "
-                 "difference, s, acts on the whole lid area.", Transform(bot_ar, bot_short), Transform(pl2, pl2b))
+        self.say('After pumping, the inside pressure is lower by the suction, s. Watch the arrows underneath '
+                 'shrink. The difference, s, acts over the whole lid area.', Transform(bot_ar, bot_short), Transform(pl2, pl2b))
         F = Tex_(r"F_{\text{down}} = s \cdot \frac{\pi D^2}{4}", size=48, color=GOLD).move_to([3.4, 1.8, 0])
         self.play(Write(F))
         self.tag("illustration")
@@ -736,12 +784,12 @@ class S03_Caisson(C1Base):
             Tex_(r"F = 100 \times 50.3 \approx 5030\ \mathrm{kN}", size=32),
             Tex_(r"\approx 5030/9.81 \approx 510\ \text{tonnes}", size=32, color=GOLD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.18).move_to([3.4, -0.6, 0])
-        self.say("Let us put in numbers. Take a caisson eight metres in diameter and a suction of one hundred "
-                 "kilopascals. The lid area is pi times eight squared over four: fifty point three square metres.",
+        self.say('Numbers time! Take a caisson eight metres across, and a suction of one hundred kilopascals. The '
+                 'lid area is pi times eight squared over four: fifty point three square metres.',
                  FadeIn(ex[0]), Write(ex[1]), Write(ex[2]))
-        self.say("The extra downward force is one hundred times fifty point three, about five thousand and thirty "
-                 "kilonewtons. That is about the weight of five hundred and ten tonnes, and it comes from a pump, "
-                 "not from ballast or a pile hammer.", Write(ex[3]), Write(ex[4]))
+        self.say('So the extra downward force is one hundred times fifty point three: about five thousand and '
+                 "thirty kilonewtons. That's the weight of around five hundred and ten tonnes. And it comes from a "
+                 'pump! Not from ballast, and not from a pile hammer.', Write(ex[3]), Write(ex[4]))
         self.why("Is there a limit to how much suction you can apply?",
                  ["Yes. In **sand**, suction drives water to flow **up** through the plug. Too strong a flow makes the "
                   "sand lose all strength and **boil**: a failure called piping.",
@@ -779,24 +827,34 @@ class S03_Caisson(C1Base):
         flow_tips = VGroup(*[Arrow([x * 0.25, -1.4, 0], [x * 0.25, -0.9, 0], buff=0, color=WATER, stroke_width=3) for x in (-2.6, -2.2, 2.2, 2.6)])
         st3 = T("3  In sand: upward seepage", size=24, weight=BOLD).to_corner(UL, buff=0.7).shift(DOWN * 0.3)
         self.play(FadeIn(st3))
-        self.say("Step three, in sand: the suction also drives water to seep up through the soil inside the "
-                 "caisson: down outside the skirt, round the tip, and up through the plug.",
+        self.say('Step three, in sand: the suction also makes water seep up through the soil inside the caisson. '
+                 'Down outside the skirt, round the tip, and up through the plug.',
                  Create(flow), FadeIn(flow_tips), run_time=3)
         tipr = VGroup(*[Arrow(DOWN * 0.5, ORIGIN, buff=0, color=RED, stroke_width=5).move_to(cs[k].get_bottom() + DOWN * 0.3)
                         for k in (1, 2)])
-        self.say("This seepage lowers the resistance at the skirt tip and along the inner skirt wall, which helps "
-                 "installation: Houlsby and Byrne, 2005.", FadeIn(tipr))
+        self.say('And this seepage lowers the resistance at the skirt tip and along the inner wall, which helps '
+                 "installation. That's Houlsby and Byrne, 2005. Hold that thought, we'll see exactly why in a "
+                 'moment.', FadeIn(tipr))
         self.play(tipr.animate.scale(0.4), run_time=1.5)
         st4 = T("4  Pump water back in: removal", size=24, weight=BOLD).to_corner(UL, buff=0.7).shift(DOWN * 0.3)
         self.play(ReplacementTransform(st3, st4), FadeOut(flow), FadeOut(flow_tips), FadeOut(tipr))
         upa = VGroup(*[Arrow(DOWN * 0.1, UP * 0.6, buff=0, color=GREEN, stroke_width=5).move_to(cs[0].get_top() + UP * 0.45 + RIGHT * x)
                        for x in (-1.2, -0.4, 0.4, 1.2)])
-        self.say("Step four: pumping water back in reverses the process. Overpressure under the lid pushes the "
-                 "caisson out. So removing, or decommissioning, the caisson at the end of its life is easy, which "
-                 "is a real environmental and cost advantage.", LaggedStart(*[GrowArrow(a) for a in upa], lag_ratio=0.15))
+        self.say('Step four: pump water back in, and everything runs in reverse. Overpressure under the lid pushes '
+                 "the caisson out. So removing it at the end of its life, decommissioning, is easy. That's a real "
+                 'win for the environment, and for the budget.', LaggedStart(*[GrowArrow(a) for a in upa], lag_ratio=0.15))
         self.play(VGroup(cs, upa).animate.shift(UP * 1.2), run_time=2)
         self.wait(1)
         self.clear_stage()
+        self.matters('Installing a caisson takes a few hours with a pump instead of a noisy pile hammer, and it can be '
+                     "pulled back out at the end of the farm's life. For hundreds of foundations, that saving in time, "
+                     'noise and cost adds up fast.')
+        self.recap(['A suction caisson is short and wide: L over D below about one.',
+                    'Pumping water out creates suction s, and s times the lid area pushes it down: about five '
+                    'thousand kilonewtons in our example.',
+                    'Pump water back in, and it comes out again.'],
+                   next_up="But in sand there's a second, sneaky effect. Why does water flowing up through sand make the "
+                           'sand weaker?')
 
 
 # =====================================================================================
@@ -804,6 +862,11 @@ class S04_EffectiveStress(C1Base):
     SECTION = "1.1 Effective stress and seepage"
 
     def construct(self):
+        self.hook('Why can water flowing upward turn solid sand into something like a liquid?',
+                  ["Here's something strange.",
+                   'Why can water flowing upward through sand turn it from solid ground into something that behaves '
+                   'like a liquid?',
+                   'This is quicksand physics. And it happens right inside a suction caisson.'])
         self.section("Section 4", "Background: why upward seepage weakens sand",
                      "Terzaghi's effective stress, seepage force, and piping")
         self.tag("background")
@@ -813,25 +876,25 @@ class S04_EffectiveStress(C1Base):
         water = Rectangle(width=grains.width + 0.2, height=grains.height + 0.2, fill_color=WATER, fill_opacity=0.35,
                           stroke_width=1, stroke_color=WATER).move_to(grains)
         self.play(FadeIn(water), LaggedStart(*[GrowFromCenter(g) for g in grains], lag_ratio=0.02), run_time=2)
-        self.say("Soil is a skeleton of solid grains with water in the pores between them. When a load acts on the "
-                 "soil, part of it is carried by the grains pressing on each other at their contacts, and part by "
-                 "the pressure of the pore water.")
+        self.say('Time for some background. Soil is a skeleton of solid grains, with water in the pores between '
+                 'them. When you load soil, part of the load is carried by grains pressing on each other at their '
+                 'contacts, and part by the pressure of the pore water.')
         eq = Tex_(r"\sigma'", r"=", r"\sigma", r"-", r"u", size=72).move_to([2.6, 1.3, 0])
         self.play(Write(eq))
         labs = VGroup(T("effective stress", size=22, color=GOLD).next_to(eq[0], DOWN, buff=0.6).shift(LEFT * 0.6),
                       T("total stress", size=22, color=INK).next_to(eq[2], DOWN, buff=1.05),
                       T("pore water pressure", size=22, color=WATER).next_to(eq[4], DOWN, buff=0.6).shift(RIGHT * 1.0))
         self.play(eq[0].animate.set_color(GOLD), eq[4].animate.set_color(WATER), FadeIn(labs))
-        self.say("Terzaghi's principle: the effective stress, sigma prime, is the total stress minus the pore water "
-                 "pressure. The effective stress is the part carried through the grain contacts.")
-        self.say("And here is the crucial fact: the strength and stiffness of soil depend on the effective stress, "
-                 "not on the total stress. Friction between grains needs grains pressed together. Water pressure "
-                 "presses equally on all sides of a grain, so it does not press grains against each other.")
+        self.say("Terzaghi's principle: the effective stress, sigma prime, is the total stress minus the pore "
+                 'water pressure. Effective stress is the part carried through the grain contacts.')
+        self.say("And here's the crucial bit. The strength and stiffness of soil depend on the effective stress, "
+                 'not the total stress. Why? Friction between grains needs grains pressed together. Water pressure '
+                 "pushes equally on all sides of a grain, so it doesn't press grains against each other at all.")
         fr = Tex_(r"\tau_{\max} = \sigma' \tan\delta", size=48, color=GREEN).move_to([2.6, -1.3, 0])
         frl = T("friction on a wall: proportional to effective stress", size=20, color=MUTED).next_to(fr, DOWN, buff=0.15)
-        self.say("For example, the friction that sand can develop on a steel wall is the effective normal stress "
-                 "times tan delta, where delta is the interface friction angle. Halve sigma prime and you halve "
-                 "the friction.", Write(fr), FadeIn(frl))
+        self.say('For example, the friction sand can develop on a steel wall is the effective normal stress times '
+                 'tan delta, where delta is the interface friction angle. Halve sigma prime, and you halve the '
+                 'friction. Simple as that.', Write(fr), FadeIn(frl))
         self.clear_stage()
 
         # ---------------- vertical effective stress with depth
@@ -851,27 +914,27 @@ class S04_EffectiveStress(C1Base):
             Tex_(r"\gamma_{\text{sat}}\approx 20,\ \gamma_w = 9.81\ \Rightarrow\ \gamma' \approx 10.2\ \mathrm{kN/m^3}", size=28, color=MUTED),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).move_to([3.3, 1.8, 0])
         line0 = Line(pt(0, 0), pt(51, 5), color=GOLD, stroke_width=5)
-        self.say("Under still water, the effective stress grows with depth. Each metre of soil adds its buoyant unit "
-                 "weight, gamma prime, which is the saturated unit weight minus the unit weight of water, because "
-                 "the water buoys the grains up.", Write(eqs[0]), Write(eqs[1]))
-        self.say("For a typical sand, gamma sat is about twenty, so gamma prime is about ten point two kilonewtons "
-                 "per cubic metre. At five metres depth, sigma prime v is about fifty-one kilopascals.",
+        self.say('Under still water, the effective stress grows with depth. Each metre of soil adds its buoyant '
+                 "unit weight, gamma prime. That's the saturated unit weight minus the unit weight of water, "
+                 'because the water buoys the grains up.', Write(eqs[0]), Write(eqs[1]))
+        self.say('For a typical sand, gamma sat is about twenty, so gamma prime is about ten point two kilonewtons '
+                 'per cubic metre. At five metres down, sigma prime v is about fifty-one kilopascals.',
                  FadeIn(eqs[2]), Create(line0))
         eq2 = Tex_(r"\sigma'_v = (\gamma' - i\,\gamma_w)\, z", size=44, color=ACCENT).move_to([3.3, 0.0, 0])
         eq2l = T("with upward flow of hydraulic gradient i", size=20, color=MUTED).next_to(eq2, DOWN, buff=0.12)
-        self.say("Now let water flow upward through the soil, with a hydraulic gradient i: the loss of water head per "
-                 "metre of flow path. The effective stress becomes gamma prime minus i gamma w, times z.",
+        self.say("Now let's make water flow upward through the soil, with a hydraulic gradient, i: the loss of "
+                 'water head per metre of flow path. The effective stress becomes gamma prime minus i gamma w, '
+                 'times z.',
                  Write(eq2), FadeIn(eq2l))
         itr = ValueTracker(0.0)
         line_i = always_redraw(lambda: Line(pt(0, 0), pt(max(0.0, (10.2 - itr.get_value() * 9.81) * 5), 5),
                                             color=ACCENT, stroke_width=5))
         ilab = always_redraw(lambda: Tex_(rf"i = {itr.get_value():.2f}", size=36, color=ACCENT).move_to([3.3, -1.6, 0]))
         self.add(line_i, ilab)
-        self.say("Watch the line as the gradient increases. At i equals zero point five, the effective stress is "
-                 "roughly halved. The grains press on each other less and less.",
+        self.say('Watch the line as the gradient goes up. At i equals zero point five, the effective stress is '
+                 'roughly halved. The grains are pressing on each other less and less.',
                  itr.animate.set_value(0.5), run_time=4)
-        self.say("And at i of about one point zero four, it reaches zero. The grains are no longer pressed together "
-                 "at all.", itr.animate.set_value(1.04), run_time=4)
+        self.say("And at i of about one point zero four? It hits zero. The grains aren't pressed together at all.", itr.animate.set_value(1.04), run_time=4)
         self.why("Why exactly does UPWARD flow reduce the effective stress?",
                  ["Flowing water loses energy (head) as it squeezes through the pores. That lost energy goes into "
                   "**dragging the grains** along with the flow.",
@@ -904,15 +967,15 @@ class S04_EffectiveStress(C1Base):
                       max_tip_length_to_length_ratio=0.3)
             contacts.add(a)
         self.play(FadeIn(water), FadeIn(grains), FadeIn(contacts))
-        self.say("Here the gold arrows are the contact forces passing down through the grain skeleton: the effective "
-                 "stress made visible.")
+        self.say('Here, the gold arrows are the contact forces travelling down through the grain skeleton. '
+                 'Effective stress, made visible!')
         flows = VGroup(*[Arrow(DOWN * 0.3, UP * 0.3, buff=0, color=WATER, stroke_width=4).move_to(water.get_center() + RIGHT * x + UP * y)
                          for x in (-1.2, -0.4, 0.4, 1.2) for y in (-0.8, 0.2, 1.1)])
-        self.say("Now turn on an upward flow. The seepage force lifts the grains, and the contact forces shrink.",
+        self.say('Now switch on an upward flow. The seepage force lifts the grains, and the contact forces shrink.',
                  FadeIn(flows), contacts.animate.scale(0.5), run_time=2.5)
         ic = Tex_(r"\sigma'_v = 0 \iff i = i_c = \frac{\gamma'}{\gamma_w} \approx 1", size=50, color=RED).move_to([2.6, 1.2, 0])
-        self.say("When the gradient reaches the critical value, i c equals gamma prime over gamma w, about one for "
-                 "most sands, the effective stress is zero.", FadeOut(contacts), Write(ic))
+        self.say('When the gradient reaches the critical value, i c equals gamma prime over gamma w, about one for '
+                 'most sands, the effective stress is zero.', FadeOut(contacts), Write(ic))
         self.play(*[g.animate.shift(UP * np.random.uniform(0.05, 0.35) + RIGHT * np.random.uniform(-0.1, 0.1)) for g in grains],
                   run_time=1.2, rate_func=there_and_back)
         self.play(*[g.animate.shift(UP * np.random.uniform(0.05, 0.35) + RIGHT * np.random.uniform(-0.1, 0.1)) for g in grains],
@@ -921,24 +984,33 @@ class S04_EffectiveStress(C1Base):
                       "liquid and 'boils'. Inside a caisson this is **piping**, and it can stop installation or "
                       "damage the plug. So suction in sand is raised only as far as safe.", width_chars=46, size=24)
         bx.move_to([2.6, -1.0, 0])
-        self.say("With zero effective stress the sand has no strength at all. It behaves like a heavy liquid, it boils. "
-                 "Inside a caisson this is piping, and it can stop installation. So the suction in sand is raised only "
-                 "as far as is safe.", FadeIn(bx))
+        self.say('And with zero effective stress, sand has no strength at all. It acts like a heavy liquid. It '
+                 "boils! Inside a caisson that's called piping, and it can stop installation dead. So in sand, the "
+                 'suction is only raised as far as is safe.', FadeIn(bx))
         ex = VGroup(T("Worked example (illustration)", size=22, color=GOLD, weight=BOLD),
                     Tex_(r"\gamma'=10.2,\ \gamma_w=9.81:\ i_c = 10.2/9.81 = 1.04", size=30),
                     Tex_(r"z=3\,\mathrm{m},\ i=0.5:\ \sigma'_v=(10.2-4.9)(3)\approx 16\,\mathrm{kPa}", size=30),
                     Tex_(r"\text{vs } 31\,\mathrm{kPa} \text{ with no flow: friction roughly halved}", size=28, color=MUTED))
         ex.arrange(DOWN, aligned_edge=LEFT, buff=0.15).move_to([2.6, -0.6, 0])
         self.play(FadeOut(bx))
-        self.say("Numbers make it concrete. With gamma prime of ten point two, i c is one point zero four. At three "
-                 "metres depth, a gradient of zero point five gives about sixteen kilopascals instead of thirty-one: "
-                 "the inner skirt friction is roughly halved.", FadeIn(ex))
+        self.say("Let's make it concrete. With gamma prime of ten point two, i c is one point zero four. At three "
+                 'metres down, a gradient of zero point five gives about sixteen kilopascals instead of '
+                 'thirty-one. The inner skirt friction is roughly halved!', FadeIn(ex))
         self.tag("thesis")
-        self.say("Back to the thesis. Its point is simply this: in sand, suction helps installation twice, once by "
-                 "pushing, and once by weakening the soil it must push through. Notice, though, that the thesis "
-                 "itself only studies the caisson after installation, wished in place, and only in clay-like soil. "
-                 "We will come back to that in the limitations.")
+        self.say('Back to the thesis. Its point is simply this: in sand, suction helps installation twice. Once by '
+                 'pushing, and once by weakening the soil it has to push through. Clever, right? But notice: the '
+                 'thesis itself only studies the caisson after installation, wished in place, and only in '
+                 "clay-like soil. We'll come back to that in the limitations.")
         self.clear_stage()
+        self.matters('Inside a real caisson in sand, this effect is used on purpose: the upward seepage halves the '
+                     'friction on the inner skirt, so the caisson goes in more easily. But push too hard, and the sand '
+                     'boils, piping starts, and installation stops. So engineers have to control the suction '
+                     'carefully.')
+        self.recap(["Effective stress, sigma prime, equals sigma minus u. It's what the grains carry.",
+                    'Upward flow reduces it: gamma prime minus i gamma w, times z.',
+                    'At the critical gradient, about one, the sand loses all strength.'],
+                   next_up='So, out of all the foundation types, why does the thesis bet on suction caissons for offshore '
+                           'wind?')
 
 
 # =====================================================================================
@@ -946,6 +1018,10 @@ class S05_WhyCaissons(C1Base):
     SECTION = "1.1 Why caissons suit offshore wind"
 
     def construct(self):
+        self.hook('Out of every possible foundation, why bet on a steel bucket?',
+                  ["Let's play devil's advocate.",
+                   'Out of every foundation you could choose, why would anyone bet on a steel bucket?',
+                   'The thesis gives four reasons. See if you can guess them before they appear.'])
         self.section("Section 5", "Why suction caissons suit offshore wind", "four reasons from the thesis")
         self.tag("thesis")
         icons = []
@@ -1001,3 +1077,11 @@ class S05_WhyCaissons(C1Base):
                   "Hammering a pile takes several stages; any of them can be stopped by weather. **Fewer, shorter steps "
                   "= less exposure to delay.**"])
         self.clear_stage()
+        self.matters('Offshore, every hour of installation needs a calm weather window and an expensive vessel. A '
+                     'foundation that goes in fast, quietly and in one operation can save a project days at sea, '
+                     'across hundreds of turbines.')
+        self.recap(['Suction caissons install fast, with no pile hammer.',
+                    "They're quiet, and easy to remove.",
+                    'Speed matters most offshore, because calm weather windows are short.'],
+                   next_up="But there's a big problem with designing them. Why can't we just use the best computer model for "
+                           'every foundation?')

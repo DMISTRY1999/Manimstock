@@ -12,6 +12,9 @@ Every lecture scene inherits from `Lecture`. The main tools are:
   self.tag(kind)                        label saying who is speaking (THESIS, BACKGROUND, ...)
   self.box(kind, title, body)           the four boxes of the guide (idea / reasoning / example / caution)
   self.section(number, title)           full-screen section divider
+  self.hook(question, lines)            cold-open puzzle at the start of a scene
+  self.matters(text)                    "why this matters for a real offshore foundation" card
+  self.recap(points, next_up)           quick recap with ticks, then a "coming up next" teaser
   self.clear_stage()                    fade out everything except the header
 
 Narration is also logged (scene, time, text) to $LECTURE_LOG so a full script / subtitles
@@ -67,6 +70,25 @@ CAPTION_CHARS = 92      # characters per caption line
 CAPTION_LINES = 3       # max lines per caption chunk
 WPS = 2.6               # reading speed (words per second) ~ 156 words per minute
 MIN_HOLD = 2.2
+
+# Lines that open a WHY? card and lead into its answer (picked by the question, so a re-render
+# gives the same line). They are spoken, so keep them short and lively.
+WHY_PROMPTS = [
+    "Ooh, here's a good one. {q} Have a think before I spill the beans.",
+    "Your turn! Pause the video if you like. {q}",
+    "Here's a puzzle for you. {q} Try to crack it before the answer pops up.",
+    "Don't peek! Think about this first. {q}",
+    "Hmm, think about this one. {q} What's your guess?",
+    "Quick challenge. {q} Got an idea? Hold on to it.",
+]
+ANSWER_LEADS = [
+    "Ready? Here's how it works.",
+    "Okay, let's crack it, step by step.",
+    "Got a guess? Let's check it.",
+    "Right, here's the reasoning.",
+    "Time for the big reveal.",
+    "Let's see if you were right.",
+]
 VOICE_GAP = 0.15        # extra hold after each spoken caption chunk (s); the voice file ends with its own pause
 
 
@@ -214,10 +236,12 @@ class Lecture(Scene):
         txt = VGroup(*[M(l, size=22, color=INK) for l in lines]).arrange(DOWN, buff=0.1, aligned_edge=LEFT)
         if txt.width > 13.4:
             txt.scale_to_fit_width(13.4)
-        txt.move_to(DOWN * 3.38).to_edge(LEFT, buff=0.55)
-        bg = Rectangle(width=14.3, height=1.25, fill_color="#05070A", fill_opacity=0.88,
-                       stroke_width=0).move_to(DOWN * 3.38)
-        bar = Rectangle(width=0.08, height=1.0, fill_color=ACCENT, fill_opacity=1, stroke_width=0)
+        h = max(1.25, txt.height + 0.38)          # grow the box for a three-line caption
+        cy = -4.0 + h / 2
+        txt.move_to(UP * cy).to_edge(LEFT, buff=0.55).shift(UP * 0.04)
+        bg = Rectangle(width=14.3, height=h, fill_color="#05070A", fill_opacity=0.88,
+                       stroke_width=0).move_to(UP * cy)
+        bar = Rectangle(width=0.08, height=h - 0.25, fill_color=ACCENT, fill_opacity=1, stroke_width=0)
         bar.move_to(bg.get_left() + RIGHT * 0.2)
         return VGroup(bg, bar, txt)
 
@@ -240,9 +264,22 @@ class Lecture(Scene):
                 rt = run_time if run_time is not None else min(max(1.2, dur * 0.6), 4.0)
                 self.play(*anims, run_time=rt)
                 dur -= rt
-            self.wait(max(dur, 0.25))
+            self._hold(max(dur, 0.25))
         if not keep:
             pass
+
+    def _hold(self, dur):
+        """Hold the current caption for `dur` seconds while a thin bar under it fills up, so the
+        screen is never completely still and the viewer can see how long this line lasts."""
+        if self.caption is None or dur < 1.0:
+            self.wait(dur)
+            return
+        bg = self.caption[0]
+        start = bg.get_corner(DL) + RIGHT * 0.3 + UP * 0.07
+        end = bg.get_corner(DR) + LEFT * 0.3 + UP * 0.07
+        bar = Line(start, end, stroke_width=2.5, color=ACCENT, stroke_opacity=0.55)
+        self.play(Create(bar), run_time=dur, rate_func=linear)
+        self.caption.add(bar)
 
     def _speak(self, text: str) -> float:
         """Start the spoken version of `text` now (if a voice is on); return its length in s."""
@@ -330,7 +367,8 @@ class Lecture(Scene):
         self._log("why", question)
         self.play(FadeIn(badge, scale=1.3), Write(q), run_time=1.5)
         # caption + think timer
-        self.say("Pause here and think about it before the answer appears. " + question)
+        k = sum(map(ord, question)) % len(WHY_PROMPTS)
+        self.say(WHY_PROMPTS[k].format(q=question))
         ring = Circle(radius=0.45, color="#333A46", stroke_width=6)
         arc = Arc(radius=0.45, start_angle=PI / 2, angle=-TAU, color=GOLD, stroke_width=6)
         lab = T("think", size=18, color=MUTED)
@@ -360,10 +398,97 @@ class Lecture(Scene):
             body.scale_to_fit_width(max_w)
             body.next_to(top, DOWN, buff=0.4).align_to(top, LEFT)
         self.play(FadeIn(a_head), run_time=0.4)
+        self.say(ANSWER_LEADS[k % len(ANSWER_LEADS)])
         narr = narration or answer
         for i, s in enumerate(steps):
             self.say(narr[i] if i < len(narr) else answer[i], FadeIn(s, shift=RIGHT * 0.2), run_time=0.8)
         self.wait(1.0)
+
+    # ---------------------------------------------------------------- hooks, recaps, why-it-matters
+    def hook(self, question: str, lines: list[str]):
+        """Cold open for a scene: a big puzzle question that the scene then answers.
+
+        question : shown large in the middle of the screen
+        lines    : spoken lines (captions) that tease the puzzle; the first plays as the question appears
+        """
+        self.clear_stage()
+        mark = T("?", size=150, color=GOLD, weight=BOLD).shift(UP * 1.2)
+        ring = Circle(radius=1.05, color=GOLD, stroke_width=4).move_to(mark)
+        q = para(question, width_chars=44, size=38, color=INK, align=ORIGIN)
+        if q.width > 12.5:
+            q.scale_to_fit_width(12.5)
+        q.next_to(ring, DOWN, buff=0.45)
+        self.play(SpinInFromNothing(mark), Create(ring), run_time=1.0)
+        self.say(lines[0], Write(q), run_time=min(2.5, 0.5 + 0.04 * len(question)))
+        for ln in lines[1:]:
+            self.say(ln, Indicate(mark, color=ACCENT, scale_factor=1.15), run_time=0.8)
+        self.play(FadeOut(VGroup(mark, ring, q), shift=UP * 0.3), run_time=0.6)
+        self.unsay()
+
+    def matters(self, text: str, title: str = "Why this matters for a real offshore foundation"):
+        """A short 'so what?' card linking the idea to an actual wind-farm foundation."""
+        self.clear_stage()
+        icon = self._mini_turbine().scale(0.9).to_edge(LEFT, buff=0.9).shift(DOWN * 0.2)
+        head = T(title, size=30, color=GREEN, weight=BOLD)
+        if head.width > 9.6:
+            head.scale_to_fit_width(9.6)
+        body = para(text, width_chars=50, size=28, color=INK)
+        card = VGroup(head, body).arrange(DOWN, aligned_edge=LEFT, buff=0.35)
+        if card.height > 4.8:
+            card.scale_to_fit_height(4.8)
+        card.next_to(icon, RIGHT, buff=0.8)
+        if card.get_right()[0] > 6.9:
+            card.shift(LEFT * (card.get_right()[0] - 6.9))
+        rect = SurroundingRectangle(card, buff=0.35, corner_radius=0.15, color=GREEN, stroke_width=2,
+                                    fill_color=GREEN, fill_opacity=0.07)
+        blades = icon[-1]
+        self.play(FadeIn(icon, shift=UP * 0.3), Create(rect), FadeIn(head), run_time=0.9)
+        self.say(text, FadeIn(body, shift=RIGHT * 0.2),
+                 Rotate(blades, angle=-2 * TAU, about_point=blades.get_center()), run_time=3.0)
+        self.clear_stage()
+
+    def _mini_turbine(self):
+        sea = Line(LEFT * 1.4, RIGHT * 1.4, color=ACCENT, stroke_width=3).shift(DOWN * 1.2)
+        bed = Line(LEFT * 1.4, RIGHT * 1.4, color="#8D6E63", stroke_width=4).shift(DOWN * 2.2)
+        legs = VGroup(Line([-0.7, -2.2, 0], [-0.25, -0.6, 0]), Line([0.7, -2.2, 0], [0.25, -0.6, 0]),
+                      Line([-0.55, -1.7, 0], [0.55, -1.7, 0]), Line([-0.4, -1.15, 0], [0.4, -1.15, 0]))
+        legs.set_stroke(INK, 3)
+        feet = VGroup(*[Rectangle(width=0.36, height=0.3, color=GOLD, stroke_width=2.5).move_to([x, -2.25, 0])
+                        for x in (-0.7, 0.7)])
+        tower = Line([0, -0.6, 0], [0, 1.4, 0], stroke_width=5, color=INK)
+        hub = Dot([0, 1.4, 0], radius=0.08, color=INK)
+        blades = VGroup(*[Line([0, 1.4, 0], [0, 1.4, 0] + 1.0 * np.array([np.cos(a), np.sin(a), 0]),
+                               stroke_width=4, color=INK) for a in (PI / 2, PI / 2 + TAU / 3, PI / 2 + 2 * TAU / 3)],
+                        hub)
+        return VGroup(sea, bed, legs, feet, tower, blades)
+
+    def recap(self, points: list[str], next_up: str | None = None):
+        """Quick recap of the scene (ticks appear one by one), then a teaser for what comes next."""
+        self.clear_stage()
+        title = T("Quick recap", size=36, color=GOLD, weight=BOLD).to_edge(UP, buff=0.75).to_edge(LEFT, buff=0.8)
+        self.play(FadeIn(title, shift=RIGHT * 0.3), run_time=0.5)
+        rows = VGroup()
+        for p in points:
+            tick = T("✓", size=30, color=GREEN, weight=BOLD)
+            txt = para(p, width_chars=64, size=26, color=INK)
+            rows.add(VGroup(tick, txt).arrange(RIGHT, buff=0.3, aligned_edge=UP))
+        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(title, DOWN, buff=0.45).align_to(title, LEFT)
+        if rows.height > 4.4:
+            rows.scale_to_fit_height(4.4).next_to(title, DOWN, buff=0.4).align_to(title, LEFT)
+        for p, r in zip(points, rows):
+            self.say(p, FadeIn(r, shift=RIGHT * 0.2), run_time=0.6)
+        if next_up:
+            self.play(FadeOut(VGroup(title, rows)), run_time=0.5)
+            self.unsay()
+            lab = T("Coming up next", size=28, color=ACCENT, weight=BOLD)
+            arrow = Arrow(LEFT * 1.2, RIGHT * 1.2, color=ACCENT, stroke_width=6)
+            nxt = para(next_up, width_chars=46, size=32, color=INK, align=ORIGIN)
+            grp = VGroup(lab, arrow, nxt).arrange(DOWN, buff=0.35).move_to(UP * 0.4)
+            if grp.height > 5:
+                grp.scale_to_fit_height(5)
+            self.play(FadeIn(lab), GrowArrow(arrow), run_time=0.6)
+            self.say(next_up, FadeIn(nxt, shift=UP * 0.2), arrow.animate.shift(RIGHT * 0.4), run_time=1.2)
+        self.clear_stage()
 
     # ---------------------------------------------------------------- utilities
     def clear_stage(self, keep_header=True, run_time=0.6):
