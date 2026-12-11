@@ -6,17 +6,22 @@ Single-Column RC Bridge Piers involving Tri-directional Nonlinear Analysis".
 
 | Chapter | Topic | Folder | Status |
 |---|---|---|---|
-| 1 | Introduction | `ch01_introduction/` | rendered (1080p, 55.7 min); re-scripted as a lecture, 4K render with Voice B under way |
-| 2 | Review of literature | `ch02_literature/` | all 19 scenes written and checked; narrated 4K render with Voice B next |
-| 3 | Identification and quantification of structural damage | `ch03_damage/` | all 14 scenes written and checked; narrated 4K render with Voice B next |
-| 4 | Evaluation of risk | `ch04_risk/` | all 14 scenes written and checked; narrated 4K render with Voice B next |
-| 5 | Category-wise uniform risk-based design | `ch05_design/` | all 16 scenes written; narrated 4K render with Voice B next |
-| 6 | Summary and concluding remarks | `ch06_summary/` | all 12 scenes written and checked; narrated 4K render next |
+| 1 | Introduction | `ch01_introduction/` | re-scripted as a lecture; 1080p render with Voice B under way ([notes](notes/Ch01.md)) |
+| 2 | Review of literature | `ch02_literature/` | all 19 scenes written and checked; narrated 1080p render with Voice B next |
+| 3 | Identification and quantification of structural damage | `ch03_damage/` | all 14 scenes written and checked; narrated 1080p render with Voice B next |
+| 4 | Evaluation of risk | `ch04_risk/` | all 14 scenes written and checked; narrated 1080p render with Voice B next |
+| 5 | Category-wise uniform risk-based design | `ch05_design/` | all 16 scenes written; narrated 1080p render with Voice B next |
+| 6 | Summary and concluding remarks | `ch06_summary/` | all 12 scenes written and checked; narrated 1080p render with Voice B next |
 
 Each chapter folder holds its Manim scenes, a README with a scene-by-scene table, and (after
-the narrated render) the narration script and subtitles. Finished videos are attached to the
-repository's GitHub Releases as MP4 files (split into parts when over 2 GB) with `.srt`
-subtitles.
+the narrated render) the narration script and subtitles.
+
+- **Videos:** finished 1080p MP4s are in [`videos/`](videos/README.md), one folder per chapter. A video
+  under 95 MB is one file; a longer one is split into playable parts of at least 30 minutes
+  (`Ch02_part1.mp4`, `Ch02_part2.mp4`, ...), each with its own `.srt` subtitles.
+  `tools/package_video.py` does the packaging.
+- **Notes:** written lecture notes with page-numbered citations to the thesis are in
+  [`notes/`](notes/README.md).
 
 ## Layout
 
@@ -36,6 +41,11 @@ bridge-pier-risk-thesis/
     README.md            what each scene covers, and the exact build command
   tools/
     build_chapter.py     joins rendered scenes into one MP4 + merged .srt + narration script
+    render_chapter.sh    renders a whole chapter at 1080p in two parallel streams, then builds it
+    package_video.py     fits a finished video into GitHub-sized playable MP4 parts (<95 MB each)
+    thesis_index.py      maps every thesis line to its printed page; finds equations/figures/tables
+  notes/                 written lecture notes, one Markdown file per chapter, with page citations
+  videos/                finished MP4s and subtitles, one folder per chapter
 ```
 
 ## Setup
