@@ -385,6 +385,33 @@ class C1S08_ForceDemand(LectureScene):
             self.play(Write(e), run_time=1.2)
             self.wait(0.8)
         self.sync()
+        self.clear_all()
+        badge = self.example_badge()
+        hd = self.headline("Equal displacement in numbers", color=ACCENT)
+        self.play(FadeIn(hd))
+        self.board([r"V_e = 1000\ \text{kN},\qquad \Delta_d = 40\ \text{mm}",
+                    r"R = 4 \;\Rightarrow\; V_{\text{design}} = V_e/R = 250\ \text{kN}",
+                    r"\Delta_y = \Delta_d/R = 10\ \text{mm}",
+                    r"\mu = \Delta_d/\Delta_y = 40/10 = 4 \approx R"],
+                   ["Let us put numbers on it, as a worked example. Suppose an elastic pier would need "
+                    "one thousand kilonewtons to stay elastic, and would reach a peak displacement of "
+                    "forty millimetres.",
+                    "The code allows a response reduction factor of four. So we design the pier for "
+                    "one thousand divided by four, two hundred and fifty kilonewtons.",
+                    "With the same initial stiffness, the weaker pier yields at a quarter of the "
+                    "displacement, ten millimetres.",
+                    "But by equal displacement it still reaches forty millimetres. So its ductility "
+                    "demand is forty over ten, four, equal to R. Seventy-five percent of the force "
+                    "has been saved, and the price is a pier that must deform four times beyond "
+                    "yield without collapsing."],
+                   pos=DOWN * 0.3)
+        self.wait(0.6)
+        self.clear_all()
+        qn = para("Does a pier designed for V_e / R end up with an acceptable, and uniform, "
+                  "risk of collapse?", size=34, color=ACCENT, width=11)
+        qn2 = Text("the question this thesis will answer", font_size=24, color=MUTED)
+        VGroup(qn, qn2).arrange(DOWN, buff=0.4).move_to(ORIGIN)
+        self.play(FadeIn(qn, shift=UP * 0.2), FadeIn(qn2))
         self.say("Keep in mind that this reduced-force design is exactly what the thesis will "
                  "question later: does a pier designed this way end up with an acceptable, and "
                  "uniform, risk of collapse? The thesis also notes that the approach to allowing "
@@ -460,6 +487,18 @@ class C1S09_BridgesBuildings(LectureScene):
         self.play(LaggedStart(*[FadeIn(i, shift=RIGHT * 0.2) for i in lst], lag_ratio=0.4), run_time=max(4, self.left() * 0.7))
         self.sync()
         self.clear_all()
+        self.check("Which of these is NOT a reason a single-column bridge is more vulnerable "
+                   "than a building?",
+                   ["(c) is false: a bridge responds mostly in its fundamental mode.",
+                    "Little redundancy, low damping and large P-Δ all make bridges more vulnerable."],
+                   options=["it has little or no redundancy", "its damping is lower",
+                            "many higher modes contribute to its response", "P-Δ effects are larger"],
+                   q_say="Let us test that list. Which of these is not a reason a single-column bridge "
+                         "is more vulnerable than a building? Little redundancy, lower damping, many "
+                         "higher modes contributing, or larger P delta effects?",
+                   a_say="The odd one out is c. A bridge responds mostly in its fundamental mode; it is "
+                         "the building with many storeys that has important higher modes. The other "
+                         "three are genuine reasons for the extra vulnerability of bridges.")
 
     # ------------------------------------------------------------------ 1
     def _numbered(self, n, title):

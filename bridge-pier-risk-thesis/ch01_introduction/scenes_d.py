@@ -176,6 +176,15 @@ class C1S10_CollapseProof(LectureScene):
                  "point three of Chapter Two.")
         self.sync()
         self.clear_all()
+        self.check("Can a pier designed to the no-collapse philosophy have exactly zero "
+                   "probability of collapse?",
+                   ["No. Hazard and capacity are both uncertain, so their distributions overlap.",
+                    "Design can only keep the collapse risk within an acceptable limit."],
+                   q_say="One question before we move on. Can a pier designed to the no-collapse "
+                         "philosophy have exactly zero probability of collapse?",
+                   a_say="No. The ground motion it will meet is uncertain, and so is its own capacity. "
+                         "The two distributions always overlap a little, so the probability of collapse "
+                         "is never zero. What design can do is keep it within an acceptable limit.")
 
 
 # =============================================================================
@@ -523,7 +532,7 @@ class C1S12_IntentOrganisation(LectureScene):
         self.clear_all()
 
         # --- check your understanding
-        hd = self.headline("Check your understanding")
+        hd = self.headline("End-of-lecture questions")
         self.play(FadeIn(hd))
         qa = [
             ("Why is foundation settlement a displacement effect, while wind is a force load?",
@@ -558,7 +567,7 @@ class C1S12_IntentOrganisation(LectureScene):
                      Text("Next: Chapter 2, Review of literature", font_size=30, color=ACCENT)).arrange(DOWN, buff=0.4)
         self.say("That is the end of Chapter One. In the next video, Chapter Two, we review the literature: "
                  "design approaches from force-based to risk-based, damage indices, fragility, hazard, "
-                 "and the gaps that this thesis sets out to fill. See you there.")
+                 "and the gaps that this thesis sets out to fill. See you in the next lecture.")
         self.play(FadeIn(end))
         self.sync()
         self.wait(1.5)

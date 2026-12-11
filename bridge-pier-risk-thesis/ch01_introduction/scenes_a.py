@@ -72,6 +72,22 @@ class C1S00_Opening(LectureScene):
         self.sync()
         self.clear_all()
 
+        self.objectives(
+            ["Explain why earthquake loading differs from the other 17 loadings",
+             "Write the equation of motion for ground shaking and read each term",
+             "Tell aleatory from epistemic uncertainty, stationary from non-stationary",
+             "Describe the damage-permitted, no-collapse design philosophy and its price",
+             "Give seven reasons why single-column bridges are more vulnerable than buildings",
+             "Define risk-targeted and uniform risk-based design, and state the thesis's aim"],
+            "Here are today's learning objectives. By the end of this lecture you should be able "
+            "to do six things. Explain why earthquake loading is different from every other loading. "
+            "Write the equation of motion for a structure on shaking ground, and say what each term "
+            "means. Tell the two kinds of uncertainty apart, and stationary from non-stationary "
+            "processes. Describe the design philosophy of damage permitted, no collapse, and what it "
+            "costs. List the reasons bridges are more vulnerable than buildings. And define "
+            "risk-targeted and uniform risk-based design. Keep these six in mind; we will tick them "
+            "off as we go.")
+
         # The quote
         q = para("“...it is evident that earthquake engineering is to the rest of the "
                  "engineering disciplines what psychiatry is to other branches of medicine: it is "
@@ -605,6 +621,18 @@ class C1S02_StaticDynamic(LectureScene):
                  "head to head.")
         self.sync()
         self.clear_all()
+        self.check("A pier has a natural period of 1 second. The ground shakes harmonically at "
+                   "1 hertz. What happens, and what limits the response?",
+                   ["Resonance: the forcing frequency equals the natural frequency.",
+                    "Only damping limits it: the amplification is 1/(2ζ), about 10 at 5% damping."],
+                   q_say="Let me check that this has landed. A pier has a natural period of one "
+                         "second, and the ground shakes harmonically at one hertz. What happens, "
+                         "and what limits the response?",
+                   a_say="This is resonance. The forcing frequency equals the natural frequency, "
+                         "so the stiffness and inertia terms cancel. Only damping is left to limit the "
+                         "response. The amplification becomes one over two zeta, which is about ten for "
+                         "five percent damping. That is why real ground motions, with energy near a "
+                         "pier's period, are so dangerous.")
 
     def _spring(self, a, b, n=8, amp=0.18):
         pts = [a]
@@ -694,6 +722,17 @@ class C1S03_DeterministicRandom(LectureScene):
                        "grows.",
                  pos=ORIGIN, width=12.5)
         self.clear_all()
+        self.check("Which of these is a random dynamic loading?",
+                   ["(c) Wind: no pattern can be predicted, only statistics.",
+                    "(a) is periodic deterministic, (b) aperiodic deterministic, (d) static."],
+                   options=["a machine running at constant speed", "a blast wave from a known charge",
+                            "wind on a long-span deck", "the self-weight of the deck"],
+                   q_say="A quick check. Which of these four is a random dynamic loading? A machine "
+                         "running at constant speed, a blast wave from a known charge, wind on a "
+                         "long-span deck, or the self-weight of the deck?",
+                   a_say="The answer is c, wind. Its future history cannot be predicted, only described "
+                         "statistically. The machine is periodic and deterministic. The blast is "
+                         "deterministic but aperiodic. And self-weight is static.")
 
     def _random_series(self, tt, rng):
         x = np.zeros_like(tt)

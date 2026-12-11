@@ -1,7 +1,11 @@
 {
-  "voice": "bf_lily",
+  "_comment": "Voice B, picked by deb on 11 Dec 2026: a blend of two Kokoro voices, lifted and livened. Change any value here and re-render; the TTS cache keys on these values.",
+  "engine": "kokoro",
+  "voice": {"bf_alice": 0.6, "af_bella": 0.4},
   "lang": "en-gb",
-  "speed": 1.0,
+  "speed": 1.12,
+  "pitch_semitones": 1.5,
+  "pitch_spread": 1.35,
   "pause_clause": 0.28,
   "pause_sentence": 0.65,
   "pause_question": 0.85,

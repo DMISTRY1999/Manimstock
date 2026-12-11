@@ -135,7 +135,7 @@ class LectureScene(Scene):
     def recap(self, items: list[str], say_text: str):
         """A quick 'recap' card: short bullet points, spoken in one breath-friendly line."""
         self.clear_all()
-        hd = Text("Quick recap", font_size=36, color=ACCENT, weight=BOLD).to_edge(UP, buff=0.8)
+        hd = Text("Recap: what we covered", font_size=36, color=ACCENT, weight=BOLD).to_edge(UP, buff=0.8)
         pts = VGroup(*[bullet_text(t, size=28) for t in items]).arrange(DOWN, aligned_edge=LEFT, buff=0.35)
         if pts.width > 12:
             pts.scale_to_fit_width(12)
@@ -187,6 +187,118 @@ class LectureScene(Scene):
         if veil is not None and not keep:
             self.play(FadeOut(card), FadeOut(veil), run_time=0.6)
         return card
+
+
+    # ------------------------------------------------------- lecture structure
+    # deb asked (Dec 11) for the explanation to feel like a university lecture.
+    # These four helpers give every chapter the same lecture rhythm:
+    #   objectives() at the start, board() for line-by-line derivations,
+    #   example_badge() for worked examples, check() for a pause-and-think
+    #   question, and recap() (above) at the end.
+
+    def objectives(self, items: list[str], say_text: str,
+                   heading: str = "Learning objectives"):
+        """'By the end of this lecture you should be able to ...' card."""
+        self.clear_all()
+        hd = Text(heading, font_size=38, color=ACCENT, weight=BOLD).to_edge(UP, buff=0.7)
+        sub = Text("By the end of this lecture you should be able to:", font_size=26,
+                   color=MUTED).next_to(hd, DOWN, buff=0.3)
+        pts = VGroup(*[bullet_text(f"{t}", size=27, bullet=f"{i + 1}.")
+                       for i, t in enumerate(items)]).arrange(DOWN, aligned_edge=LEFT, buff=0.3)
+        if pts.width > 12:
+            pts.scale_to_fit_width(12)
+        if pts.height > 4.6:
+            pts.scale_to_fit_height(4.6)
+        pts.next_to(sub, DOWN, buff=0.45)
+        self.play(FadeIn(hd, shift=DOWN * 0.2), FadeIn(sub))
+        self.say(say_text)
+        per = max(0.5, self.left() / max(1, len(items)) * 0.85)
+        for p in pts:
+            self.play(FadeIn(p, shift=RIGHT * 0.3), run_time=min(0.8, per))
+            self.wait(max(0, per - 0.8))
+        self.sync(0.4)
+        self.clear_all()
+
+    def check(self, question: str, answer: str | list[str], q_say: str | None = None,
+              a_say: str | None = None, think: float = 3.0, options: list[str] | None = None):
+        """'Check your understanding': ask, give the class a few seconds, then answer.
+
+        A thin bar runs down while the viewer thinks (pause the video for longer).
+        Clears the screen before and after.
+        """
+        self.clear_all()
+        tag = Text("CHECK YOUR UNDERSTANDING", font_size=22, color=BG, weight=BOLD)
+        tagbox = SurroundingRectangle(tag, color=GREEN_C, fill_color=GREEN_C, fill_opacity=1,
+                                      buff=0.1, corner_radius=0.05)
+        tg = VGroup(tagbox, tag).to_edge(UP, buff=0.7)
+        q = para(question, size=32, color=INK, width=11.5).next_to(tg, DOWN, buff=0.5)
+        parts = [tg, q]
+        opts = VGroup()
+        if options:
+            opts = VGroup(*[bullet_text(o, size=27, bullet=f"({chr(97 + i)})")
+                            for i, o in enumerate(options)]).arrange(DOWN, aligned_edge=LEFT, buff=0.22)
+            if opts.width > 11.5:
+                opts.scale_to_fit_width(11.5)
+            opts.next_to(q, DOWN, buff=0.4).align_to(q, LEFT)
+        self.play(FadeIn(tg, shift=DOWN * 0.2), FadeIn(q), run_time=0.8)
+        if options:
+            self.play(LaggedStart(*[FadeIn(o, shift=RIGHT * 0.2) for o in opts], lag_ratio=0.25),
+                      run_time=1.0)
+        self.say(q_say or question)
+        self.sync(0.3)
+        low = (opts if options else q).get_bottom()[1]
+        bar = Line(LEFT * 3, RIGHT * 3, color=GREEN_C, stroke_width=6).move_to([0, low - 0.45, 0])
+        hint = Text("pause the video and try it", font_size=20, color=MUTED).next_to(bar, DOWN, buff=0.15)
+        self.play(Create(bar), FadeIn(hint), run_time=0.4)
+        self.play(bar.animate.scale(0.001), run_time=think, rate_func=linear)
+        self.play(FadeOut(bar), FadeOut(hint), run_time=0.3)
+        if isinstance(answer, str):
+            answer = [answer]
+        ans = VGroup(*[bullet_text(a, size=26, color=GREEN_C if i == 0 else INK)
+                       for i, a in enumerate(answer)]).arrange(DOWN, aligned_edge=LEFT, buff=0.2)
+        if ans.width > 11.5:
+            ans.scale_to_fit_width(11.5)
+        ans.next_to(opts if options else q, DOWN, buff=0.55).align_to(q, LEFT)
+        if ans.get_bottom()[1] < -3.6:
+            ans.shift(UP * (-3.6 - ans.get_bottom()[1]))
+        self.say(a_say or " ".join(answer))
+        per = max(0.6, self.left() / max(1, len(ans)) * 0.7)
+        for a in ans:
+            self.play(FadeIn(a, shift=RIGHT * 0.2), run_time=min(1.0, per))
+            self.wait(max(0, per - 1.0))
+        self.sync(0.5)
+        self.clear_all()
+
+    def example_badge(self, title: str = "Worked example"):
+        """Small amber badge in the top-left corner that marks a worked example."""
+        t = Text(title.upper(), font_size=20, color=BG, weight=BOLD)
+        b = SurroundingRectangle(t, color=ACCENT, fill_color=ACCENT, fill_opacity=1,
+                                 buff=0.08, corner_radius=0.05)
+        g = VGroup(b, t).to_corner(UL, buff=0.35)
+        self.play(FadeIn(g, shift=RIGHT * 0.2), run_time=0.5)
+        return g
+
+    def board(self, lines: list, says: list[str], pos=ORIGIN, buff=0.35, width=12.0,
+              keep=True):
+        """Write a derivation on the 'board' one line at a time, one spoken line each.
+
+        `lines` are Mobjects (MathTex, Text, ...) or strings (turned into MathTex).
+        Returns the VGroup so the scene can box or transform the result.
+        """
+        mobs = VGroup(*[MathTex(l, color=INK, font_size=46) if isinstance(l, str) else l
+                        for l in lines]).arrange(DOWN, aligned_edge=LEFT, buff=buff)
+        if mobs.width > width:
+            mobs.scale_to_fit_width(width)
+        if mobs.height > 6.0:
+            mobs.scale_to_fit_height(6.0)
+        mobs.move_to(pos)
+        for m, txt in zip(mobs, says):
+            self.say(txt)
+            self.play(Write(m), run_time=min(1.6, max(0.6, self.left() * 0.5)))
+            self.sync(0.25)
+        if not keep:
+            self.play(FadeOut(mobs))
+        return mobs
 
 
 def bullet_text(text: str, size=26, color=INK, bullet="•"):

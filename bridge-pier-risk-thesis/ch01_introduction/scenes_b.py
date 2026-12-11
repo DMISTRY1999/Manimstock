@@ -443,6 +443,17 @@ class C1S05_Stationarity(LectureScene):
                        "eighteen loadings, and earthquake-resistant design needs a different approach.",
                  width=12.5)
         self.clear_all()
+        self.check("Why is an earthquake ground motion called non-stationary, while a few "
+                   "minutes of steady wind can be treated as stationary?",
+                   ["Its statistics change with time: build-up, strong phase, decay.",
+                    "Steady wind keeps roughly the same mean and variance over the window."],
+                   q_say="Check your understanding. Why do we call an earthquake ground motion "
+                         "non-stationary, while a few minutes of steady wind can be treated as "
+                         "stationary?",
+                   a_say="Because the statistics of the earthquake change with time. Its intensity "
+                         "builds up, stays strong for a few seconds, and then decays, and its frequency "
+                         "content shifts too. Over a few minutes, steady wind keeps roughly the same "
+                         "mean and variance, so its statistics do not depend on when you look.")
 
 
 # =============================================================================

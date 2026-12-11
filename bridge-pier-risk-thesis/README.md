@@ -6,12 +6,12 @@ Single-Column RC Bridge Piers involving Tri-directional Nonlinear Analysis".
 
 | Chapter | Topic | Folder | Status |
 |---|---|---|---|
-| 1 | Introduction | `ch01_introduction/` | rendered (1080p, 55.7 min); 4K re-render after the voice is final |
-| 2 | Review of literature | `ch02_literature/` | all 19 scenes written and checked; narrated 4K render after the voice is final |
-| 3 | Identification and quantification of structural damage | `ch03_damage/` | all 14 scenes written and checked; narrated 4K render after the voice is final |
-| 4 | Evaluation of risk | `ch04_risk/` | all 14 scenes written and checked; narrated 4K render after the voice is final |
-| 5 | Category-wise uniform risk-based design | `ch05_design/` | all 16 scenes written; narrated 4K render after the voice is final |
-| 6 | Summary and concluding remarks | `ch06_summary/` | planned |
+| 1 | Introduction | `ch01_introduction/` | rendered (1080p, 55.7 min); re-scripted as a lecture, 4K render with Voice B under way |
+| 2 | Review of literature | `ch02_literature/` | all 19 scenes written and checked; narrated 4K render with Voice B next |
+| 3 | Identification and quantification of structural damage | `ch03_damage/` | all 14 scenes written and checked; narrated 4K render with Voice B next |
+| 4 | Evaluation of risk | `ch04_risk/` | all 14 scenes written and checked; narrated 4K render with Voice B next |
+| 5 | Category-wise uniform risk-based design | `ch05_design/` | all 16 scenes written; narrated 4K render with Voice B next |
+| 6 | Summary and concluding remarks | `ch06_summary/` | all 12 scenes written and checked; narrated 4K render next |
 
 Each chapter folder holds its Manim scenes, a README with a scene-by-scene table, and (after
 the narrated render) the narration script and subtitles. Finished videos are attached to the
@@ -96,6 +96,18 @@ To change one scene: edit it, re-render that scene only, and run `build_chapter.
 Narration audio is cached per sentence chunk, so only changed lines are spoken again.
 
 ## Change the voice or the narration engine
+
+Current voice: **Voice B**, picked by deb on 11 Dec 2026, a blend of 0.6 `bf_alice` and 0.4 `af_bella`,
+speed 1.12, lifted 1.5 semitones with a wider melody (x1.35).
+
+## Lecture structure
+
+Each chapter is taught as a university lecture: learning objectives at the start
+(`self.objectives`), derivations written line by line on the board (`self.board`), worked examples
+(`self.example_badge`), pause-and-think questions (`self.check`), "but why?" cards (`self.why`) and a
+recap (`self.recap`).
+
+## Change the voice (details)
 
 Everything about the voice lives in `common/narration.py` and `common/voice_settings.json`.
 
