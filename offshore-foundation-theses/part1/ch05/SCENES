@@ -1,0 +1,18 @@
+# module  scene   (playing order)
+ch05_a.py S00_Intro
+ch05_a.py S01_ThinSkirt
+ch05_a.py S02_RigidVsFlexible
+ch05_a.py S03_BeamOnSprings
+ch05_b.py S04_RelativeStiffness
+ch05_b.py S05_Eq51
+ch05_b.py S06_WorkedJ
+ch05_b.py S07_PilesVirtualWork
+ch05_c.py S08_Hypothesis
+ch05_c.py S09_FrameModel
+ch05_c.py S10_CaseSetup
+ch05_c.py S11_DeflectedShapes
+ch05_d.py S12_Table51
+ch05_d.py S13_StiffnessVsJ
+ch05_d.py S14_AllProfiles
+ch05_d.py S15_WhyItWorks
+ch05_d.py S16_Summary
