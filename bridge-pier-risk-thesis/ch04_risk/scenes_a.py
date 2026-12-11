@@ -121,7 +121,7 @@ class C4S01_RiskIntegral(LectureScene):
                  "Let's warm up with a silly example. Will you get wet on your walk today?")
         rows = [("no rain", 0.70, 0.00), ("drizzle", 0.20, 0.30), ("storm", 0.10, 0.90)]
         tab = VGroup()
-        hdr = VGroup(*[Text(s, font_size=24, color=MUTED) for s in ("weather", "chance it happens", "chance you get wet, if it does", "product")])
+        hdr = VGroup(*[Text(s, font_size=24, color=MUTED) for s in ("weather", "P(weather)", "P(wet | weather)", "product")])
         for i, h in enumerate(hdr):
             h.move_to([-4.6 + i * 3.1, 1.6, 0])
         tab.add(hdr)
@@ -202,16 +202,17 @@ class C4S01_RiskIntegral(LectureScene):
         self.play(Create(cH), Create(cF), FadeIn(lg), run_time=2.5)
         self.sync()
         prod = F * dens
-        pn = prod / dens.max()
-        cP = curve(ax, xs, pn * 4, ACCENT)
-        pts = [ax.c2p(x, 0) for x in xs] + [ax.c2p(x, min(1, 4 * p)) for x, p in zip(xs[::-1], pn[::-1])]
+        pn = 0.5 * prod / prod.max()  # scaled so its peak sits at 0.5: only its shape matters here
+        cP = curve(ax, xs, pn, ACCENT)
+        pts = [ax.c2p(x, 0) for x in xs] + [ax.c2p(x, p) for x, p in zip(xs[::-1], pn[::-1])]
         shade = Polygon(*pts, stroke_width=0, fill_color=ACCENT, fill_opacity=0.35)
         r = risk_integral(th, be, "VI", 50)
-        res = Text(f"risk = area = {100 * r:.1f}% in 50 years", font_size=30, color=ACCENT).next_to(lg, DOWN, buff=0.5, aligned_edge=LEFT)
-        self.say("Now take the hazard's slope, the dashed bump, which says where the likely shaking lives. Multiply it "
+        res = Text(f"risk = area = {100 * r:.1f}% in 50 years", font_size=24, color=ACCENT)
+        res.move_to(ax.c2p(0.62, 0.95), aligned_edge=LEFT)
+        self.say("Now take the hazard's slope, the thin purple bump, which says where the likely shaking lives. Multiply it "
                  "by the fragility, point by point. Where shaking is common, the pier is strong, so the product is "
                  "tiny. Where the pier is weak, the shaking is rare, so again tiny. The product only lives in the "
-                 "overlap, in between. That yellow area, scaled up four times here so you can see it, is the risk.")
+                 "overlap, in between. That yellow area, stretched taller here so you can see its shape, is the risk.")
         self.play(Create(cD))
         self.play(Create(cP), FadeIn(shade), run_time=2)
         self.play(Write(res))
@@ -285,6 +286,7 @@ class C4S02_Hazard(LectureScene):
                             Text(f"PGA {pga:g} g", font_size=26, color=MUTED),
                             Text(txt, font_size=22, color=MUTED)).arrange(RIGHT, buff=0.5))
         rows.arrange(DOWN, aligned_edge=LEFT, buff=0.45).shift(DOWN * 0.5)
+        rows.scale_to_fit_width(min(rows.width, 12.6))
         self.say("Seventy three years: a fifty percent chance in fifty years. Basically, expect it. Nine hundred seventy "
                  "five years: five percent. That's the design level, since this is an Important bridge in zone six. And "
                  "four thousand nine hundred seventy five years: just one percent. Rare, but brutal.")
@@ -292,8 +294,9 @@ class C4S02_Hazard(LectureScene):
             self.play(FadeIn(r, shift=RIGHT * 0.3), run_time=0.8)
             self.wait(1.2)
         self.sync()
-        chk = Text("check with Eq 2.7, im ∝ T_R^k (k = 0.26):  0.6 × (73/975)^0.26 = 0.31 g,  0.6 × (4975/975)^0.26 = 0.92 g",
-                   font_size=22, color=ACCENT).to_edge(DOWN, buff=0.6)
+        chk = VGroup(Text("check with Eq 2.7, im grows like T_R^k with k = 0.26:", font_size=24, color=ACCENT),
+                     Text("0.6 × (73/975)^0.26 = 0.31 g      0.6 × (4975/975)^0.26 = 0.92 g", font_size=24, color=ACCENT)
+                     ).arrange(DOWN, buff=0.12).to_edge(DOWN, buff=0.6)
         self.say("And a quick sanity check. If intensity grows like the return period to the power k, then starting from "
                  "point six g at nine seventy five years, the seventy-three-year shaking should be about point three one "
                  "g, and the rare one about point nine two. The Standard's values are point three and point nine four. "
@@ -305,7 +308,7 @@ class C4S02_Hazard(LectureScene):
         # the curve itself
         hd = self.headline("The hazard curve in two zones (50 years)")
         self.play(FadeIn(hd))
-        ax, labs = plot_axes([0.25, 2.0, 0.25], [0, 0.6, 0.1], 9.5, 4.6, "im / im_2475", "P(IM ≥ im) in 50 yr", 20)
+        ax, labs = plot_axes([0.25, 2.0, 0.25], [0, 1.0, 0.2], 9.5, 4.6, "im / im_2475", "P(IM ≥ im) in 50 yr", 20)
         VGroup(ax, labs).shift(DOWN * 0.5)
         xs = np.linspace(0.25, 2.0, 200)
         c1 = curve(ax, xs, hazard_prob(xs, "III", 50), BLUE_C)
@@ -425,10 +428,10 @@ class C4S03_StudyPier(LectureScene):
         hd = self.headline("Fig 4.1  Capacity curves: how far can it go?")
         self.play(FadeIn(hd))
         caps = VGroup(
-            box_label("along x\n686 mm\n(6.86% drift)", BLUE_C, 28, w=3.0, h=2.0),
-            box_label("along y\n492 mm\n(4.92% drift)", GREEN_C, 28, w=3.0, h=2.0),
-            box_label("vertical, tension\n432 mm", PURPLE_C, 28, w=3.0, h=2.0),
-            box_label("vertical, compression\n46 mm\n(0.46%)", RED_C, 28, w=3.0, h=2.0),
+            box_label("along x\n686 mm\n6.86% drift", BLUE_C, 32, w=3.1, h=2.3),
+            box_label("along y\n492 mm\n4.92% drift", GREEN_C, 32, w=3.1, h=2.3),
+            box_label("vertical\ntension\n432 mm", PURPLE_C, 32, w=3.1, h=2.3),
+            box_label("vertical\ncompression\n46 mm, 0.46%", RED_C, 32, w=3.1, h=2.3),
         ).arrange(RIGHT, buff=0.25).shift(UP * 0.4)
         self.say("Next the thesis pushes the pier statically in each direction, the uni-directional pushover from "
                  "Chapter Three, until it collapses. The curves along x and y are symmetric about the origin, because "

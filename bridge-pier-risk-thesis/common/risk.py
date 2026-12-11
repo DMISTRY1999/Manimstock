@@ -140,11 +140,15 @@ TABLE_44_PRINTED = {
 
 
 def sf_minimum(im, tgt, use_z=True):
-    """Approach A: the smallest target/record ratio, so the strongest component rules."""
-    r = [np.min(np.atleast_1d(tgt["h"]) / np.atleast_1d(im["x"])),
-         np.min(np.atleast_1d(tgt["h"]) / np.atleast_1d(im["y"]))]
+    """Approach A: fit each component on its own, then keep the smallest SF.
+
+    For a single value (PGA or SA(T1)) the fit is just target / record (Eqs 4.6, 4.7, 4.12,
+    4.13). For a period range (Eqs 4.16, 4.17) each component gets its own least-squares SF
+    over the range, and the smallest of those wins, so the strongest component rules.
+    """
+    r = [sf_least_squares([(im["x"], tgt["h"])]), sf_least_squares([(im["y"], tgt["h"])])]
     if use_z:
-        r.append(np.min(np.atleast_1d(tgt["v"]) / np.atleast_1d(im["z"])))
+        r.append(sf_least_squares([(im["z"], tgt["v"])]))
     return float(min(r))
 
 
@@ -204,6 +208,11 @@ def n_required(sigma, X):
 def confidence(sigma, n=20):
     """Eq 4.26: X = 100 - 200 sigma / sqrt(n)  (= 100 - 44.721 sigma for n = 20)."""
     return 100.0 - 200.0 * sigma / math.sqrt(n)
+
+
+def sigma_combined(sx, sy, sz):
+    """Figs 4.15-4.20: the three component sigmas added as a vector, sqrt(sx^2 + sy^2 + sz^2)."""
+    return math.sqrt(sx * sx + sy * sy + sz * sz)
 
 
 def efficiency_label(X):
@@ -337,3 +346,73 @@ def risk_integral(theta, beta, zone="VI", years=50.0, im2475=1.0, n=4000):
     dlam = -np.diff(lam)
     mid = np.sqrt(ims[1:] * ims[:-1])
     return float(np.sum(fragility(mid, theta, beta) * dlam))
+
+
+# ----------------------------------------------------------------------------
+# 4.2.2  Tables 4.2 and 4.3: the 40 records (code, earthquake, year, station, Mw, R in km)
+# ----------------------------------------------------------------------------
+RECORDS_FAR = [
+    ("EF01", "San Fernando, USA", 1971, "Castaic - Old Ridge Route", 6.61, 22.6),
+    ("EF02", "Tabas, Iran", 1978, "Boshrooyeh", 7.35, 28.8),
+    ("EF03", "Imperial Valley, USA", 1979, "Delta", 6.53, 22.0),
+    ("EF04", "Montenegro, Yugoslavia", 1979, "Veliki Ston-F-Ka Soli", 7.10, 104.8),
+    ("EF05", "Irpinia, Italy", 1980, "Mercato San Severino", 6.90, 29.8),
+    ("EF06", "Morgan Hill", 1984, "Corralitos", 6.19, 23.2),
+    ("EF07", "Whittier Narrows-01", 1987, "Tarzana - Cedar Hill", 5.99, 41.2),
+    ("EF08", "Loma Prieta, USA", 1989, "UCSC Lick Observatory", 6.93, 18.4),
+    ("EF09", "Big Bear-01", 1992, "Big Bear Lake - Civic Center", 6.46, 38.3),
+    ("EF10", "Northridge, USA", 1994, "LA - Obregon Park", 6.69, 37.4),
+    ("EF11", "Kobe, Japan", 1995, "Shin-Osaka", 6.90, 19.2),
+    ("EF12", "Chamoli, India", 1999, "Gopeshwar", 6.60, 17.3),
+    ("EF13", "Chi-Chi, Taiwan", 1999, "CHY041", 7.62, 19.8),
+    ("EF14", "Tottori, Japan", 2000, "OKY004", 6.61, 19.7),
+    ("EF15", "Bhuj, India", 2001, "Ahmedabad", 7.60, 239.0),
+    ("EF16", "Iwate, Japan", 2008, "AKTH04", 6.90, 17.9),
+    ("EF17", "Christchurch, New Zealand", 2011, "SWNC", 6.20, 25.5),
+    ("EF18", "Sikkim, India", 2011, "Siliguri", 6.90, 101.0),
+    ("EF19", "Nepal-India", 2015, "Kanti Path", 7.80, 59.9),
+    ("EF20", "Turkey-Syria", 2023, "3125", 7.80, 142.4),
+]
+RECORDS_NEAR = [
+    ("EN01", "San Fernando, USA", 1971, "Pacoima Dam (upper left)", 6.61, 1.8),
+    ("EN02", "Tabas, Iran", 1978, "Tabas", 7.35, 2.1),
+    ("EN03", "Imperial Valley, USA", 1979, "El Centro Array #5", 6.53, 4.0),
+    ("EN04", "Imperial Valley, USA", 1979, "El Centro Array #6", 6.53, 1.4),
+    ("EN05", "Morgan Hill, USA", 1984, "Coyote Lake Dam (SW abutment)", 6.19, 0.5),
+    ("EN06", "Loma Prieta, USA", 1989, "Corralitos", 6.93, 3.8),
+    ("EN07", "Loma Prieta, USA", 1989, "LGPC", 6.93, 3.9),
+    ("EN08", "Loma Prieta, USA", 1989, "Los Gatos - Lexington Dam", 6.93, 5.0),
+    ("EN09", "Cape Mendocino, USA", 1992, "Cape Mendocino", 7.01, 7.0),
+    ("EN10", "Erzican, Turkey", 1992, "Erzincan", 6.69, 4.4),
+    ("EN11", "Landers, USA", 1992, "Lucerne", 7.28, 2.2),
+    ("EN12", "Northridge, USA", 1994, "Pacoima Dam (upper left)", 6.69, 7.0),
+    ("EN13", "Northridge, USA", 1994, "Rinaldi Receiving Station", 6.69, 6.5),
+    ("EN14", "Northridge, USA", 1994, "Sylmar - Converter Station", 6.69, 5.4),
+    ("EN15", "Kobe, Japan", 1995, "Takarazuka", 6.90, 0.3),
+    ("EN16", "Chi-Chi, Taiwan", 1999, "TCU052", 7.62, 0.7),
+    ("EN17", "Chi-Chi, Taiwan", 1999, "TCU068", 7.62, 0.3),
+    ("EN18", "Chi-Chi, Taiwan", 1999, "TCU129", 7.62, 1.8),
+    ("EN19", "Denali, Alaska", 2002, "TAPS Pump Station #10", 7.90, 2.7),
+    ("EN20", "Turkey-Syria", 2023, "2708", 7.80, 5.2),
+]
+METHOD_ORDER = ["1Aa", "1Ab", "1Ba", "1Bb", "1Ca", "1Cb", "2Aa", "2Ab", "2Ba", "2Bb",
+                "3Aa", "3Ab", "3Ba", "3Bb", "3Ca", "3Cb"]
+# Table 4.7 (far-fault, 975 years): scale factors, one row per record, columns in METHOD_ORDER
+SF_FAR_975 = {
+    "EF01": (1.9, 1.9, 2.1, 2.0, 2.2, 2.0, 1.9, 1.9, 2.2, 2.3, 2.2, 2.2, 2.3, 2.3, 2.5, 2.3),
+    "EF02": (5.7, 5.7, 6.2, 6.2, 6.2, 6.3, 4.2, 4.2, 5.3, 5.2, 4.8, 4.8, 5.2, 5.0, 5.5, 5.1),
+    "EF07": (13.9, 13.9, 15.5, 14.6, 16.3, 14.6, 10.3, 10.3, 11.7, 11.3, 9.3, 9.3, 10.8, 10.3, 11.5, 10.6),
+    "EF14": (0.7, 0.7, 0.9, 0.8, 1.0, 0.9, 2.2, 2.2, 1.8, 3.7, 2.4, 2.4, 2.8, 2.8, 2.9, 2.9),
+    "EF16": (0.2, 0.2, 0.3, 0.3, 0.3, 0.3, 0.4, 0.4, 0.7, 0.8, 0.5, 0.5, 0.5, 0.6, 0.6, 0.6),
+    "EF20": (0.4, 0.5, 0.5, 0.6, 0.5, 0.6, 0.3, 1.2, 1.2, 1.5, 0.3, 1.0, 0.5, 1.2, 0.4, 1.2),
+}
+
+# Table 4.17 in full: per scenario (SCENARIOS order), all 16 methods best first, combined sigma
+TABLE_417 = [
+    [('3Cb', 0.8327), ('3Bb', 0.8653), ('3Ab', 0.9006), ('3Ba', 0.9359), ('3Ca', 0.9676), ('2Bb', 0.9894), ('2Ab', 1.0277), ('2Ba', 1.0392), ('3Aa', 1.0626), ('1Ab', 1.0696), ('1Bb', 1.0858), ('1Cb', 1.0875), ('1Ba', 1.1154), ('1Aa', 1.1242), ('1Ca', 1.1318), ('2Aa', 1.1596)],
+    [('3Cb', 1.1397), ('1Aa', 1.1672), ('1Ab', 1.1698), ('1Ba', 1.1766), ('1Cb', 1.1955), ('1Bb', 1.2008), ('3Bb', 1.2049), ('3Ba', 1.2418), ('3Ca', 1.2473), ('3Ab', 1.2532), ('2Ba', 1.317), ('2Ab', 1.3621), ('1Ca', 1.3641), ('3Aa', 1.3647), ('2Aa', 1.4323), ('2Bb', 1.4592)],
+    [('1Aa', 1.3818), ('2Bb', 1.402), ('2Ba', 1.4289), ('3Aa', 1.4689), ('3Ab', 1.4768), ('2Aa', 1.4842), ('2Ab', 1.4915), ('3Ca', 1.4916), ('3Ba', 1.5123), ('3Cb', 1.5293), ('3Bb', 1.5812), ('1Ba', 1.5961), ('1Bb', 1.6382), ('1Ab', 1.6837), ('1Cb', 1.6868), ('1Ca', 1.7026)],
+    [('3Ab', 0.617), ('3Cb', 0.6575), ('3Bb', 0.6677), ('1Ab', 0.757), ('1Bb', 0.7822), ('1Cb', 0.8053), ('1Aa', 0.8862), ('1Ba', 0.8977), ('3Ba', 0.9465), ('2Ab', 0.9562), ('1Ca', 0.9725), ('3Aa', 0.9989), ('3Ca', 1.0454), ('2Aa', 1.2686), ('2Bb', 1.3884), ('2Ba', 1.4351)],
+    [('3Ab', 1.2738), ('3Cb', 1.3277), ('3Bb', 1.355), ('2Ab', 1.5226), ('2Bb', 1.6453), ('3Ba', 1.6803), ('1Bb', 1.6889), ('1Ab', 1.7129), ('1Cb', 1.7686), ('3Ca', 1.7698), ('3Aa', 1.7729), ('1Aa', 1.8098), ('2Ba', 1.8959), ('1Ca', 1.9475), ('1Ba', 1.948), ('2Aa', 1.9788)],
+    [('3Cb', 1.2909), ('3Bb', 1.3168), ('2Bb', 1.4104), ('3Ab', 1.4332), ('1Cb', 1.6285), ('1Bb', 1.6683), ('2Ab', 1.7094), ('1Ba', 1.7343), ('1Ca', 1.7381), ('3Ba', 1.7544), ('2Ba', 1.8116), ('3Ca', 1.8319), ('1Ab', 1.832), ('3Aa', 1.8593), ('1Aa', 1.8894), ('2Aa', 1.9102)],
+]
