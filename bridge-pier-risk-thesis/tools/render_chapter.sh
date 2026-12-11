@@ -7,6 +7,8 @@
 # usage: tools/render_chapter.sh <chapter_dir> <media_dir> <out_dir> "<title>" file:Scene file:Scene ...
 # e.g.   tools/render_chapter.sh ch01_introduction /tmp/m4k /tmp/out "Bridge Pier Thesis Chapter 1 Introduction" \
 #            scenes_a:C1S00_Opening scenes_a:C1S01_EighteenLoads ...
+# Resume: set SKIP_DONE=1 to skip scenes whose log in <media_dir> already says "Rendered <Scene>"
+# (handy after the machine stops halfway through a chapter).
 set -u
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 CH=$1; MEDIA=$2; OUT=$3; TITLE=$4; shift 4
@@ -18,6 +20,9 @@ run_stream() {   # every other scene, so the two streams share the work
   local start=$1
   for ((i=start; i<${#items[@]}; i+=2)); do
     f=${items[$i]%%:*}; s=${items[$i]##*:}
+    if [ "${SKIP_DONE:-0}" = 1 ] && grep -q "Rendered $s" "$MEDIA/log_$s.txt" 2>/dev/null; then
+        echo "SKIP $s (already rendered)"; continue
+    fi
     echo "START $s $(date +%T)"
     (cd "$ROOT" && $MANIM --resolution ${RES:-1920,1080} --frame_rate 30 --no_latex_cleanup --media_dir "$MEDIA" \
         "$CH/$f.py" "$s" > "$MEDIA/log_$s.txt" 2>&1)
