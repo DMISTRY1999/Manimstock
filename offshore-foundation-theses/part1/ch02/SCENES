@@ -1,0 +1,22 @@
+# module  scene   (playing order)
+ch02_a.py S00_Intro
+ch02_a.py S01_WinklerHypothesis
+ch02_a.py S02_AxesAndLoads
+ch02_a.py S03_SlicesAndReactions
+ch02_a.py S04_TractionsToReactions
+ch02_a.py S05_RigidKinematics
+ch02_b.py S06_VirtualWorkPrimer
+ch02_b.py S07_WorkOnSoil
+ch02_b.py S08_Equilibrium
+ch02_b.py S09_GlobalStiffness
+ch02_b.py S10_ElasticModels
+ch02_c.py S11_YieldSurface
+ch02_c.py S12_FlowAndConsistency
+ch02_c.py S13_ElastoPlasticStiffness
+ch02_c.py S14_WeakForm
+ch02_d.py S15_Discretisation
+ch02_d.py S16_ElementStiffness
+ch02_d.py S17_AssemblyAndNewton
+ch02_d.py S18_ReturnMapping
+ch02_d.py S19_RigidInFE
+ch02_d.py S20_Summary
