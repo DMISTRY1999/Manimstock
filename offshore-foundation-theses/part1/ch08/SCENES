@@ -1,0 +1,23 @@
+# module  scene   (playing order)
+ch08_a.py S00_Intro
+ch08_a.py S01_Polynomials
+ch08_a.py S02_Ellipsoid
+ch08_a.py S03_ModelA
+ch08_a.py S04_ModelB
+ch08_a.py S05_HMBased
+ch08_b.py S06_ConvexDefinition
+ch08_b.py S07_FirstOrder
+ch08_b.py S08_Hessian
+ch08_b.py S09_WhyConvexity
+ch08_b.py S10_ModelAHessian
+ch08_b.py S11_WellBehaved
+ch08_c.py S12_SumsOfSquares
+ch08_c.py S13_SOSConvex
+ch08_c.py S14_Thermodynamics
+ch08_c.py S15_ConvexIsConsistent
+ch08_c.py S16_RecipeSteps
+ch08_c.py S17_Step5
+ch08_d.py S18_Example1
+ch08_d.py S19_Example2
+ch08_d.py S20_Certificates
+ch08_d.py S21_Summary

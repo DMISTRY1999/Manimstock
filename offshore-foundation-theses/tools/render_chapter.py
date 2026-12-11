@@ -34,9 +34,16 @@ QUAL = {"low": ["-ql"], "medium": ["-qm"],
 
 def render(args, chap, work, module, scene):
     log = work / f"{scene}.jsonl"
+    media = work / f"media_{scene}"
+    if args.resume and log.exists() and media.exists():
+        # a finished scene: Manim writes the full scene MP4 only after all partial movies are joined
+        done = [p for p in media.rglob(f"{scene}*.mp4") if "partial" not in str(p)]
+        if done:
+            mp4 = next((p for p in done if p.stem.endswith("_a")), done[0])
+            print("kept", scene, flush=True)
+            return (mp4 if has_audio(mp4) else _add_silence(mp4)), log
     if log.exists():
         log.unlink()
-    media = work / f"media_{scene}"
     env = dict(os.environ, LECTURE_LOG=str(log))
     cmd = [sys.executable, "-m", "manim", *QUAL[args.quality], "--media_dir", str(media),
            "--disable_caching", str(chap / module), scene]
@@ -46,13 +53,17 @@ def render(args, chap, work, module, scene):
         raise SystemExit(f"{scene} failed, see {work / (scene + '.log')}")
     mp4 = next(p for p in media.rglob(f"{scene}.mp4") if "partial" not in str(p))
     if not has_audio(mp4):                     # keep every part with an audio track so joining works
-        fixed = mp4.with_name(f"{scene}_a.mp4")
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(mp4), "-f", "lavfi", "-i",
-                        "anullsrc=r=48000:cl=stereo", "-c:v", "copy", "-c:a", "aac", "-shortest",
-                        str(fixed)], check=True)
-        mp4 = fixed
+        mp4 = _add_silence(mp4)
     print("rendered", scene, flush=True)
     return mp4, log
+
+
+def _add_silence(mp4):
+    fixed = mp4.with_name(f"{mp4.stem}_a.mp4")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(mp4), "-f", "lavfi", "-i",
+                    "anullsrc=r=48000:cl=stereo", "-c:v", "copy", "-c:a", "aac", "-shortest",
+                    str(fixed)], check=True)
+    return fixed
 
 
 def has_audio(p):
@@ -84,6 +95,8 @@ def main():
     ap.add_argument("--blend", default=None, help="voice blend, e.g. bf_emma:0.6,bf_isabella:0.4")
     ap.add_argument("--lang", default=None, help="Kokoro language code, e.g. en-gb")
     ap.add_argument("--speed", default=None, help="speaking speed, 1.0 = normal")
+    ap.add_argument("--resume", action="store_true",
+                    help="keep scenes that already finished in the work folder (after an interrupted run)")
     ap.add_argument("--only", nargs="*", default=None, help="render only these scenes (prefix match)")
     args = ap.parse_args()
     for opt, env in (("voice", "LECTURE_VOICE"), ("blend", "LECTURE_BLEND"), ("lang", "LECTURE_LANG"),

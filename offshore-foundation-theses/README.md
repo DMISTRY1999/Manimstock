@@ -31,6 +31,8 @@ Each screen carries a small label saying whose statement it is:
 | Part I, Ch 5: Flexible skirts | scenes written and tested; render queued | [`notes/PartI_Ch05.md`](notes/PartI_Ch05.md) | [`part1/ch05`](part1/ch05) |
 | Part I, Ch 6: Non-linear elastic soil (oxCaisson-NLE) | scenes written and tested; render queued | [`notes/PartI_Ch06.md`](notes/PartI_Ch06.md) | [`part1/ch06`](part1/ch06) |
 | Part I, Ch 7: Failure envelopes (FEA vs FELA, skirts) | scenes written and tested; render queued | [`notes/PartI_Ch07.md`](notes/PartI_Ch07.md) | [`part1/ch07`](part1/ch07) |
+| Part I, Ch 8: Convex, consistent envelope formulas | scenes written and tested; render queued | [`notes/PartI_Ch08.md`](notes/PartI_Ch08.md) | [`part1/ch08`](part1/ch08) |
+| Part I, Ch 9: Clay yield surfaces and oxCaisson-LEPP | scenes written, tests running; render queued | [`notes/PartI_Ch09.md`](notes/PartI_Ch09.md) | [`part1/ch09`](part1/ch09) |
 | everything else | in progress, chapter by chapter | | |
 
 Finished videos are stored in [`videos/`](videos/README.md) as ordinary MP4 files of about 30 minutes
