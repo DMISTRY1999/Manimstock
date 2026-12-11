@@ -1,0 +1,20 @@
+# module  scene   (playing order)
+ch03_a.py S00_Intro
+ch03_a.py S01_StiffnessMatrix
+ch03_a.py S02_CouplingExample
+ch03_a.py S03_LocalSprings
+ch03_a.py S04_SumUp
+ch03_b.py S05_WhyNewModel
+ch03_b.py S06_3DFEModel
+ch03_b.py S07_Validation
+ch03_b.py S08_ExtractingReactions
+ch03_b.py S09_WhatResultsShow
+ch03_c.py S10_FunctionApprox
+ch03_c.py S11_SkirtFits
+ch03_c.py S12_BaseFits
+ch03_c.py S13_ByHand
+ch03_c.py S14_Accuracy
+ch03_d.py S15_Symmetry
+ch03_d.py S16_Comparison
+ch03_d.py S17_BackCalculation
+ch03_d.py S18_Summary
