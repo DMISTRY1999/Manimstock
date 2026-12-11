@@ -38,8 +38,10 @@ CONCRETE = "#8d99ae"
 config.background_color = BG
 Text.set_default(font="Inter")
 
-VOICE = os.environ.get("LECTURE_VOICE", "af_heart")
-SPEED = float(os.environ.get("LECTURE_SPEED", "1.0"))
+# Narration voice: female, soft British (Kokoro "bf_emma", British English phonemes). deb asked for this on Dec 11.
+VOICE = os.environ.get("LECTURE_VOICE", "bf_emma")
+LANG = os.environ.get("LECTURE_LANG", "en-gb" if VOICE[:1] == "b" else "en-us")
+SPEED = float(os.environ.get("LECTURE_SPEED", "0.95"))
 CACHE = Path(os.environ.get("LECTURE_TTS_CACHE", "/home/claude/tts_cache"))
 CACHE.mkdir(parents=True, exist_ok=True)
 SILENT = os.environ.get("LECTURE_SILENT") == "1"   # fast layout previews
@@ -49,7 +51,7 @@ _kokoro = None
 
 def _tts(text: str) -> tuple[str, float]:
     """Return (wav path, duration in seconds) for a narration line."""
-    key = hashlib.sha1(f"{VOICE}|{SPEED}|{text}".encode()).hexdigest()[:16]
+    key = hashlib.sha1(f"{VOICE}|{LANG}|{SPEED}|{text}".encode()).hexdigest()[:16]
     path = CACHE / f"{key}.wav"
     if not path.exists():
         global _kokoro
@@ -58,7 +60,7 @@ def _tts(text: str) -> tuple[str, float]:
             _kd = os.environ.get("KOKORO_DIR", "/opt/kokoro")
             _kokoro = Kokoro(f"{_kd}/kokoro-v1.0.onnx", f"{_kd}/voices-v1.0.bin")
         import soundfile as sf
-        samples, sr = _kokoro.create(text, voice=VOICE, speed=SPEED, lang="en-us")
+        samples, sr = _kokoro.create(text, voice=VOICE, speed=SPEED, lang=LANG)
         pad = np.zeros(int(0.25 * sr), dtype=samples.dtype)
         sf.write(str(path), np.concatenate([samples, pad]), sr)
     with wave.open(str(path)) as w:
