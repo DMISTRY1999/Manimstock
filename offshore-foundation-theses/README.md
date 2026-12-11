@@ -30,7 +30,7 @@ Each screen carries a small label saying whose statement it is:
 | Part I, Ch 4: Soil whose stiffness changes with depth | scenes written and tested; render queued | [`notes/PartI_Ch04.md`](notes/PartI_Ch04.md) | [`part1/ch04`](part1/ch04) |
 | Part I, Ch 5: Flexible skirts | scenes written and tested; render queued | [`notes/PartI_Ch05.md`](notes/PartI_Ch05.md) | [`part1/ch05`](part1/ch05) |
 | Part I, Ch 6: Non-linear elastic soil (oxCaisson-NLE) | scenes written and tested; render queued | [`notes/PartI_Ch06.md`](notes/PartI_Ch06.md) | [`part1/ch06`](part1/ch06) |
-| Part I, Ch 7: Failure envelopes (FEA vs FELA, skirts) | scenes and notes written, tests running; render queued | [`notes/PartI_Ch07.md`](notes/PartI_Ch07.md) | [`part1/ch07`](part1/ch07) |
+| Part I, Ch 7: Failure envelopes (FEA vs FELA, skirts) | scenes written and tested; render queued | [`notes/PartI_Ch07.md`](notes/PartI_Ch07.md) | [`part1/ch07`](part1/ch07) |
 | everything else | in progress, chapter by chapter | | |
 
 Finished videos are stored in [`videos/`](videos/README.md) as ordinary MP4 files of about 30 minutes

@@ -1,0 +1,19 @@
+# module  scene   (playing order)
+ch07_a.py S00_Intro
+ch07_a.py S01_LevelSets
+ch07_a.py S02_Envelope
+ch07_a.py S03_WhyCompare
+ch07_a.py S04_FEAvsFELA
+ch07_b.py S05_DisplacementProbe
+ch07_b.py S06_LoadProbe
+ch07_b.py S07_SingleSwipe
+ch07_b.py S08_WhyDrift
+ch07_c.py S09_SequentialSwipe
+ch07_c.py S10_StripFooting
+ch07_c.py S11_SetUp
+ch07_c.py S12_LoadingPlan
+ch07_d.py S13_Uniaxial
+ch07_d.py S14_Combined
+ch07_d.py S15_ComputingTime
+ch07_d.py S16_Verdict
+ch07_d.py S17_Summary
