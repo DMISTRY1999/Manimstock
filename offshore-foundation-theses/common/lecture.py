@@ -205,9 +205,9 @@ class Lecture(Scene):
     def _caption_mob(self, chunk: str):
         lines = _wrap_markup(chunk, CAPTION_CHARS)
         txt = VGroup(*[M(l, size=22, color=INK) for l in lines]).arrange(DOWN, buff=0.1, aligned_edge=LEFT)
-        txt.move_to(DOWN * 3.38)
         if txt.width > 13.4:
             txt.scale_to_fit_width(13.4)
+        txt.move_to(DOWN * 3.38).to_edge(LEFT, buff=0.55)
         bg = Rectangle(width=14.3, height=1.25, fill_color="#05070A", fill_opacity=0.88,
                        stroke_width=0).move_to(DOWN * 3.38)
         bar = Rectangle(width=0.08, height=1.0, fill_color=ACCENT, fill_opacity=1, stroke_width=0)
@@ -293,7 +293,7 @@ class Lecture(Scene):
 
     # ---------------------------------------------------------------- why / how cards
     def why(self, question: str, answer: list[str], kind: str = "WHY?", think: float = 5.0,
-            narration: list[str] | None = None, answer_size=25):
+            narration: list[str] | None = None, answer_size=26):
         """Interactive reasoning card.
 
         question  : the question, shown large
@@ -304,7 +304,7 @@ class Lecture(Scene):
         badge_t = T(kind, size=30, color=BG, weight=BOLD)
         badge = VGroup(RoundedRectangle(width=badge_t.width + 0.5, height=0.7, corner_radius=0.15,
                                         fill_color=GOLD, fill_opacity=1, stroke_width=0), badge_t)
-        q = para(question, width_chars=52, size=34, color=INK)
+        q = para(question, width_chars=62, size=32, color=INK)
         top = VGroup(badge, q).arrange(RIGHT, buff=0.4, aligned_edge=UP).to_edge(UP, buff=0.75)
         if top.width > 13:
             top.scale_to_fit_width(13)
@@ -326,15 +326,15 @@ class Lecture(Scene):
         for i, a in enumerate(answer):
             num = T(f"{i + 1}", size=22, color=BG, weight=BOLD)
             dot = VGroup(Circle(radius=0.2, fill_color=GREEN, fill_opacity=1, stroke_width=0), num)
-            p = para(a, width_chars=72, size=answer_size)
+            p = para(a, width_chars=86, size=answer_size)
             dot.next_to(p[0], LEFT, buff=0.25)
             steps.add(VGroup(dot, p))
         steps.arrange(DOWN, aligned_edge=LEFT, buff=0.25)
         body = VGroup(a_head, steps).arrange(DOWN, aligned_edge=LEFT, buff=0.3)
         body.next_to(top, DOWN, buff=0.45).align_to(top, LEFT)
-        avail = 2.65 + body.get_top()[1] - 0.05  # space down to caption band
-        if body.height > (body.get_top()[1] + 2.55):
-            body.scale_to_fit_height(body.get_top()[1] + 2.55)
+        room = (top.get_bottom()[1] - 0.4) + 2.6
+        if body.height > room:
+            body.scale_to_fit_height(room)
             body.next_to(top, DOWN, buff=0.4).align_to(top, LEFT)
         if body.width > 13.4:
             body.scale_to_fit_width(13.4).next_to(top, DOWN, buff=0.4)

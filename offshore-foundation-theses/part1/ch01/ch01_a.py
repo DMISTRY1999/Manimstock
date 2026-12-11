@@ -127,7 +127,7 @@ class S00_Intro(C1Base):
                                width=0.07, stroke_width=2) for i in range(6)])
         base_sp = spring([cx, 1.4 - 5 * 0.3 - 0.14, 0], [cx, 1.4 - 5 * 0.3 - 0.9, 0], coils=4, width=0.08,
                          stroke_width=2, color=GREEN)
-        ox_l = T("oxCaisson: springs, seconds", size=22, color=GREEN).move_to([cx, -1.6, 0])
+        ox_l = T("oxCaisson: springs, seconds", size=20, color=GREEN).move_to([cx - 0.5, -1.6, 0])
         self.say("The thesis closes this gap with oxCaisson, a family of fast spring models, also called "
                  "Winkler models, of a suction caisson. The caisson becomes a vertical line of thin rigid "
                  "slices. Each slice is held by soil springs, and one more set of springs acts at the base.",
@@ -175,6 +175,8 @@ class S00_Intro(C1Base):
             r = RoundedRectangle(width=4.6, height=0.85, corner_radius=0.1, color=c, fill_color=c,
                                  fill_opacity=0.12)
             tx = VGroup(T(n, size=22, color=c, weight=BOLD), T(s, size=16, color=MUTED)).arrange(DOWN, buff=0.06)
+            if tx.width > 4.4:
+                tx.scale_to_fit_width(4.4)
             tx.move_to(r)
             st = VGroup(r, tx).move_to([-4.3 + i * 0.55, -1.9 + i * 1.0, 0])
             steps.add(st)
@@ -326,8 +328,8 @@ class S01_OffshoreWind(C1Base):
                   Rotate(r2, -TAU / 3, about_point=r2[-1].get_center()), run_time=2)
         self.say("Wind power uses wind turbines to turn the energy of moving air into electricity. Turbines are "
                  "normally grouped into wind farms, and a farm can be built on land, onshore, or at sea, offshore.")
-        p1 = bullets(["cheaper to build", "cheaper to maintain"], size=22, bullet_color=GREEN).next_to(tw1, RIGHT, buff=0.4).shift(UP * 0.5)
-        p2 = bullets(["less visual impact", "steadier, stronger wind"], size=22, bullet_color=GREEN).next_to(tw2, LEFT, buff=0.4).shift(UP * 0.5)
+        p1 = bullets(["cheaper to build", "cheaper to maintain"], size=22, bullet_color=GREEN).move_to(land).shift(RIGHT * 1.2)
+        p2 = bullets(["less visual impact", "steadier, stronger wind"], size=22, bullet_color=GREEN).move_to(sea).shift(RIGHT * 1.0)
         self.say("Onshore farms are cheaper to build and to maintain. Offshore farms have less visual impact, "
                  "and the wind at sea is steadier and stronger, because there are no hills, trees or buildings "
                  "to slow it down.", FadeIn(p1), FadeIn(p2))
@@ -351,10 +353,10 @@ class S01_OffshoreWind(C1Base):
         eq = Tex_(r"P", r"=", r"\tfrac{1}{2}", r"\rho", r"A", r"v^{3}", r"C_p", size=64).shift(UP * 1.6)
         self.play(Write(eq))
         lbls = VGroup(
-            T("air density ≈ 1.225 kg/m³", size=20, color=MUTED).next_to(eq[3], DOWN, buff=0.9).shift(LEFT * 2.2),
-            T("swept area = πD²/4", size=20, color=GOLD).next_to(eq[4], DOWN, buff=0.9),
-            T("wind speed (cubed!)", size=20, color=ACCENT).next_to(eq[5], DOWN, buff=0.9).shift(RIGHT * 1.0),
-            T("power coefficient ≤ 16/27 ≈ 0.59 (Betz)", size=20, color=PURPLE).next_to(eq[6], DOWN, buff=0.9).shift(RIGHT * 3.0))
+            para("air density ρ ≈ 1.225 kg/m³", width_chars=16, size=20, color=MUTED).move_to([-4.8, -0.3, 0]),
+            para("swept area A = πD²/4", width_chars=14, size=20, color=GOLD).move_to([-1.6, -0.3, 0]),
+            para("wind speed v (cubed!)", width_chars=14, size=20, color=ACCENT).move_to([1.6, -0.3, 0]),
+            para("power coefficient Cp ≤ 16/27 ≈ 0.59 (Betz limit)", width_chars=18, size=20, color=PURPLE).move_to([4.8, -0.3, 0]))
         ars = VGroup(*[Arrow(l.get_top(), eq[k].get_bottom(), buff=0.1, stroke_width=2, color=MUTED)
                        for l, k in zip(lbls, (3, 4, 5, 6))])
         self.say("This is the standard wind-power formula, background rather than thesis. The rotor can only "
@@ -388,7 +390,7 @@ class S01_OffshoreWind(C1Base):
         self.tag("thesis")
         ax = Axes(x_range=[0, 4, 1], y_range=[0, 170, 50], x_length=7, y_length=4.2,
                   axis_config={"color": MUTED}, y_axis_config={"include_numbers": True, "font_size": 20}
-                  ).move_to([-1.8, 0.2, 0])
+                  ).move_to([-2.6, 0.2, 0])
         ylab = T("£ per MWh", size=20, color=MUTED).next_to(ax.y_axis, UP, buff=0.1)
         bars = VGroup()
         data = [(1, 150, "2012\nstart", MUTED), (2, 100, "2020\ntarget", ACCENT), (3, 97, "2016\nactual", GREEN)]
@@ -412,7 +414,7 @@ class S01_OffshoreWind(C1Base):
             Tex_(r"\frac{97}{150} = 0.65", size=36),
             T("cost fell by ≈ 35%, more than one third,", size=20, color=MUTED),
             T("four years ahead of schedule", size=20, color=MUTED),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.18).move_to([4.6, 0.4, 0])
+        ).arrange(DOWN, aligned_edge=LEFT, buff=0.18).move_to([4.2, 0.4, 0])
         exr = SurroundingRectangle(ex, color=GOLD, buff=0.25, corner_radius=0.12, fill_color=GOLD, fill_opacity=0.06)
         self.tag("worked")
         self.say("Let us check what that means. Down by a third to one hundred means the starting point was "
@@ -448,7 +450,7 @@ class S01_OffshoreWind(C1Base):
             Tex_(r"T = \tfrac12\,\rho\,A\,v^2\,C_T \;\propto\; D^2", size=34),
             Tex_(r"h \;\text{grows with}\; D", size=34),
             Tex_(r"M = T\,h \;\propto\; D^3\ \ (\text{roughly})", size=34, color=GOLD),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([3.4, 1.2, 0])
+        ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([3.3, 1.6, 0])
         self.say("Thrust is also proportional to the swept area, so to D squared. The hub must sit higher to "
                  "clear the waves with longer blades, so h grows with D too. Put together, the moment grows "
                  "roughly with D cubed. Power grows with D squared, but the moment grows faster.",
@@ -460,8 +462,8 @@ class S01_OffshoreWind(C1Base):
             Tex_(r"A=\pi(220)^2/4\approx 38\,000\,\mathrm{m^2}", size=28),
             Tex_(r"T\approx\tfrac12(1.225)(38\,000)(11^2)(0.8)\approx 2.3\,\mathrm{MN}", size=28),
             Tex_(r"h\approx150\,\mathrm{m}\ \Rightarrow\ M\approx 340\,\mathrm{MN\,m}", size=28, color=GOLD),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.15).move_to([3.4, -1.3, 0])
-        self.play(eqs.animate.shift(UP * 0.6))
+        ).arrange(DOWN, aligned_edge=LEFT, buff=0.15).move_to([3.3, 1.5, 0])
+        self.play(FadeOut(eqs))
         self.say("To feel the size, take a modern fifteen megawatt class rotor, about two hundred and twenty "
                  "metres across, at about eleven metres per second, with a thrust coefficient of about zero "
                  "point eight. The swept area is about thirty-eight thousand square metres.",
@@ -532,13 +534,14 @@ class S02_Foundations(C1Base):
             T("first 'suction bucket jacket' for offshore wind", size=20),
             T("installed by Ørsted (then DONG Energy)", size=20, color=MUTED),
             T("three-legged jacket on suction caissons", size=20, color=MUTED),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.1).move_to([4.6, 2.0, 0])
+        ).arrange(DOWN, aligned_edge=LEFT, buff=0.1).move_to([-4.3, 2.4, 0])
         self.say("Ørsted, then called DONG Energy, installed the first suction bucket jacket for offshore wind in "
                  "2014, at the Borkum Riffgrund 1 wind farm, thesis Figure 1.2. It was a three-legged jacket on "
                  "suction caissons.", FadeIn(info, shift=LEFT * 0.2))
         self.say("The oil and gas industry had used suction caissons for many years, mainly to anchor offshore "
                  "structures, for example Bye and others in 1995, Byrne and Houlsby in 2003, and Houlsby, Ibsen "
                  "and Byrne in 2005. But this was a first for offshore wind.")
+        self.play(FadeOut(info))
         self.tag("background")
         thrust = Arrow([-3.2, 3.0, 0], [-0.8, 3.0, 0], buff=0, color=RED, stroke_width=7)
         self.say("Now, why can several small feet beat one big pile? Watch what the frame does with the wind "
@@ -553,7 +556,6 @@ class S02_Foundations(C1Base):
                  "feet. The downwind leg is pushed down, the upwind leg is pulled up. A wide frame has a long "
                  "lever arm between its feet, so the vertical forces needed are modest.",
                  GrowArrow(up), GrowArrow(dn), FadeIn(ul), FadeIn(dnl))
-        self.play(FadeOut(info))
         eq = VGroup(Tex_(r"M \approx \Delta V \cdot s", size=40, color=GOLD),
                     Tex_(r"\Rightarrow\ \Delta V \approx \frac{M}{s}", size=40, color=GOLD)).arrange(DOWN, buff=0.2)
         eq.move_to([4.7, 1.6, 0])
