@@ -347,7 +347,7 @@ class C2S16_DamageEvaluation(LectureScene):
         self.play(FadeIn(dyn_t))
         self.sync()
         src = Text("formulas: usual forms from the cited papers; the thesis describes them in words",
-                   font_size=15, color=MUTED).next_to(dyn_t, DOWN, buff=0.2)
+                   font_size=15, color=MUTED).to_corner(DR, buff=0.3)
         self.say("A small note: the thesis describes these indices in words. The formulas here are the usual forms "
                  "from the original papers it cites.")
         self.play(FadeIn(src))
