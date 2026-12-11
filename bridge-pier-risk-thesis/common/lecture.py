@@ -218,6 +218,11 @@ def para(text: str, size=26, color=INK, width=11.5, line_spacing=0.9):
 
 def box_label(text, color=BLUE_C, size=24, w=None, h=None, fill=0.15):
     t = Text(text, font_size=size, color=INK)
+    # with a fixed box size, shrink the text so it never spills over the border
+    if w and t.width > w - 0.3:
+        t.scale_to_fit_width(w - 0.3)
+    if h and t.height > h - 0.2:
+        t.scale_to_fit_height(h - 0.2)
     r = RoundedRectangle(width=w or t.width + 0.5, height=h or t.height + 0.4,
                          corner_radius=0.1, stroke_color=color, fill_color=color,
                          fill_opacity=fill)
