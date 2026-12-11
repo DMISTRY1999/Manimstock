@@ -5,7 +5,7 @@ Written notes that go with each chapter video, so you can read the lecture as we
 | Chapter | Notes | Thesis pages |
 |---|---|---|
 | 1 Introduction | [Ch01.md](Ch01.md) | 1–10 |
-| 2 Literature review | Ch02.md (coming) | 11–80 |
+| 2 Literature review | [Ch02.md](Ch02.md) | 11–80 |
 | 3 Damage identification | Ch03.md (coming) | 81–128 |
 | 4 Risk evaluation | Ch04.md (coming) | 129–172 |
 | 5 Uniform risk-based design | Ch05.md (coming) | 173–208 |
@@ -23,8 +23,8 @@ thesis text and was checked against the thesis's table of contents (112 section 
 exactly). To look one up yourself:
 
 ```bash
-python tools/thesis_index.py --find "Eq 3.1"
-python tools/thesis_index.py --find "Figure 1.4"
+python tools/thesis_index.py path/to/thesis.txt --find "Eq 3.1"
+python tools/thesis_index.py path/to/thesis.txt --find "Figure 1.4"
 ```
 
 Paragraphs marked **Added explanation** go beyond the thesis (standard textbook background, or the
