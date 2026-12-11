@@ -11,11 +11,12 @@ the caption until the voice has finished, so picture, caption and voice stay in 
 
 Settings (environment variables, so nothing in the scene code has to change)
 --------------------------------------------------------------------------
-LECTURE_VOICE   Kokoro voice name, e.g. bf_emma (British female). "none" = captions only.
+LECTURE_VOICE   Kokoro voice name, e.g. bf_lily (British female). "none" = captions only.
 LECTURE_LANG    language code passed to Kokoro, e.g. en-gb
 LECTURE_SPEED   speaking speed, 1.0 = normal
-LECTURE_PAUSE_SENTENCE / LECTURE_PAUSE_COMMA   silence (s) after a sentence / a clause
-LECTURE_SPLIT_COMMAS  1 = also pause at commas and colons (0 = only between sentences)
+LECTURE_PAUSE_CLAUSE / _SENTENCE / _QUESTION / _TAIL   pauses (s) after a clause (, ; :),
+                a sentence, a question, and at the end of each caption
+LECTURE_VOICE_SETTINGS  optional voice_settings.json with the keys of DEFAULTS below
 LECTURE_BLEND   optional voice blend, e.g. "bf_emma:0.7,bf_isabella:0.3" (overrides LECTURE_VOICE)
 KOKORO_DIR      folder holding kokoro-v1.0.onnx and voices-v1.0.bin
 LECTURE_TTS_CACHE  folder for cached WAV files (safe to delete; it is rebuilt)
@@ -31,17 +32,30 @@ import re
 import wave
 from pathlib import Path
 
-VOICE = os.environ.get("LECTURE_VOICE", "none")
-LANG = os.environ.get("LECTURE_LANG", "en-gb")
-SPEED = float(os.environ.get("LECTURE_SPEED", "1.0"))
+# The published videos use deb's choice "Voice A" (Dec 11): Kokoro bf_lily, British English,
+# normal speed, with natural pauses. These are the same settings as the bridge-pier series
+# (voice_settings.json in the shared voice folder), so both series sound alike.
+DEFAULTS = {"voice": "bf_lily", "lang": "en-gb", "speed": 1.0,
+            "pause_clause": 0.28, "pause_sentence": 0.65, "pause_question": 0.85, "tail": 0.35}
+_json = os.environ.get("LECTURE_VOICE_SETTINGS")        # optional path to a voice_settings.json
+if _json and os.path.exists(_json):
+    import json as _j
+    DEFAULTS.update(_j.load(open(_json)))
+
+VOICE = os.environ.get("LECTURE_VOICE", DEFAULTS["voice"])
+LANG = os.environ.get("LECTURE_LANG", DEFAULTS["lang"])
+SPEED = float(os.environ.get("LECTURE_SPEED", DEFAULTS["speed"]))
 BLEND = os.environ.get("LECTURE_BLEND", "")
 KOKORO_DIR = os.environ.get("KOKORO_DIR", "/home/claude/kokoro")
-# Natural pauses: the text is spoken piece by piece with silence in between, so the voice
-# does not run everything together in one breath (deb's feedback, Dec 11).
-PAUSE_SENTENCE = float(os.environ.get("LECTURE_PAUSE_SENTENCE", "0.45"))  # after . ! ? and ;
-PAUSE_COMMA = float(os.environ.get("LECTURE_PAUSE_COMMA", "0.2"))         # after , : and dashes
-SPLIT_COMMAS = os.environ.get("LECTURE_SPLIT_COMMAS", "1") == "1"         # speak clauses separately
 CACHE = Path(os.environ.get("LECTURE_TTS_CACHE", "/home/claude/tts_cache"))
+
+# Natural pauses: each line is spoken piece by piece (sentences, then clauses), the model's own
+# leading/trailing silence is trimmed, and these pauses (seconds) are put in between, so the voice
+# does not run everything together in one breath (deb's feedback, Dec 11).
+PAUSE_CLAUSE = float(os.environ.get("LECTURE_PAUSE_CLAUSE", DEFAULTS["pause_clause"]))        # , ; :
+PAUSE_SENTENCE = float(os.environ.get("LECTURE_PAUSE_SENTENCE", DEFAULTS["pause_sentence"]))  # . !
+PAUSE_QUESTION = float(os.environ.get("LECTURE_PAUSE_QUESTION", DEFAULTS["pause_question"]))  # ?
+TAIL = float(os.environ.get("LECTURE_PAUSE_TAIL", DEFAULTS["tail"]))                          # end of line
 
 ENABLED = VOICE.lower() != "none" or bool(BLEND)
 
@@ -141,27 +155,31 @@ def _voice_arg(k):
 def pieces(words: str):
     """Split spoken text into (piece, pause after it) pairs at sentence and clause breaks."""
     out = []
-    for sent in re.split(r"(?<=[.!?;])\s+", words):
+    for sent in re.split(r"(?<=[.!?])\s+", words):
         sent = sent.strip()
         if not sent:
             continue
-        parts = re.split(r"(?<=[,:])\s+(?=\S)", sent) if SPLIT_COMMAS else [sent]
-        # do not split off tiny fragments ("So,", "Well,"): they sound clipped on their own
-        merged = []
-        for p in parts:
-            if merged and len(merged[-1].split()) < 3:
-                merged[-1] = merged[-1] + " " + p
-            else:
-                merged.append(p)
-        for j, p in enumerate(merged):
-            out.append((p, PAUSE_SENTENCE if j == len(merged) - 1 else PAUSE_COMMA))
+        end_pause = PAUSE_QUESTION if sent.endswith("?") else PAUSE_SENTENCE
+        parts = [p for p in re.split(r"(?<=[,;:])\s+(?=\S)", sent) if p.strip()]
+        for j, p in enumerate(parts):
+            out.append((p, end_pause if j == len(parts) - 1 else PAUSE_CLAUSE))
     return out
+
+
+def _trim(a, sr, thresh=0.01, keep=0.03):
+    """Cut the model's own silence at both ends of a piece (keeping a few ms)."""
+    import numpy as np
+    idx = np.where(np.abs(a) > thresh)[0]
+    if len(idx) == 0:
+        return a
+    k = int(keep * sr)
+    return a[max(0, idx[0] - k): min(len(a), idx[-1] + k)]
 
 
 def speak(text: str):
     """Return (wav path, duration in s) for one caption chunk, synthesising it if not cached."""
     words = spoken(text)
-    key = hashlib.sha1(f"{VOICE}|{BLEND}|{LANG}|{SPEED}|{PAUSE_SENTENCE}|{PAUSE_COMMA}|{SPLIT_COMMAS}|{words}"
+    key = hashlib.sha1(f"{VOICE}|{BLEND}|{LANG}|{SPEED}|{PAUSE_CLAUSE}|{PAUSE_SENTENCE}|{PAUSE_QUESTION}|{TAIL}|{words}"
                        .encode()).hexdigest()[:20]
     CACHE.mkdir(parents=True, exist_ok=True)
     path = CACHE / f"{key}.wav"
@@ -173,9 +191,9 @@ def speak(text: str):
         segs = pieces(words)
         for i, (p, pause) in enumerate(segs):
             a, sr = k.create(p, voice=_voice_arg(k), speed=SPEED, lang=LANG)
-            chunks.append(a)
-            if i < len(segs) - 1:
-                chunks.append(np.zeros(int(pause * sr), dtype=a.dtype))
+            chunks.append(_trim(a, sr))
+            gap = pause if i < len(segs) - 1 else TAIL
+            chunks.append(np.zeros(int(gap * sr), dtype=a.dtype))
         samples = np.concatenate(chunks) if chunks else np.zeros(sr // 4, dtype=np.float32)
         tmp = path.with_suffix(".tmp.wav")
         sf.write(str(tmp), samples, sr, subtype="PCM_16")

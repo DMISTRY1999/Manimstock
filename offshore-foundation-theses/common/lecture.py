@@ -67,7 +67,7 @@ CAPTION_CHARS = 92      # characters per caption line
 CAPTION_LINES = 3       # max lines per caption chunk
 WPS = 2.6               # reading speed (words per second) ~ 156 words per minute
 MIN_HOLD = 2.2
-VOICE_GAP = 0.45        # pause after each spoken caption chunk (s)
+VOICE_GAP = 0.15        # extra hold after each spoken caption chunk (s); the voice file ends with its own pause
 
 
 def T(text, size=30, color=INK, weight=NORMAL, **kw):

@@ -1,6 +1,6 @@
 # Part I, Chapter 1: The big picture (Suryasentana 2018)
 
-About 91 minutes, 18 scenes. Source: guide lines 254-805 (thesis Chapter 1).
+About 91 minutes with captions only (longer with the spoken narration), 18 scenes. Source: guide lines 254-805 (thesis Chapter 1).
 
 | # | Scene | What it covers |
 |---|---|---|
@@ -23,5 +23,5 @@ About 91 minutes, 18 scenes. Source: guide lines 254-805 (thesis Chapter 1).
 | 16 | `S16_OutlineNotation` | Section 1.4 outline, Abaqus v6.13, notation, work conjugacy (2 kJ example) |
 | 17 | `S17_Summary` | the 13-point summary and the 7 check-your-understanding questions |
 
-Render the whole chapter with `python tools/render_chapter.py part1/ch01` from the `offshore-foundation-theses`
-folder; the playing order is in `SCENES`. The full narration is in `narration.md` (written by the render tool).
+Render the whole chapter (4K, with narration) with `python tools/render_chapter.py part1/ch01 --quality 4k --out videos`
+from the `offshore-foundation-theses` folder; the playing order is in `SCENES`. The full narration is in `narration.md` (written by the render tool).
