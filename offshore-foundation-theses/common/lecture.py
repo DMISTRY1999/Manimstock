@@ -68,6 +68,13 @@ BOXES = {
     "reason": ("Why it works", GREEN),
     "example": ("Worked example", GOLD),
     "caution": ("Watch out", RED),
+    # boxes named after the source tags, so a box says whose statement it is
+    "thesis": ("From the thesis", ACCENT),
+    "background": ("Background", PURPLE),
+    "worked": ("Worked example", GOLD),
+    "illustration": ("Illustration", ORANGE),
+    "interpretation": ("What it means", GREEN),
+    "derivation": ("Derivation", GREEN),
 }
 
 CAPTION_CHARS = 92      # characters per caption line

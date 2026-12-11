@@ -1,0 +1,23 @@
+# module  scene   (playing order)
+ch04_a.py S00_Intro
+ch04_a.py S01_WhyDepth
+ch04_a.py S02_SurfaceFooting
+ch04_a.py S03_MaynePoulos
+ch04_a.py S04_Gao
+ch04_b.py S05_WorkEquivalence
+ch04_b.py S06_StrainEnergy
+ch04_b.py S07_StressBased
+ch04_b.py S08_MayneAsStress
+ch04_b.py S09_StrainBased
+ch04_c.py S10_
+ch04_c.py S11_Booker
+ch04_c.py S12_TestingPropositions
+ch04_c.py S13_WhatEnergiesShow
+ch04_d.py S14_CaissonsLiterature
+ch04_d.py S15_NaiveAssumption
+ch04_d.py S16_BaseVsSkirt
+ch04_d.py S17_ModulusWeighting
+ch04_e.py S18_Calibration
+ch04_e.py S19_NonHomogeneityFactor
+ch04_e.py S20_Validation
+ch04_e.py S21_Summary
