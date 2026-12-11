@@ -697,6 +697,13 @@ class C4S08_Statistics(LectureScene):
                  f"x: sigma {s0}. That gives {confidence(s0):.1f} percent: moderate efficiency.")
         self.play(FadeIn(chk))
         self.sync()
+        self.check("A scaling method gives a scatter of 0.30 in ln(drift). Using X = 100 - 44.721 sigma, how efficient is it?",
+                   ["X = 100 - 44.721 x 0.30 = 86.6 percent.",
+                    "Above 80 percent, so it counts as highly efficient."],
+                   q_say="Let's try the efficiency formula. A method gives a scatter of zero point three in the log of "
+                         "the drift. How efficient is it?",
+                   a_say="One hundred minus forty-four point seven two one times zero point three. That's eighty-six point "
+                         "six percent. Above eighty, so it's highly efficient.", think=5.0)
         self.recap(["Records: Mw 6 to 8; 20 far-fault (> 10 to 15 km), 20 near-fault (pulses kept, fling removed)",
                     "Targets: draft IS 1893, zone VI, 73 / 975 / 4,975 yr; Table 4.4 read at T1x, T1y, T1z",
                     "One SF per record; 3 strategies × approaches × (a) with z or (b) without = 16 methods",

@@ -912,6 +912,15 @@ class C2S17_RiskEvaluation(LectureScene):
         self.play(FadeIn(tb))
         self.sync()
 
+        self.check("Using Eq. 2.10, what is the chance of exceeding the 2475-year shaking in a 50-year design life?",
+                   [r"p = 1 - (1 - 1/2475)^50 = 0.020, about 2 percent.",
+                    "The same sum with 475 years gives about 10 percent."],
+                   q_say="Let's use equation two point ten. A design life of fifty years, and shaking with a return "
+                         "period of two thousand four hundred and seventy-five years. What's the chance it is "
+                         "exceeded during the design life? Grab a calculator.",
+                   a_say="One minus, one minus one over two four seven five, to the power fifty. That's zero point "
+                         "zero two, about two percent. Do the same with four hundred and seventy-five years and you "
+                         "get about ten percent. Those are the two classic design levels.", think=5.0)
         self.recap(["Eq 2.10: p = 1 - (1 - 1/T_R)^T_D; 475, 975, 2475 years",
                     "Conditional risk: given one IM (cloud, single stripe)",
                     "Absolute risk, Eq 2.11: fragility x hazard slope, integrated",

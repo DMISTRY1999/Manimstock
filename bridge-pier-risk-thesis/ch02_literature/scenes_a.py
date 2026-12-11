@@ -31,7 +31,17 @@ class C2S00_Opening(LectureScene):
                  "study.")
         self.play(FadeIn(qa))
         self.sync()
-        self.clear_all()
+        self.objectives(
+            ["Trace how seismic design grew: stiffness, force, capacity, displacement, performance",
+             "Explain what past bridge failures teach about decks, bearings, piers and foundations",
+             "Compare deterministic and probabilistic hazard, and read a hazard curve",
+             "Describe how a pier is modelled: plastic hinges, fibre sections, steel and concrete laws",
+             "Tell intensity-, scenario- and time-based evaluation apart, and how damage is measured",
+             "Turn a return period into a probability, and write the risk integral",
+             "State the gaps this thesis fills, and its objectives"],
+            "Here's what you'll be able to do by the end of this lecture. Seven things. Some are history, some "
+            "are hazard, some are modelling, and the last few are the maths of risk. Take a second to read them, "
+            "because each one is a tool we'll use again in Chapters Three to Five.")
         self.set_corner("2.0  Overview")
 
         # --- closed loop design procedure
@@ -736,6 +746,14 @@ class C2S03_PerformanceBased(LectureScene):
         self.play(GrowArrow(a1), FadeIn(p1))
         self.play(GrowArrow(a2), FadeIn(p2))
         self.sync()
+        self.check("Performance-based design has a probabilistic form. What is it called, and which form do the "
+                   "design Standards use?",
+                   ["The probabilistic form is risk-based design: the path of this thesis.",
+                    "The Standards use the simpler deterministic form."],
+                   q_say="Check your understanding. Performance-based design comes in two flavours. What is its "
+                         "probabilistic form called, and which flavour do the Standards actually use?",
+                   a_say="The probabilistic form is risk-based design, and that's the road this thesis takes. The "
+                         "Standards keep to the simpler, deterministic form.")
         self.recap(["Performance-based design asks: how much damage is acceptable?",
                     "Performance definition, level and objective",
                     "Probabilistic version = risk-based design: this thesis",

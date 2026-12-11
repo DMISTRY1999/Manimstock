@@ -507,6 +507,13 @@ class C2S08_PEHA(LectureScene):
         self.play(Create(uhs), FadeIn(uhl))
         self.sync()
         self.clear_all()
+        self.check("A uniform hazard spectrum is 'uniform' in what sense?",
+                   ["Every ordinate has the same probability of exceedance (the same return period).",
+                    "It does not promise the same risk for every structure designed with it."],
+                   q_say="Here's one to think about. A uniform hazard spectrum. Uniform in what sense, exactly?",
+                   a_say="Every point on it has the same probability of being exceeded, the same return period. "
+                         "Notice what it does not say. It makes no promise that every structure designed with it "
+                         "ends up with the same risk. Keep that gap in mind.")
         self.recap(["M_pos,max and a recurrence model f_M(m)", "distance as a distribution f_R(r)",
                     "logic tree: weighted attenuation relations", "Eq. 2.5 adds every scenario: the hazard curve",
                     "same probability at every period: uniform hazard spectrum"],

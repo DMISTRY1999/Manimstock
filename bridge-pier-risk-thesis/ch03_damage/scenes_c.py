@@ -848,6 +848,16 @@ class C3S10_DamageQuantification(LectureScene):
                  "bar, adds up the numbers, and checks the U D I N against the same range. No strain gauges needed!")
         self.play(LaggedStart(*[FadeIn(p, shift=UP * 0.2) for p in ppl], lag_ratio=0.4))
         self.sync()
+        self.check("A pier has cracked, yielded, spalled and its bars have buckled, in that order. What is its UDIN, "
+                   "and has it collapsed?",
+                   ["UDIN = 1 + 3 + 6 + 12 = 22.",
+                    "Not collapsed: collapse needs a UDIN of 25 or more.",
+                    "That's the 22 in 22.47; the .47 says it is 47% of the way to the next fence."],
+                   q_say="Your turn. A pier has cracked, yielded, spalled, and its bars have buckled. What's its U D I N? "
+                         "And has it collapsed?",
+                   a_say="One plus three plus six plus twelve: twenty two. And no, it hasn't collapsed, because collapse "
+                         "needs twenty five or more. That's the twenty two in our opening number. The point four seven "
+                         "says it's forty seven percent of the way to the next fence.", think=5.0)
         self.recap(["Damage envelope: fences for six damage states, at every axial load",
                     "Tension fences expand, compression fences shrink with compression; the order changes",
                     "UDIN = sum of 1, 3, 6, 12, 14, 21: unique for all 18 scenarios",

@@ -542,6 +542,13 @@ class C2S15_EvaluationTypes(LectureScene):
         self.play(FadeIn(tbl))
         self.play(Indicate(tbl.cells[3][0], color=ACCENT, scale_factor=1.2))
         self.sync()
+        self.check("Which type of evaluation gives the absolute risk that uniform risk-based design needs?",
+                   ["(c) Time-based: it weights every possible event by how likely it is over time."],
+                   q_say="Pause and pick. Which type of evaluation gives the absolute risk that uniform "
+                         "risk-based design needs?",
+                   a_say="Option c, time-based. It's the only one that considers every possible event, weighted "
+                         "by how often it happens, so it gives real risk over time.",
+                   options=["intensity-based", "scenario-based", "time-based"])
         self.recap(["Intensity-based: one shaking level; conditional, good for code checks",
                     "Scenario-based: one M, R event; adds the spread of shaking",
                     "Time-based: every event, weighted by likelihood",

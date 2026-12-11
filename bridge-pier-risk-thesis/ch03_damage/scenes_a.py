@@ -100,7 +100,15 @@ class C3S00_Opening(LectureScene):
                  "analyst, and an inspector can all read, and agree on.")
         self.play(FadeIn(goal))
         self.sync()
-        self.clear_all()
+        self.objectives(
+            ["Name the six flexural damage states and the strain that signals each one",
+             "Choose material laws for bars (tension, buckling, after buckling) and for concrete",
+             "Explain the damage envelope, and how axial load moves its fences",
+             "Work out the UDIN and read a damage index such as 22.47",
+             "Describe how the method was checked against shake-table tests and Park-Ang",
+             "Use the damage index inside a design check"],
+            "So here's what you'll be able to do by the end of this lecture. Six things, and by the last one, "
+            "that mysterious twenty two point four seven will read like a sentence.")
 
         # overview: damage envelope + two analyses
         self.set_corner("3.0  Overview")
@@ -720,6 +728,13 @@ class C3S03_PostBuckling(LectureScene):
                        "takes it off the outside. The inner fibres yield early and the outer ones unload. So the average "
                        "stress over the section falls, even while the average strain keeps growing.")
         self.clear_all()
+        self.check("An HYSD bar can buckle above its yield stress. A bar with a flat yield plateau cannot. Why?",
+                   ["HYSD steel keeps hardening after yield, so its tangent stiffness stays above zero.",
+                    "On a flat plateau the tangent stiffness is zero, so that bar buckles as soon as it yields."],
+                   q_say="Check your understanding. Why can a high-strength deformed bar buckle above its yield stress, "
+                         "when a bar with a flat yield plateau can't?",
+                   a_say="Because the H Y S D bar keeps hardening after yield, so it still has some stiffness left to "
+                         "resist bowing. On a flat plateau the stiffness is zero, so that bar buckles the moment it yields.")
         self.recap(["Six damage states, all read from strains",
                     "Bars in tension: Ramberg-Osgood, alpha = 19.38 for fu/fy = 1.25",
                     "Buckling stress fb: iterate Eqs 3.3 to 3.6 (ties as springs, reduced modulus)",

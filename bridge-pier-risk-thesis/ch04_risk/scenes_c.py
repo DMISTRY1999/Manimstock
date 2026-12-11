@@ -713,6 +713,14 @@ class C4S13_CutoffAndConclusions(LectureScene):
                  "beta for collapse sits between point two and point four.")
         self.play(LaggedStart(*[FadeIn(c, shift=RIGHT * 0.2) for c in cons], lag_ratio=0.3), run_time=5)
         self.sync()
+        self.check("A pier that almost never collapses gives a fitted beta of 0.02. Do you trust it?",
+                   ["No. With almost every stripe answering 'no collapse', there is nothing to pin the slope,",
+                    "so beta can run off to almost anything. 0.2 to 0.4 is normal for single-column piers."],
+                   q_say="Check your understanding. A pier that almost never collapses gives a fitted beta of zero point "
+                         "zero two. Would you trust that?",
+                   a_say="No. Maximum likelihood learns the slope from stripes where some records collapse and some don't. "
+                         "If almost every answer is no, there's nothing to pin it. For single-column piers, expect "
+                         "something between zero point two and zero point four.")
         self.recap(["Hazard (Eq 4.2) × fragility (MSA + MLE) → absolute risk (Eq 4.1)",
                     "Scale with 3Cb, z left out of the SF, applied to all three components",
                     "Measure the shaking at SAav(Teff), searched up to 5 × T1",

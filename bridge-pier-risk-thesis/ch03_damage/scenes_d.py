@@ -540,6 +540,14 @@ class C3S13_DesignApplication(LectureScene):
         self.play(FadeIn(fr))
         self.play(FadeIn(q))
         self.sync()
+        self.check("Under near-fault shaking, which pier collapses more often?",
+                   ["(b) SP6. Its big section keeps it stiff and strong in small quakes,",
+                    "but with only 0.78% steel it has little reserve once it is badly damaged."],
+                   q_say="Pick one. Under near-fault shaking, which pier collapses more often?",
+                   a_say="Option b, the stocky S P six. Its big section makes it stiff and strong, so small earthquakes "
+                         "barely touch it. But with only zero point seven eight percent steel, there's little reserve once "
+                         "it's badly damaged.",
+                   options=["SP1: slender, with 3.89% longitudinal steel", "SP6: stocky, with 0.78% longitudinal steel"])
         self.recap(["Verified on four shake-table piers: same scenario, same order, close times",
                     "3D shaking changed the order (SUC: DSN 21), and the method caught it",
                     "Park-Ang: overlapping ranges, one order assumed, no 3D calibration",

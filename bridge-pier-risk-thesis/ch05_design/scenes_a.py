@@ -122,6 +122,15 @@ class C5S00_Opening(LectureScene):
             self.play(FadeIn(r, shift=RIGHT * 0.3), run_time=0.7)
         self.sync()
         self.clear_all()
+        self.objectives(
+            ["Explain the risk band: a ceiling and a floor for each bridge category",
+             "Name the three design knobs, P, rho L and rho T, and what each one controls",
+             "Run the design loop, and see why each lap is expensive",
+             "Use Eq 5.2 to estimate risk, and its gradient to choose a revision",
+             "Use the design charts and tables to start close to uniform risk",
+             "Judge today's IRC rule for ties, Eq 5.8, against risk"],
+            "Here's what you'll be able to do by the end of this lecture. Six things, and the last few are the ones "
+            "a practising engineer can use on Monday morning.")
 
 
 # =============================================================================

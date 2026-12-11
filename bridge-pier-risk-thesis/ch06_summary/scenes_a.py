@@ -174,6 +174,14 @@ class C6S00_Opening(LectureScene):
         self.play(LaggedStart(*[FadeIn(p, shift=UP * 0.2) for p in plan], lag_ratio=0.25))
         self.sync()
         self.clear_all()
+        self.objectives(
+            ["Summarise the damage method: six states, one envelope, one index",
+             "Summarise the risk chain: hazard, records, scaling, fragility, risk",
+             "Summarise the design procedure: three knobs, a band, two shortcuts",
+             "State the main conclusions and the recommendations for Indian bridges",
+             "Explain the limitations, and where research goes next"],
+            "This last lecture pulls the whole thesis together. By the end of it, you should be able to do these five "
+            "things, which is really the whole thesis in your own words.")
 
 
 # =============================================================================

@@ -609,6 +609,12 @@ class C6S08_Recommendations(LectureScene):
         self.say("So in strong shaking, the cheapest way to make a safe pier isn't piling in steel. It's a bigger "
                  "section, so the squeeze stays low. Choose P well, and the steel almost takes care of itself.")
         self.sync()
+        self.check("When you scale a three-component record, which components should set the scale factor?",
+                   ["Only the two horizontals.",
+                    "Then apply that one factor to all three, so their ratios stay as the earthquake made them."],
+                   q_say="Quick check. You're scaling a three-component record. Which components should set the scale factor?",
+                   a_say="Only the two horizontals. Then apply that one factor to all three, so the ratios between them stay "
+                         "exactly as the earthquake made them.")
         self.recap(["Scale factor: horizontals only",
                     "One method for everything: 3Cb",
                     "Tri-NRHA in zones IV to VI",

@@ -535,6 +535,13 @@ class C3S06_Verification(LectureScene):
                  "the alarms.")
         self.sync()
         self.clear_all()
+        self.check("Spread the hoops further apart. What happens to the effectiveness factor Ke, and to the confined core?",
+                   ["Ke drops: the arches between hoops get deeper, so less of the core is squeezed.",
+                    "Less confinement means less strength gain and, above all, less strain capacity."],
+                   q_say="Quick check. Keep the same hoops, but space them further apart. What happens to K e, and to "
+                         "the confined core?",
+                   a_say="K e drops. The arches between the hoops get deeper, so a smaller part of the core is actually "
+                         "squeezed. Less squeeze means less extra strength, and above all, less ductility.")
         self.recap(["Concrete in tension: Reinhardt, cracking at ft/Ec, tail to 4 εctp",
                     "Cover: Carreira-Chu; core: Mander (squeeze buys ductility)",
                     "fcp = 0.67 fck (0.80 × 0.85)",

@@ -571,6 +571,15 @@ class C2S05_LessonsBottom(LectureScene):
         self.play(piers[1].animate.shift(DOWN * 0.7).rotate(0.15), decks[1].animate.shift(DOWN * 0.6).rotate(-0.3),
                   decks[2].animate.shift(DOWN * 0.6).rotate(0.3), run_time=2)
         self.sync()
+        self.check("Where should a single-column pier take its damage in a strong earthquake?",
+                   ["(b) In a ductile flexural hinge.",
+                    "Shear failure is brittle, foundations must stay undamaged, and bearings hold the deck on."],
+                   q_say="Quick check. In a strong earthquake, where do we want a single-column pier to take its "
+                         "damage? Four options on the screen.",
+                   a_say="Option b, a ductile flexural hinge. Shear failure is sudden and brittle. Foundations "
+                         "are never meant to be damaged. And the bearings are what keep the deck on the pier.",
+                   options=["as a shear failure near the base", "in a ductile flexural hinge",
+                            "in the foundation", "in the bearings"])
         self.recap(["Piers should take damage as a flexural hinge, never shear",
                     "Curtail bars properly, develop them into the footing",
                     "Enough ties along the height, extra ties in the hinge",

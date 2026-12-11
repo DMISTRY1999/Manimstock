@@ -826,6 +826,14 @@ class C2S13_ConcreteLaws(LectureScene):
                  "So the ultimate strain needs care, and that matters later, when crushing of the core becomes a "
                  "damage state.")
         self.sync()
+        self.check("Raise the concrete grade but keep the same hoops. What happens to the strain at the confined "
+                   "peak, and why?",
+                   ["It goes down.",
+                    "Stronger concrete gets a smaller relative gain from the same confining hoops."],
+                   q_say="Check your understanding. Same hoops, stronger concrete. Does the strain at the "
+                         "confined peak go up or down? And why?",
+                   a_say="It goes down. The same hoops give stronger concrete a smaller relative boost, so the "
+                         "confined peak arrives earlier. That's the plot twist from a minute ago.")
         self.recap(["Tension: four laws; Reinhardt wins for big fibres (tension stiffening)",
                     "Unconfined compression: Hognestad, Kent-Park, Carreira-Chu",
                     "Confinement: hoops resist bulging, so strength and strain grow",

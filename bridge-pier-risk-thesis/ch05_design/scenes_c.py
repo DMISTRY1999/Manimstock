@@ -593,6 +593,13 @@ class C5S13_Recommendations(LectureScene):
         self.play(FadeIn(n2))
         self.sync()
         self.clear_all()
+        self.check("A heavily loaded pier gets lots of ties but too few longitudinal bars. What fails first?",
+                   ["(a) The bars buckle first: the well-confined core does not crush,",
+                    "so both steels must grow together under high axial load."],
+                   q_say="Pick one. A heavily loaded pier gets plenty of ties, but too few vertical bars. What fails first?",
+                   a_say="Option a. The ties keep the core from crushing, so the bars buckle first. Under high axial load, "
+                         "the two steels have to grow together.",
+                   options=["the bars buckle", "the confined core crushes", "nothing: ties alone are enough"])
 
 
 # =============================================================================
@@ -826,6 +833,13 @@ class C5S15_Conclusions(LectureScene):
             self.sync()
         self.clear_all()
 
+        self.check("A pier's collapse risk comes out far below the floor of its band. Is that a good result?",
+                   ["Not for uniform risk: the pier is over-designed.",
+                    "The floor (half the ceiling) keeps every bridge of a category about equally safe, without wasting material."],
+                   q_say="Check your understanding. Your pier's collapse risk comes out far below the floor of its band. "
+                         "Good news, right?",
+                   a_say="Not quite. It means the pier is over-designed: steel and concrete nobody needed. The floor, at half "
+                         "the ceiling, is there so every bridge of a category is about equally safe, without waste.")
         self.recap(["today's code: risk all over the place, and too high in the fierce zones",
                     "a band per category: ceiling Rco,MA, floor Rco,T = half",
                     "64 piers, 1,22,820 analyses, one formula: Eq 5.2",

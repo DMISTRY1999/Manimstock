@@ -91,6 +91,15 @@ class C4S00_Opening(LectureScene):
             self.play(FadeIn(r, shift=RIGHT * 0.3), run_time=0.7)
         self.sync()
         self.clear_all()
+        self.objectives(
+            ["Write the risk integral, Eq 4.1, and explain why the hazard slope appears in it",
+             "Build a zone's hazard curve (Eq 4.2) from its 2475-year shaking and k",
+             "Select near- and far-fault records and work out target spectra for a pier",
+             "Compare 16 scaling methods by the scatter of drift, and pick the best",
+             "Fit a fragility curve with multiple stripes and maximum likelihood",
+             "Find an efficient intensity measure, and judge whether a fitted beta is sensible"],
+            "Before we start, here's what you'll be able to do by the end of this lecture. Six skills, and together "
+            "they turn a pier and a map of shaking into one number: its risk of collapse.")
 
 
 # =============================================================================
@@ -330,6 +339,14 @@ class C4S02_Hazard(LectureScene):
                        "really rare one isn't that much stronger. Turn it around: going a little above the design "
                        "intensity makes the chance drop fast. In the risk integral, that steepness decides where the "
                        "weight sits.")
+        self.check("Which return period gives a 5 percent chance of being exceeded in 50 years?",
+                   ["About 975 years: 1 - (1 - 1/975)^50 = 0.050.",
+                    "73 years gives 50 percent, and 4,975 years gives 1 percent."],
+                   q_say="Quick check with equation two point ten from last lecture. Which return period gives a five "
+                         "percent chance of being exceeded in fifty years?",
+                   a_say="About nine hundred and seventy-five years. One minus, one minus one over nine seven five, to the "
+                         "power fifty, is zero point zero five. Seventy-three years gives fifty percent, and four thousand "
+                         "nine hundred and seventy-five gives one percent.", think=5.0)
         self.recap(["Risk = ∫ fragility × |slope of hazard| d im  (Eq 4.1, total probability)",
                     "Absolute risk: every possible earthquake, weighted by how often it comes",
                     "Hazard (Eq 4.2): anchored at im_2475, shape k = 0.42 or 0.26",
