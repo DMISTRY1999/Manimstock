@@ -326,7 +326,7 @@ class S03_Vulpe(C9Base):
         e = MathTex(r"f=\Big(\Big|\frac{\tilde H}{\xi_H}\Big|\Big)^{a}+\Big(\frac{\tilde M}{\xi_M}\Big)^{a}"
                     r"+2b\,\frac{\tilde H\tilde M}{\xi_H\xi_M}-1\qquad(9.2)", font_size=40, color=INK
                     ).to_edge(UP, buff=1.3)
-        e2 = MathTex(r"a=\begin{cases}2.13 & \tilde V\le0.5\\ 1.63 & \text{else}\end{cases},\quad"
+        e2 = MathTex(r"a=\begin{cases}2.13 & \tilde V\le0.5\\ 1.63 & \text{else}\end{cases},\quad "
                      r"b=\begin{cases}-0.26 & \tilde V\le0.5\\ -0.05 & \text{else}\end{cases},\quad"
                      r"\xi_H=1-\tilde V^{4.69},\ \ \xi_M=1-\tilde V^{2.12}", font_size=32, color=INK
                      ).next_to(e, DOWN, buff=0.35)

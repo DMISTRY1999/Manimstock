@@ -1,0 +1,24 @@
+# module  scene   (playing order)
+ch10_a.py S00_Intro
+ch10_a.py S01_DesignLoop
+ch10_a.py S02_OptPrimer
+ch10_a.py S03_SpeedMatters
+ch10_a.py S04_Unknowns
+ch10_b.py S05_Loads
+ch10_b.py S06_Soil
+ch10_b.py S07_Degradation
+ch10_b.py S08_Eq101
+ch10_b.py S09_VolumeInsight
+ch10_c.py S10_SLS
+ch10_c.py S11_DistanceToFailure
+ch10_c.py S12_Eq102
+ch10_c.py S13_Eq103
+ch10_c.py S14_HowSolversWork
+ch10_d.py S15_Graphical
+ch10_d.py S16_TopLeftCorner
+ch10_d.py S17_Solver
+ch10_d.py S18_Check3DFE
+ch10_e.py S19_Installability
+ch10_e.py S20_RequiredSuction
+ch10_e.py S21_Reoptimise
+ch10_e.py S22_Summary

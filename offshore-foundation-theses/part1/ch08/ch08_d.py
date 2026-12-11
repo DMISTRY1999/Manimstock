@@ -100,7 +100,7 @@ class S18_Example1(C8Base):
         for name, col in (("Surface", ACCENT), ("Caisson", ORANGE)):
             ax = plane_axes((-2.2, 2.2, 1), (-2.2, 2.2, 1), 4.6, 4.6, r"\bar H", r"\bar M", numbers=False)
             fun = (lambda tab: (lambda V, H, M: f4(tab, V, H, M)))(TABLE_81[name])
-            secs = VGroup(*[_hm_curve(ax[0], fun, V, 4, interpolate_color(col, INK, k / 4), width=3)
+            secs = VGroup(*[_hm_curve(ax[0], fun, V, 4, interpolate_color(ManimColor(col), ManimColor(INK), k / 4), width=3)
                             for k, V in enumerate((0.0, 0.25, 0.5, 0.75))])
             lab = T(name, size=26, color=col).next_to(ax, UP, buff=0.1)
             grp.add(VGroup(ax, secs, lab))
