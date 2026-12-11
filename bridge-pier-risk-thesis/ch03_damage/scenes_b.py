@@ -59,7 +59,7 @@ class C3S04_ConcreteLaws(LectureScene):
             MathTex(r"f_t = 0.259\,f_{ck}^{2/3}", font_size=32),
             MathTex(r"\varepsilon_{ctp} = f_t / E_c", font_size=32),
             MathTex(r"\varepsilon_{ctu} = 4\,\varepsilon_{ctp}", font_size=32),
-            MathTex(r"E_c = 22000\left(\frac{f_{ck}+10}{10}\right)^{0.3}", font_size=32),
+            MathTex(r"E_c = 22000\left(\frac{f_{ck}+10}{12.5}\right)^{0.3}", font_size=32),
             Text("Eqs 3.8.1 to 3.8.4 (MPa)", font_size=18, color=MUTED),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).move_to([3.6, 0.3, 0])
         self.say(f"The pieces. Tensile strength: 0.259 times f c k to the two thirds. For M 35 concrete that's about "

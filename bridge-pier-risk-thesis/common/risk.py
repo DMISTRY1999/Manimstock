@@ -49,7 +49,7 @@ PIER_41 = dict(fck=35.0, fy=500.0, H=10.0, Bx=2.0, By=2.5, W=7245.0,
 
 def ec_irc112(fck):
     """Eq 4.3.2: initial tangent modulus of concrete, MPa."""
-    return 22000.0 * ((fck + 10.0) / 10.0) ** 0.3
+    return 22000.0 * ((fck + 10.0) / 12.5) ** 0.3   # fck is the cube strength; (fck+10)/12.5 = fcm/10
 
 
 def flexural_period(W_kN, H_m, E_MPa, I_m4, cracked=0.75):
@@ -65,8 +65,8 @@ def flexural_period(W_kN, H_m, E_MPa, I_m4, cracked=0.75):
 
 
 def vertical_period(W_kN, H_m, E_MPa, A_m2):
-    """Eq 4.5: axial spring EA/H with the weight on top.  0.041 s for the Table 4.1 pier
-    (the thesis prints 0.042 s)."""
+    """Eq 4.5: axial spring EA/H with the weight on top.  0.042 s for the Table 4.1 pier,
+    as the thesis prints (with Ec from Eq 4.3.2)."""
     m = W_kN * 1000.0 / G
     k = E_MPa * 1e6 * A_m2 / H_m
     return 2.0 * math.pi * math.sqrt(m / k)

@@ -208,8 +208,8 @@ def dhakal_maekawa(eps, fb, eps_b, fy=500.0, fu_fy=1.25, Sv=125.0, phi_L=25.0):
 
 # --------------------------------------------------------------------------- concrete
 def ec_irc(fck: float) -> float:
-    """Eq 3.8.4: Ec = 22,000 [(fck + 10)/10]^0.3 MPa (IRC 112)."""
-    return 22_000 * ((fck + 10) / 10) ** 0.3
+    """Eq 3.8.4: Ec = 22,000 [(fck + 10)/12.5]^0.3 MPa (IRC 112, fck = cube strength)."""
+    return 22_000 * ((fck + 10) / 12.5) ** 0.3
 
 
 def reinhardt(eps, fck=35.0, c=0.318):

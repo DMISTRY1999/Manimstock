@@ -403,7 +403,7 @@ class C4S03_StudyPier(LectureScene):
         hd = self.headline("Eqs 4.3 to 4.5  Where do those periods come from?")
         self.play(FadeIn(hd))
         e43 = MathTex(r"T_{1x}=2\pi\sqrt{\frac{W/g}{k_x}},\qquad k_x=\frac{3E_c I_{cr,x}}{H^3}\cdot\frac{1}{1+\alpha_{sx}}", font_size=42).shift(UP * 1.9)
-        e432 = MathTex(r"E_c=22000\left(\frac{f_{ck}+10}{10}\right)^{0.3},\quad I_{cr}=0.75\,I_g,\quad \nu_c=0.15", font_size=36).shift(UP * 0.7)
+        e432 = MathTex(r"E_c=22000\left(\frac{f_{ck}+10}{12.5}\right)^{0.3},\quad I_{cr}=0.75\,I_g,\quad \nu_c=0.15", font_size=36).shift(UP * 0.7)
         self.say("Each period is the classic spring-and-mass formula, two pi root of mass over stiffness. The mass is the "
                  "seismic weight over g. The stiffness is a cantilever's, three E I over H cubed, using the cracked "
                  "moment of inertia, three quarters of the gross one, from I R C S P one fourteen. And there's a small "
