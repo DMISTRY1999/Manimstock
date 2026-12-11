@@ -55,7 +55,8 @@ def _tts(text: str) -> tuple[str, float]:
         global _kokoro
         if _kokoro is None:
             from kokoro_onnx import Kokoro
-            _kokoro = Kokoro("/opt/kokoro/kokoro-v1.0.onnx", "/opt/kokoro/voices-v1.0.bin")
+            _kd = os.environ.get("KOKORO_DIR", "/opt/kokoro")
+            _kokoro = Kokoro(f"{_kd}/kokoro-v1.0.onnx", f"{_kd}/voices-v1.0.bin")
         import soundfile as sf
         samples, sr = _kokoro.create(text, voice=VOICE, speed=SPEED, lang="en-us")
         pad = np.zeros(int(0.25 * sr), dtype=samples.dtype)

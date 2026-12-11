@@ -92,7 +92,7 @@ class C1S10_CollapseProof(LectureScene):
         self.play(Write(eqs[1]))
         self.sync()
         ax = Axes(x_range=[0, 200, 25], y_range=[0, 0.4, 0.1], x_length=7.5, y_length=2.8,
-                  axis_config={"color": MUTED, "include_numbers": True, "font_size": 18}, tips=False).shift(DOWN * 1.8 + LEFT * 2)
+                  axis_config={"color": MUTED, "include_numbers": True, "font_size": 18}, tips=False).shift(DOWN * 1.4 + LEFT * 2)
         xl = Text("design life t (years)", font_size=20, color=MUTED).next_to(ax.x_axis, DOWN, buff=0.35)
         c475 = ax.plot(lambda t: 1 - np.exp(-t / 475), x_range=[0, 200, 1], color=ACCENT)
         c2475 = ax.plot(lambda t: 1 - np.exp(-t / 2475), x_range=[0, 200, 1], color=GREEN_C)
@@ -338,7 +338,7 @@ class C1S12_IntentOrganisation(LectureScene):
         hd = self.headline("What the thesis sets out to build")
         self.play(FadeIn(hd))
         big = Ellipse(width=10, height=4.6, color=PURPLE_C, fill_opacity=0.08).shift(DOWN * 0.5)
-        bl = Text("uniform risk-based design (set by design Standards)", font_size=24, color=PURPLE_C).next_to(big.get_top(), DOWN, buff=0.3)
+        bl = Text("uniform risk-based design (set by design Standards)", font_size=24, color=PURPLE_C).next_to(big.get_top(), DOWN, buff=0.55)
         small = Ellipse(width=4.4, height=2.0, color=ACCENT, fill_opacity=0.12).shift(DOWN * 0.8)
         sl = Text("risk-targeted design\n(owner's choice)", font_size=22, color=ACCENT).move_to(small)
         self.say("The procedure aims to keep risk uniform across a country or region for a given bridge "
