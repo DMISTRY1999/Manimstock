@@ -37,12 +37,12 @@ class S06_TheProblem(C1Base):
         fast[1].next_to(fast[0], LEFT, buff=0.15)
         self.say("Existing design methods for suction caissons are either accurate but slow, or fast but accurate only "
                  "for limited ground profiles and load cases.", FadeIn(fe), FadeIn(fast))
-        blob = Ellipse(width=1.6, height=1.0, color=GOLD, fill_opacity=0.15).move_to(ax.c2p(8.4, 8.3))
+        blob = Ellipse(width=1.6, height=1.0, color=GOLD, fill_opacity=0.15).move_to(ax.c2p(7.4, 6.2))
         bl = T("only near its calibration", size=18, color=GOLD).next_to(blob, DOWN, buff=0.05)
         self.say("A fast method can be accurate, but only in a small region close to the cases it was built for. Step "
                  "outside that region, and its accuracy drops.", FadeIn(blob), FadeIn(bl))
         goal = Star(n=5, outer_radius=0.28, color=GREEN, fill_opacity=1).move_to(ax.c2p(9.3, 9.4))
-        gl = T("goal: fast AND accurate", size=22, color=GREEN, weight=BOLD).next_to(goal, DOWN, buff=0.5).shift(LEFT * 0.6)
+        gl = T("goal: fast AND accurate", size=22, color=GREEN, weight=BOLD).next_to(goal, LEFT, buff=0.2)
         self.say("What a wind farm needs is the top-right corner: fast and accurate, for most real ground conditions. "
                  "Nothing sat there before this thesis.", GrowFromCenter(goal), FadeIn(gl))
         # oil and gas vs wind
@@ -107,7 +107,7 @@ class S06_TheProblem(C1Base):
         true_c = ax.plot(lambda x: 0.25 + 2.2 * (x - 0.7) ** 2, x_range=[0, 1], color=GREEN, stroke_width=4)
         rough_c = ax.plot(lambda x: 0.35 + 1.6 * (x - 0.33) ** 2, x_range=[0, 1], color=RED, stroke_width=3)
         rough_c.set_stroke(opacity=0.9)
-        tl = T("true cost (accurate)", size=18, color=GREEN).next_to(ax.c2p(1.0, 0.45), UP, buff=0.05).shift(LEFT * 0.4)
+        tl = T("true cost (accurate)", size=18, color=GREEN).next_to(ax.c2p(1.0, 0.45), UP, buff=0.05).shift(LEFT * 1.3)
         rl = T("rough estimate", size=18, color=RED).next_to(ax.c2p(0.05, 0.6), UP, buff=0.05).shift(RIGHT * 0.5)
         self.say("Here is the same idea in one dimension, the spirit of thesis Figure 1.4. In green, the true cost of each "
                  "design; in red, a rough method's estimate. The rough curve has its minimum in the wrong place.",
@@ -165,17 +165,17 @@ class S06_TheProblem(C1Base):
                  "reality.", FadeIn(bx))
         self.tag("background")
         chain = VGroup(
-            VGroup(RoundedRectangle(width=3.0, height=0.9, corner_radius=0.12, color=MUTED), T("real seabed", size=22)),
-            VGroup(RoundedRectangle(width=3.4, height=0.9, corner_radius=0.12, color=ACCENT), T("idealised 3DFE model", size=22)),
-            VGroup(RoundedRectangle(width=3.0, height=0.9, corner_radius=0.12, color=GREEN), T("oxCaisson", size=22)),
+            VGroup(RoundedRectangle(width=2.5, height=0.9, corner_radius=0.12, color=MUTED), T("real seabed", size=22)),
+            VGroup(RoundedRectangle(width=3.2, height=0.9, corner_radius=0.12, color=ACCENT), T("idealised 3DFE model", size=22)),
+            VGroup(RoundedRectangle(width=2.4, height=0.9, corner_radius=0.12, color=GREEN), T("oxCaisson", size=22)),
         )
         for c in chain:
             c[1].move_to(c[0])
-        chain.arrange(RIGHT, buff=1.4).shift(DOWN * 1.3)
+        chain.arrange(RIGHT, buff=2.3).shift(DOWN * 1.3)
         a1 = Arrow(chain[0].get_right(), chain[1].get_left(), buff=0.1, color=MUTED)
         a2 = Arrow(chain[1].get_right(), chain[2].get_left(), buff=0.1, color=GREEN)
-        l1 = para("validation: is the model right?", width_chars=16, size=18, color=MUTED).next_to(a1, DOWN, buff=0.15)
-        l2 = para("verification: is it solved right?", width_chars=16, size=18, color=GREEN).next_to(a2, DOWN, buff=0.15)
+        l1 = para("validation: is the model right?", width_chars=13, size=16, color=MUTED).next_to(a1, DOWN, buff=0.15)
+        l2 = para("verification: is it solved right?", width_chars=13, size=16, color=GREEN).next_to(a2, DOWN, buff=0.15)
         self.say("Engineers have two words for this. Verification asks: is the model solved right? Validation asks: is it "
                  "the right model of reality? oxCaisson is judged on the step from idealised 3DFE to springs, the "
                  "verification step.", FadeIn(chain), GrowArrow(a1), GrowArrow(a2), FadeIn(l1), FadeIn(l2))
@@ -215,20 +215,20 @@ class S07_OxCaisson(C1Base):
         # ---------------- surrogate models
         self.header("1.3 What is a surrogate model?")
         self.tag("background")
-        ax = Axes(x_range=[0, 10, 1], y_range=[0, 6, 1], x_length=7.5, y_length=4.2,
-                  axis_config={"color": MUTED, "include_ticks": False}).move_to([-2.2, 0.0, 0])
+        ax = Axes(x_range=[0, 10, 1], y_range=[0, 6, 1], x_length=6.6, y_length=4.2,
+                  axis_config={"color": MUTED, "include_ticks": False}).move_to([-3.0, 0.0, 0])
         xl = T("input (caisson size, soil, load)", size=18, color=MUTED).next_to(ax.x_axis, DOWN, buff=0.1)
-        yl = T("output (stiffness, capacity…)", size=18, color=MUTED).next_to(ax.y_axis, UP, buff=0.1)
+        yl = T("output (stiffness, capacity…)", size=18, color=MUTED).next_to(ax.y_axis, UP, buff=0.1).align_to(ax.y_axis, LEFT)
         f = lambda x: 1.0 + 0.45 * x + 0.8 * np.sin(0.7 * x)
         self.play(Create(ax), FadeIn(xl), FadeIn(yl))
         xs = [0.5, 2.0, 3.5, 5.0, 6.5, 8.0, 9.5]
         dots = VGroup(*[Dot(ax.c2p(x, f(x)), color=RED, radius=0.09) for x in xs])
-        hg = T("each red point = one slow 3DFE run (hours)", size=20, color=RED).move_to([3.8, 2.4, 0])
+        hg = T("each red point = one slow 3DFE run (hours)", size=20, color=RED).move_to([4.0, 2.6, 0])
         self.say("A surrogate model is a cheap model trained to imitate the input-output behaviour of an expensive one. "
                  "Here the expensive model is 3DFE. Each red point is one slow 3DFE run: hours each.",
                  LaggedStart(*[GrowFromCenter(d) for d in dots], lag_ratio=0.4), FadeIn(hg), run_time=4)
         cur = ax.plot(f, x_range=[0, 10], color=GREEN, stroke_width=4)
-        cl = T("surrogate: evaluated in milliseconds", size=20, color=GREEN).move_to([3.8, 1.9, 0])
+        cl = T("surrogate: evaluated in milliseconds", size=20, color=GREEN).move_to([4.0, 2.1, 0])
         self.say("The cheap model, in green, is built so that it passes through those runs. Once it exists, it can be "
                  "evaluated anywhere, in milliseconds.", Create(cur), FadeIn(cl))
         many = VGroup(*[Dot(ax.c2p(x, f(x)), color=GREEN, radius=0.04) for x in np.linspace(0.2, 9.8, 60)])
@@ -339,8 +339,8 @@ class S07_OxCaisson(C1Base):
         data = [("Ch 3: global stiffness, 144 runs", 36 * 3600, 1, "36 h", "< 1 s"),
                 ("Ch 6: non-linear elastic", 5 * 3600, 2, "5 h", "2 s"),
                 ("Ch 9: elasto-plastic", 1.7 * 3600, 14, "1.7 h", "14 s")]
-        ax = Axes(x_range=[0, 6, 1], y_range=[0, 3, 1], x_length=8.0, y_length=4.0,
-                  axis_config={"color": MUTED, "include_ticks": False}).move_to([0.8, -0.1, 0])
+        ax = Axes(x_range=[0, 6, 1], y_range=[0, 3, 1], x_length=6.2, y_length=4.0,
+                  axis_config={"color": MUTED, "include_ticks": False}).move_to([-1.2, -0.1, 0])
         ticks = VGroup(*[T(f"10^{k}" if k else "1", size=16, color=MUTED).next_to(ax.c2p(k, 0), DOWN, buff=0.1) for k in range(6)])
         ticks = VGroup(*[Tex_(rf"10^{k}", size=24, color=MUTED).next_to(ax.c2p(k, 0), DOWN, buff=0.1) for k in range(6)])
         xl = T("seconds (log scale)", size=18, color=MUTED).next_to(ax.x_axis, DOWN, buff=0.55)
@@ -367,7 +367,7 @@ class S07_OxCaisson(C1Base):
         sp = VGroup(Tex_(r"\frac{36\times3600}{1} > 130\,000\times", size=30),
                     Tex_(r"\frac{5\times3600}{2} = 9000\times", size=30),
                     Tex_(r"\frac{1.7\times3600}{14} = \frac{6120}{14} \approx 440\times", size=30)).arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        sp.to_corner(UR, buff=0.6).shift(DOWN * 0.4)
+        sp.to_corner(UR, buff=0.5).shift(DOWN * 0.7)
         spr = BackgroundRectangle(sp, color=BG, fill_opacity=0.9, buff=0.15)
         self.say("Work out the speed-ups. More than one hundred and thirty thousand times for the linear elastic case. "
                  "Nine thousand times for the non-linear elastic case. And one point seven hours is six thousand one "
@@ -445,7 +445,7 @@ class S08_LimitStates(C1Base):
                  "rise. At first the curve is straight: the FLS region.", tracker.animate.set_value(0.3), Create(lin), run_time=3)
         zone1 = ax.get_area(ax.plot(g, x_range=[0, 0.3]), x_range=[0, 0.3], color=ACCENT, opacity=0.25)
         self.add(zone1)
-        f1 = T("FLS: straight, linear elastic", size=22, color=ACCENT).move_to(ax.c2p(3.0, 0.15))
+        f1 = T("FLS: straight, linear elastic", size=22, color=ACCENT).move_to(ax.c2p(4.2, 0.12))
         self.play(FadeIn(f1))
         self.say("Under FLS, the applied loads are at the low end of the range the foundation will meet in its life, so the "
                  "behaviour is approximately linear elastic.")
@@ -539,7 +539,7 @@ class S08_LimitStates(C1Base):
         self.add(ref)
         self.play(Rotate(grp, angle=-0.08, about_point=c[0].get_bottom() + DOWN * 0.6), run_time=2)
         ang = Arc(radius=1.6, start_angle=PI / 2, angle=-0.08, arc_center=tw.get_bottom(), color=GOLD, stroke_width=4)
-        al = T("tilt θ", size=22, color=GOLD).next_to(ang, UP, buff=0.05)
+        al = T("tilt θ", size=22, color=GOLD).next_to(ang, UR, buff=0.1)
         self.say("Serviceability is about how far the foundation moves under working loads. For a turbine, the critical "
                  "number is usually the permanent tilt, which must stay within a small limit, a fraction of a degree, set "
                  "by the turbine maker. Settlement matters too.", Create(ang), FadeIn(al))
@@ -566,7 +566,7 @@ class S09_Hyperbola(C1Base):
         self.tag("illustration")
         eq = Tex_(r"F", r"=", r"\frac{K\,u}{1 + K u / F_u}", size=60).move_to([0, 2.0, 0])
         self.play(Write(eq))
-        w = bullets([r"F = load,  u = displacement", "K = initial stiffness (slope at the start)", "F_u = capacity (the asymptote)"],
+        w = bullets(["F = load,  u = displacement", "K = initial stiffness (slope at the start)", "Fu = capacity (the asymptote)"],
                     width_chars=40, size=24).next_to(eq, DOWN, buff=0.4)
         self.say("The guide adds a worked example, with made-up numbers, to show the three regions in one formula. Let load "
                  "F and displacement u follow this hyperbola, with initial stiffness K and capacity F u.", FadeIn(w))
@@ -586,7 +586,7 @@ class S09_Hyperbola(C1Base):
             Tex_(r"F = K u - f\,K u,\qquad f \equiv \frac{F}{F_u}", size=40),
             Tex_(r"F = K u\,(1 - f)", size=40),
             Tex_(r"\boxed{\ \frac{F}{u} = K\,(1-f)\ }", size=48, color=GOLD),
-        ).arrange(DOWN, buff=0.28).move_to([-2.6, 0.2, 0])
+        ).arrange(DOWN, buff=0.28).move_to([-3.6, 0.2, 0])
         notes = ["Multiply both sides by the denominator.",
                  "Expand the bracket.",
                  "Recognise F over F u as the fraction of capacity, f, and move the term across.",
@@ -604,8 +604,8 @@ class S09_Hyperbola(C1Base):
         tb = table([["fraction of capacity f", "secant stiffness F/u", "region"],
                     ["0.1", "0.9 K", "nearly linear: **FLS**"],
                     ["0.5", "0.5 K", "clearly non-linear: **SLS**"],
-                    ["0.9", "0.1 K", "close to failure: **ULS**"]], [2.4, 2.2, 2.4], size=20)
-        tb.move_to([3.6, 0.4, 0])
+                    ["0.9", "0.1 K", "close to failure: **ULS**"]], [1.9, 1.9, 2.4], size=20)
+        tb.move_to([3.8, 0.4, 0])
         self.say("Now read off values. At ten percent of capacity, the secant stiffness is still zero point nine K: nearly "
                  "linear, the FLS region. At fifty percent it is half of K: clearly non-linear, SLS. At ninety percent "
                  "it is only a tenth of K.", FadeIn(tb))
@@ -654,13 +654,14 @@ class S09_Hyperbola(C1Base):
         self.tag("derivation")
         st = VGroup(Tex_(r"\frac{dF}{du} = \frac{K\,(1 + Ku/F_u) - Ku\,(K/F_u)}{(1+Ku/F_u)^2} = \frac{K}{(1+Ku/F_u)^2}", size=36),
                     Tex_(r"1 + \frac{Ku}{F_u} = \frac{1}{1-f}\quad(\text{from } F = Ku(1-f))", size=34),
-                    Tex_(r"\boxed{\ \frac{dF}{du} = K\,(1-f)^2\ }", size=46, color=GOLD)).arrange(DOWN, buff=0.4).shift(UP * 0.6)
+                    Tex_(r"\boxed{\ \frac{dF}{du} = K\,(1-f)^2\ }", size=46, color=GOLD)).arrange(DOWN, buff=0.3)
+        st.scale(0.85).to_edge(UP, buff=0.85)
         self.say("One more step that you will need later, worked here. The tangent stiffness is the slope of the curve at "
                  "the current point, d F by d u. The quotient rule gives K over one plus K u over F u, all squared.", Write(st[0]))
         self.say("And from our previous result, one plus K u over F u is one over one minus f. So the tangent stiffness is K "
                  "times one minus f, squared.", Write(st[1]), Write(st[2]))
         tb = table([["f", "secant F/u", "tangent dF/du"], ["0.1", "0.90 K", "0.81 K"], ["0.5", "0.50 K", "0.25 K"], ["0.9", "0.10 K", "0.01 K"]],
-                   [1.4, 2.4, 2.4], size=22).next_to(st, DOWN, buff=0.4)
+                   [1.4, 2.4, 2.4], size=20).next_to(st, DOWN, buff=0.3)
         self.say("The tangent always falls faster than the secant. At ninety percent of capacity, the next bit of load meets "
                  "only one percent of the initial stiffness. Chapter 6 uses exactly these two ideas, secant and tangent "
                  "stiffness, for oxCaisson-NLE.", FadeIn(tb))
@@ -669,6 +670,8 @@ class S09_Hyperbola(C1Base):
         # ---------------- limit analysis excluded
         self.header("1.2 Why limit analysis is left out")
         self.tag("thesis")
+        lt = self.stage_title("Methods that check only ULS are left out")
+        self.play(FadeIn(lt))
         self.say("Many design methods exist for each limit state, differing in complexity, accuracy and efficiency. The "
                  "thesis reviews only methods that can assess all three limit states. So it leaves out methods such as "
                  "limit analysis, which can only assess ULS: for example Aubeny and others in 2003, and Aubeny and Murff "
@@ -789,21 +792,21 @@ class S10_ContinuumPrimer(C1Base):
         # ---------------- stiffness degradation curve
         self.header("Primer: stiffness falls with strain")
         self.tag("background")
-        ax = Axes(x_range=[-6, -1, 1], y_range=[0, 1.1, 0.25], x_length=8, y_length=4.2,
-                  axis_config={"color": MUTED}, y_axis_config={"include_numbers": True, "font_size": 20}).move_to([-1.2, 0.0, 0])
-        xt = VGroup(*[Tex_(rf"10^{{{k}}}", size=24, color=MUTED).next_to(ax.c2p(k, 0), DOWN, buff=0.15) for k in range(-6, 0)])
+        ax = Axes(x_range=[0, 5, 1], y_range=[0, 1.1, 0.25], x_length=7.6, y_length=4.2,
+                  axis_config={"color": MUTED}, y_axis_config={"include_numbers": True, "font_size": 20}).move_to([-1.8, 0.0, 0])
+        xt = VGroup(*[Tex_(rf"10^{{{k}}}", size=24, color=MUTED).next_to(ax.c2p(k + 6, 0), DOWN, buff=0.15) for k in range(-6, 0)])
         xl = T("shear strain γ (log scale)", size=20, color=MUTED).next_to(ax.x_axis, DOWN, buff=0.6)
         yl = Tex_(r"G/G_0", size=30, color=MUTED).next_to(ax.y_axis, UP, buff=0.1)
         gr = 10 ** -3.6
-        curve = ax.plot(lambda lg: 1 / (1 + (10 ** lg / gr) ** 0.9), x_range=[-6, -1], color=GREEN, stroke_width=4)
+        curve = ax.plot(lambda x: 1 / (1 + (10 ** (x - 6) / gr) ** 0.9), x_range=[0, 5], color=GREEN, stroke_width=4)
         self.play(Create(ax), FadeIn(xt), FadeIn(xl), FadeIn(yl))
         self.say("Why does soil stiffness fall with strain? Experiments on soil, background again, show this classic "
                  "S-shaped curve. At very small strains, around ten to the minus five or less, the stiffness is its "
                  "maximum, G nought. As strain grows, the stiffness falls steadily.", Create(curve), run_time=3)
         zones = VGroup(
-            T("very small strain: G ≈ G0", size=18, color=ACCENT).move_to(ax.c2p(-5.2, 1.06)),
-            T("small strain: falling", size=18, color=GREEN).move_to(ax.c2p(-3.4, 0.7)),
-            T("large strain: soft", size=18, color=GOLD).move_to(ax.c2p(-1.8, 0.25)))
+            T("very small strain: G ≈ G0", size=18, color=ACCENT).move_to(ax.c2p(1.4, 1.08)),
+            T("small strain: falling", size=18, color=GREEN).move_to(ax.c2p(3.6, 0.72)),
+            T("large strain: soft", size=18, color=GOLD).move_to(ax.c2p(4.3, 0.28)))
         self.play(FadeIn(zones))
         eq = Tex_(r"\frac{G}{G_0} = \frac{1}{1 + (\gamma/\gamma_r)^{a}}", size=40).move_to([4.6, 1.6, 0])
         eql = para("one common fitting form (illustration): γr is a reference strain, a ≈ 1", width_chars=24, size=18,

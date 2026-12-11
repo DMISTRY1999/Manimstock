@@ -819,8 +819,8 @@ class S04_EffectiveStress(C1Base):
         eq = Tex_(r"\sigma'", r"=", r"\sigma", r"-", r"u", size=72).move_to([2.6, 1.3, 0])
         self.play(Write(eq))
         labs = VGroup(T("effective stress", size=22, color=GOLD).next_to(eq[0], DOWN, buff=0.6).shift(LEFT * 0.6),
-                      T("total stress", size=22, color=INK).next_to(eq[2], DOWN, buff=0.6),
-                      T("pore water pressure", size=22, color=WATER).next_to(eq[4], DOWN, buff=0.6).shift(RIGHT * 0.6))
+                      T("total stress", size=22, color=INK).next_to(eq[2], DOWN, buff=1.05),
+                      T("pore water pressure", size=22, color=WATER).next_to(eq[4], DOWN, buff=0.6).shift(RIGHT * 1.0))
         self.play(eq[0].animate.set_color(GOLD), eq[4].animate.set_color(WATER), FadeIn(labs))
         self.say("Terzaghi's principle: the effective stress, sigma prime, is the total stress minus the pore water "
                  "pressure. The effective stress is the part carried through the grain contacts.")
@@ -974,11 +974,12 @@ class S05_WhyCaissons(C1Base):
             ic = ic.copy()
             ic.scale_to_fit_height(0.9) if ic.height > 0.9 else None
             box = VGroup(ic).set_width(1.6) if ic.width > 1.6 else VGroup(ic)
-            p = para(tx, width_chars=78, size=23)
+            p = para(tx, width_chars=70, size=23)
             rows.add(VGroup(box, p).arrange(RIGHT, buff=0.5))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.45).move_to(UP * 0.3)
-        if rows.height > 5.6:
-            rows.scale_to_fit_height(5.6)
+        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.45)
+        if rows.height > 5.0:
+            rows.scale_to_fit_height(5.0)
+        rows.move_to(UP * 0.1)
         narr = [
             "Why do suction caissons suit offshore wind? The thesis gives four reasons. First: turbines keep getting "
             "larger, and as we saw, this pushes monopiles towards uneconomic sizes.",

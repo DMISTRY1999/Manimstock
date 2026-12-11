@@ -192,6 +192,9 @@ class Lecture(Scene):
         left = T(f"{self.PART}  ·  {self.CHAPTER}", size=18, color=MUTED)
         right = T(section, size=18, color=ACCENT, weight=MEDIUM)
         left.to_corner(UL, buff=0.25)
+        room = 14.2 - 0.5 - left.width - 0.6
+        if right.width > room:
+            right.scale_to_fit_width(room)
         right.to_corner(UR, buff=0.25)
         line = Line(LEFT * 7.1, RIGHT * 7.1, stroke_width=1, color="#2A2F3A").shift(UP * 3.55)
         new = VGroup(left, right, line)
@@ -326,7 +329,7 @@ class Lecture(Scene):
         for i, a in enumerate(answer):
             num = T(f"{i + 1}", size=22, color=BG, weight=BOLD)
             dot = VGroup(Circle(radius=0.2, fill_color=GREEN, fill_opacity=1, stroke_width=0), num)
-            p = para(a, width_chars=86, size=answer_size)
+            p = para(a, width_chars=82, size=answer_size)
             dot.next_to(p[0], LEFT, buff=0.25)
             steps.add(VGroup(dot, p))
         steps.arrange(DOWN, aligned_edge=LEFT, buff=0.25)
@@ -336,8 +339,10 @@ class Lecture(Scene):
         if body.height > room:
             body.scale_to_fit_height(room)
             body.next_to(top, DOWN, buff=0.4).align_to(top, LEFT)
-        if body.width > 13.4:
-            body.scale_to_fit_width(13.4).next_to(top, DOWN, buff=0.4)
+        max_w = 6.9 - top.get_left()[0]
+        if body.width > max_w:
+            body.scale_to_fit_width(max_w)
+            body.next_to(top, DOWN, buff=0.4).align_to(top, LEFT)
         self.play(FadeIn(a_head), run_time=0.4)
         narr = narration or answer
         for i, s in enumerate(steps):
@@ -358,9 +363,11 @@ class Lecture(Scene):
             self.hdr = None
 
     def stage_title(self, text, color=INK, size=36):
-        t = T(text, size=size, color=color, weight=BOLD).to_edge(UP, buff=0.7)
-        if t.width > 12.5:
-            t.scale_to_fit_width(12.5)
+        t = T(text, size=size, color=color, weight=BOLD)
+        if t.width > 9.8:
+            t.scale_to_fit_width(9.8)
+        # left-aligned so it never runs into the source tag at the top right
+        t.to_edge(UP, buff=0.7).to_edge(LEFT, buff=0.6)
         return t
 
 
@@ -373,7 +380,14 @@ def table(rows, col_widths, header_color=ACCENT, size=20, row_h=None, line_color
         rc = []
         for c, cell in enumerate(row):
             chars = max(6, int(col_widths[c] * 10.5 * 20 / size))
-            p = para(cell, width_chars=chars, size=size, color=header_color if r == 0 else INK)
+            col = header_color if r == 0 else INK
+            p = para(cell, width_chars=chars, size=size, color=col)
+            # shrink the wrap width until the cell really fits inside its column
+            while p.width > col_widths[c] - 0.3 and chars > 6:
+                chars -= 2
+                p = para(cell, width_chars=chars, size=size, color=col)
+            if p.width > col_widths[c] - 0.3:
+                p.scale_to_fit_width(col_widths[c] - 0.3)
             rc.append(p)
         cells.append(rc)
     heights = [max(p.height for p in rc) + 0.3 for rc in cells]

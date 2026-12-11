@@ -1,0 +1,19 @@
+# module  scene   (playing order)
+ch01_a.py S00_Intro
+ch01_a.py S01_OffshoreWind
+ch01_a.py S02_Foundations
+ch01_a.py S03_Caisson
+ch01_a.py S04_EffectiveStress
+ch01_a.py S05_WhyCaissons
+ch01_b.py S06_TheProblem
+ch01_b.py S07_OxCaisson
+ch01_b.py S08_LimitStates
+ch01_b.py S09_Hyperbola
+ch01_b.py S10_ContinuumPrimer
+ch01_c.py S11_MacroElement
+ch01_c.py S12_Winkler
+ch01_c.py S13_FiniteElements
+ch01_c.py S14_Family
+ch01_c.py S15_Limitations
+ch01_c.py S16_OutlineNotation
+ch01_c.py S17_Summary
