@@ -15,9 +15,10 @@ class C2S00_Opening(LectureScene):
         t1 = Text("Chapter 2", font_size=34, color=ACCENT)
         t2 = Text("Review of Literature", font_size=54, weight=BOLD)
         grp = VGroup(t1, t2).arrange(DOWN, buff=0.3).shift(UP * 1.2)
-        self.say("Welcome to Chapter Two of the thesis: the review of literature. This is the longest "
-                 "and broadest chapter, and it is where we build almost all the tools that the rest of "
-                 "the thesis uses.")
+        self.say("Welcome to Chapter Two! Here's a question to chew on. Suppose tomorrow you had to design a bridge "
+                 "pier that must survive an earthquake nobody has seen yet. Where would you even start? By the end of "
+                 "this chapter, you'll know. This is the review of literature, the longest and broadest chapter, and "
+                 "it's where we build almost every tool the rest of the thesis uses.")
         self.play(FadeIn(t1, shift=DOWN * 0.3), Write(t2))
         self.sync()
         q = Text("“The only true wisdom is in knowing you know nothing.”", font_size=30, slant=ITALIC)
@@ -132,9 +133,10 @@ class C2S01_SevenAttributes(LectureScene):
     def construct(self):
         self.section_title("2.1", "Earthquake-resistant design",
                            "the seven attributes of an ideal earthquake-resistant structure (Figure 2.1)")
-        self.say("Section two point one. Before we look at design methods, the thesis asks what an ideal "
-                 "earthquake-resistant structure should have. Its answer, in Figure two point one, is a list "
-                 "of at least seven attributes.")
+        self.say("Section two point one. Imagine you could order the perfect earthquake-proof structure from a "
+                 "catalogue. What would the spec sheet say? Strong? Sure. But strong alone isn't enough, and by the "
+                 "end of this section you'll see why. The thesis's answer, in Figure two point one, is a list of at "
+                 "least seven attributes.")
         self.sync()
         self.clear_all()
 
@@ -323,7 +325,12 @@ class C2S01_SevenAttributes(LectureScene):
                  "the story of adding them, one by one.")
         self.play(LaggedStart(*[FadeIn(s) for s in sumt], lag_ratio=0.5), run_time=3)
         self.sync()
-        self.clear_all()
+        self.recap(["Configuration, stiffness, strength, deformability",
+                    "Ductility, collapse mechanism, energy dissipation",
+                    "Strength alone is not enough: the structure must deform and dissipate",
+                    "Good configuration plus the quantifiable attributes gives an ideal design"],
+                   "Quick recap. Seven attributes make an ideal earthquake-resistant structure. Strength alone isn't "
+                   "enough: it has to deform, stay ductile, collapse in the mechanism we choose, and soak up energy.")
 
 
 # =============================================================================
@@ -331,8 +338,10 @@ class C2S02_Evolution(LectureScene):
     def construct(self):
         self.section_title("2.1", "How design approaches evolved",
                            "stiffness → force → capacity → displacement → energy")
-        self.say("How did design approaches evolve? Each new approach was a response to failures of the "
-                 "previous one, and each added one more of the seven attributes into the calculation.")
+        self.say("Engineers didn't get earthquake design right the first time. Not even close. Almost every big "
+                 "earthquake exposed a blind spot, and the next design approach was the fix. So let's time travel. "
+                 "Each new approach answered the failures of the previous one, and each added one more of our seven "
+                 "attributes into the calculation.")
         self.sync()
         self.clear_all()
 
@@ -528,7 +537,13 @@ class C2S02_Evolution(LectureScene):
                  "shaking. Stiffness, then strength, then hierarchy, then deformability, and now energy.")
         self.play(FadeIn(conc))
         self.sync()
-        self.clear_all()
+        self.recap(["Stiffness-based, then force-based design",
+                    "Capacity design: choose where the damage goes",
+                    "Displacement-based: design for how far it moves",
+                    "Energy-based: the emerging frontier",
+                    "Each step added one more attribute"],
+                   "Quick recap. From stiffness, to force, to capacity design, where we choose where the damage goes, "
+                   "to displacement, and now energy. Every step added one more attribute.")
 
 
 # =============================================================================
@@ -536,8 +551,9 @@ class C2S03_PerformanceBased(LectureScene):
     def construct(self):
         self.section_title("2.1", "Performance-based design",
                            "the philosophy evolved too")
-        self.say("Design approaches evolved, and so did the philosophy. The damage-permitted-no-collapse "
-                 "philosophy was taken forward by two simple questions.")
+        self.say("Design approaches evolved, and so did the philosophy behind them. We already accept that a bridge "
+                 "may be damaged in a big earthquake, as long as it doesn't collapse. But that raises two very "
+                 "awkward questions.")
         self.sync()
         self.clear_all()
         q1 = Text("If damage is permitted, what is the acceptable level of it?", font_size=32, color=ACCENT)
@@ -720,4 +736,10 @@ class C2S03_PerformanceBased(LectureScene):
         self.play(GrowArrow(a1), FadeIn(p1))
         self.play(GrowArrow(a2), FadeIn(p2))
         self.sync()
-        self.clear_all()
+        self.recap(["Performance-based design asks: how much damage is acceptable?",
+                    "Performance definition, level and objective",
+                    "Probabilistic version = risk-based design: this thesis",
+                    "Standards use the simpler deterministic version"],
+                   "Quick recap. Performance-based design asks how much damage is acceptable, and for which bridge. "
+                   "Its probabilistic form is risk-based design, the path of this thesis, while Standards take the "
+                   "simpler deterministic path. Next up: what real earthquakes did to real bridges.")

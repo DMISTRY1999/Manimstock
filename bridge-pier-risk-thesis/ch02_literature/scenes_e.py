@@ -69,7 +69,7 @@ class C2S14_StaticDynamicAnalysis(LectureScene):
                  "damaged, and in what order? Are there sudden jumps in strength or stiffness that would concentrate "
                  "damage in one place?")
         tags = VGroup(Text("deformation capacity", font_size=20, color=ACCENT), Text("damage sequence", font_size=20, color=ACCENT),
-                      Text("irregularities in strength, stiffness", font_size=20, color=ACCENT)).arrange(RIGHT, buff=0.6).to_edge(DOWN, buff=0.4).shift(RIGHT * 1.2)
+                      Text("irregularities in strength, stiffness", font_size=20, color=ACCENT)).arrange(RIGHT, buff=0.45).to_edge(DOWN, buff=0.4).shift(RIGHT * 0.7)
         self.play(LaggedStart(*[FadeIn(t) for t in tags], lag_ratio=0.5))
         self.sync()
         self.clear_all()

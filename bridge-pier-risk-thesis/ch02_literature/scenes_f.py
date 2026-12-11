@@ -305,9 +305,12 @@ class C2S16_DamageEvaluation(LectureScene):
             v = Text(val, font_size=22, color=color)
             r = VGroup(Text(name, font_size=22, color=color, weight=BOLD), f, v).arrange(RIGHT, buff=0.3)
             rows_.add(r)
-            rows_.arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to([3.2, 0.5, 0])
+            rows_.arrange(DOWN, aligned_edge=LEFT, buff=0.28)
             if rows_.width > 6.6:
-                rows_.scale_to_fit_width(6.6).move_to([3.2, 0.5, 0])
+                rows_.scale_to_fit_width(6.6)
+            if rows_.height > 3.9:
+                rows_.scale_to_fit_height(3.9)
+            rows_.move_to([3.2, 0.35, 0])
             self.say(text)
             self.play(FadeIn(r, shift=LEFT * 0.2))
             self.sync()
@@ -571,7 +574,7 @@ class C2S17_RiskEvaluation(LectureScene):
             MathTex(r"P(\text{not exceeded in one year})=1-\frac{1}{T_R}", font_size=36),
             MathTex(r"P(\text{not exceeded in } T_D \text{ years})=\left(1-\frac{1}{T_R}\right)^{T_D}", font_size=36),
             MathTex(r"p=1-\left(1-\frac{1}{T_R}\right)^{T_D}", font_size=46, color=ACCENT),
-        ).arrange(DOWN, buff=0.34).move_to(UP * 0.35)
+        ).arrange(DOWN, buff=0.34).move_to(UP * 0.15)
         says = ["Let's build equation two point ten ourselves. It's only three steps. An earthquake with a return "
                 "period T R has a chance of one over T R of being exceeded in any one year.",
                 "So the chance it is not exceeded in one year is one minus one over T R.",
@@ -692,7 +695,7 @@ class C2S17_RiskEvaluation(LectureScene):
         surv = 1 - _norm.cdf(np.log(ys / med) / s)
         sx = [IM_EVAL + 0.25 * v for v in surv]
         ccdf = curve(ax, sx, ys, PURPLE_C, 3)
-        res = MathTex(r"P(EDP>200\,|\,IM=0.7g)", r"=", f"{pc:.0%}".replace("%", r"\%"), font_size=28).move_to([3.7, 1.3, 0])
+        res = MathTex(r"P(EDP>200\,|\,IM=0.7g)", r"=", f"{pc:.0%}".replace("%", r"\%"), font_size=27).move_to([3.4, 1.3, 0])
         res[2].set_color(ACCENT)
         regf = MathTex(r"\ln EDP = a + b\ln IM", font_size=30).next_to(res, DOWN, buff=0.4)
         sig = Text(f"spread around the line: beta = {s:.2f}", font_size=20, color=MUTED).next_to(regf, DOWN, buff=0.25)
@@ -731,7 +734,7 @@ class C2S17_RiskEvaluation(LectureScene):
         ys = np.linspace(20, 495, 120)
         surv = 1 - _norm.cdf(np.log(ys / med_s) / s_s)
         ccdf = curve(ax, [IM_EVAL + 0.25 * v for v in surv], ys, PURPLE_C, 3)
-        res = MathTex(r"P(EDP>200\,|\,IM=0.7g)", r"=", f"{p_s:.0%}".replace("%", r"\%"), font_size=28).move_to([3.7, 1.3, 0])
+        res = MathTex(r"P(EDP>200\,|\,IM=0.7g)", r"=", f"{p_s:.0%}".replace("%", r"\%"), font_size=27).move_to([3.4, 1.3, 0])
         res[2].set_color(ACCENT)
         st = VGroup(Text(f"median {med_s:.0f} mm, beta {s_s:.2f}", font_size=20, color=MUTED),
                     Text(f"{n_s} of {len(e_s)} records exceed 200 mm", font_size=20, color=MUTED)).arrange(DOWN, aligned_edge=LEFT, buff=0.1).next_to(res, DOWN, buff=0.35)

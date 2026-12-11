@@ -20,8 +20,9 @@ class C2S04_LessonsTop(LectureScene):
     def construct(self):
         self.section_title("2.2", "Lessons learnt from past earthquakes",
                            "superstructure, bearing, substructure, foundation, soil")
-        self.say("Section two point two. Every rule in a bridge design Standard has a story behind it, and "
-                 "usually that story is a bridge that failed. This section reviews the key failures of bridges "
+        self.say("Section two point two, and fair warning: this one has some dramatic footage, at least in our "
+                 "drawings. Every rule in a bridge design Standard has a story behind it, and usually that story is "
+                 "a bridge that failed. This section reviews the key failures of bridges "
                  "and bridge components in past earthquakes, limited to the kind of bridge this thesis studies. "
                  "These lessons became the basic design and detailing checks that were added, one by one, to "
                  "bridge Standards worldwide, whatever design method is used.")
@@ -257,7 +258,14 @@ class C2S04_LessonsTop(LectureScene):
                  "bearing stays put.")
         self.play(Create(anch), FadeIn(ok))
         self.sync()
-        self.clear_all()
+        self.recap(["Superstructure: meant to stay elastic",
+                    "Enough seat width, so the deck can't unseat",
+                    "Lateral restrainers (shear keys) stop sideways falls",
+                    "Pounding: shock transmission units lock spans when it shakes",
+                    "Bearings anchored to deck and pier cap"],
+                   "Quick recap. The deck should stay elastic. Give it enough seat so it can't fall off, and lateral "
+                   "restrainers so it can't slide off sideways. Shock transmission units lock the spans together "
+                   "only when it shakes, so they don't pound. And anchor the bearings, so the force has a path.")
 
 
 # =============================================================================
@@ -266,8 +274,9 @@ class C2S05_LessonsBottom(LectureScene):
 
     def construct(self):
         self.section_title("2.2.3", "Substructure", "the component meant to take the damage")
-        self.say("Section two point two point three, the substructure. Of all the components, the substructure is "
-                 "the one designed to take most of the damage in strong shaking. But the mode and the severity of "
+        self.say("Section two point two point three, the substructure, and this is the star of the whole thesis: "
+                 "the pier. Here's the twist. Of all the components, the substructure is the one we deliberately "
+                 "design to take most of the damage in strong shaking. But the mode and the severity of "
                  "that damage must be anticipated in the design. The preferred mode is a flexural hinge at the base "
                  "of the pier when the deck sits on bearings, and at both the base and the top when the deck is "
                  "built integrally with the pier.")
@@ -562,7 +571,15 @@ class C2S05_LessonsBottom(LectureScene):
         self.play(piers[1].animate.shift(DOWN * 0.7).rotate(0.15), decks[1].animate.shift(DOWN * 0.6).rotate(-0.3),
                   decks[2].animate.shift(DOWN * 0.6).rotate(0.3), run_time=2)
         self.sync()
-        self.clear_all()
+        self.recap(["Piers should take damage as a flexural hinge, never shear",
+                    "Curtail bars properly, develop them into the footing",
+                    "Enough ties along the height, extra ties in the hinge",
+                    "Foundations stay undamaged; piles need pier-style detailing",
+                    "Soil: liquefaction (outside this thesis: hard rock)"],
+                   "Quick recap. The pier should take the damage as a ductile bending hinge, never a brittle shear "
+                   "failure, and good detailing makes that happen: bars curtailed and developed properly, and enough "
+                   "ties, especially in the hinge. Foundations must stay undamaged. And soil failures are real, but "
+                   "this thesis sits on hard rock.")
 
 
 # =============================================================================
@@ -571,8 +588,9 @@ class C2S06_Standards(LectureScene):
 
     def construct(self):
         self.section_title("2.3", "Bridge design Standards", "six countries, one question: how safe is safe enough?")
-        self.say("Section two point three. Now we look at how the bridge design Standards of six countries, or "
-                 "regions, put all these ideas into practice, and where they agree and differ.")
+        self.say("Section two point three. Six countries, six rule books, one question: how safe is safe enough? "
+                 "Spoiler: they don't all agree, and the way they disagree is exactly why this thesis exists. Let's "
+                 "see how the bridge design Standards put all these ideas into practice.")
         self.sync()
         self.clear_all()
 
