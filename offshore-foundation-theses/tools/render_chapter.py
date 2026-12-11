@@ -2,7 +2,7 @@
 """Render one chapter's scenes, join them into one MP4, and export the narration script.
 
 Usage (from the offshore-foundation-theses folder):
-    python tools/render_chapter.py part1/ch01 --quality high --out /path/to/videos --jobs 3
+    python tools/render_chapter.py part1/ch01 --quality 4k --out /path/to/videos --jobs 3
 
 The chapter folder must contain a SCENES file listing "module.py SceneName" lines in playing order.
 Each scene renders in its own media folder (so parallel renders do not collide), the captions are
@@ -20,7 +20,8 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 QUAL = {"low": ["-ql"], "medium": ["-qm"],
-        "high": ["--resolution", "1920,1080", "--frame_rate", "30"]}
+        "high": ["--resolution", "1920,1080", "--frame_rate", "30"],
+        "4k": ["--resolution", "3840,2160", "--frame_rate", "30"]}
 
 
 def render(args, chap, work, module, scene):
