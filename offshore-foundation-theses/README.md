@@ -34,6 +34,7 @@ Each screen carries a small label saying whose statement it is:
 | Part I, Ch 8: Convex, consistent envelope formulas | scenes written and tested; render queued | [`notes/PartI_Ch08.md`](notes/PartI_Ch08.md) | [`part1/ch08`](part1/ch08) |
 | Part I, Ch 9: Clay yield surfaces and oxCaisson-LEPP | scenes written, tests running; render queued | [`notes/PartI_Ch09.md`](notes/PartI_Ch09.md) | [`part1/ch09`](part1/ch09) |
 | Part I, Ch 10: Case study, sizing a caisson by optimisation | scenes written, tests running; render queued | [`notes/PartI_Ch10.md`](notes/PartI_Ch10.md) | [`part1/ch10`](part1/ch10) |
+| Pause note, 11 Dec 2026 (status, themes, restart steps) | paused until planning | [`PAUSE_NOTE_2026-12-11.md`](PAUSE_NOTE_2026-12-11.md) | |
 | everything else | in progress, chapter by chapter | | |
 
 Finished videos are stored in [`videos/`](videos/README.md) as ordinary MP4 files of about 30 minutes
