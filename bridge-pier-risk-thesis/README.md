@@ -9,7 +9,7 @@ Single-Column RC Bridge Piers involving Tri-directional Nonlinear Analysis".
 | 1 | Introduction | `ch01_introduction/` | re-scripted as a lecture; 1080p render with Voice B under way ([notes](notes/Ch01.md)) |
 | 2 | Review of literature | `ch02_literature/` | all 19 scenes written and checked; narrated 1080p render with Voice B next ([notes](notes/Ch02.md)) |
 | 3 | Identification and quantification of structural damage | `ch03_damage/` | all 14 scenes written and checked; narrated 1080p render with Voice B next ([notes](notes/Ch03.md)) |
-| 4 | Evaluation of risk | `ch04_risk/` | all 14 scenes written and checked; narrated 1080p render with Voice B next |
+| 4 | Evaluation of risk | `ch04_risk/` | all 14 scenes written and checked; narrated 1080p render with Voice B next ([notes](notes/Ch04.md)) |
 | 5 | Category-wise uniform risk-based design | `ch05_design/` | all 16 scenes written; narrated 1080p render with Voice B next |
 | 6 | Summary and concluding remarks | `ch06_summary/` | all 12 scenes written and checked; narrated 1080p render with Voice B next |
 
