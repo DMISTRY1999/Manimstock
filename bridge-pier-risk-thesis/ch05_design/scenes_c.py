@@ -39,7 +39,7 @@ def mini_plane(w=2.2, h=1.5, size=13):
                      xticks=[(1, "1"), (4, "4")], yticks=[(0.2, "0.2"), (1.2, "1.2")], tick_size=12)
 
 
-def flow_box(text, color, w=5.6, h=0.55, size=20):
+def flow_box(text, color, w=5.6, h=0.6, size=22):
     b = RoundedRectangle(width=w, height=h, corner_radius=0.1, stroke_color=color, fill_color=color, fill_opacity=0.12)
     t = Text(text, font_size=size, color=INK)
     if t.width > w - 0.3:
@@ -93,14 +93,14 @@ class C5S11_SteepestDescent(LectureScene):
         e56 = MathTex(r"\hat{d}=\frac{-\nabla R^{emp}_{co,pier}}{\lVert\nabla R^{emp}_{co,pier}\rVert}"
                       r"=\frac{\left(-\dfrac{\partial R^{emp}}{\partial\rho_L^N},\;-\dfrac{\partial R^{emp}}{\partial\rho_T^N}\right)}"
                       r"{\sqrt{\left(\dfrac{\partial R^{emp}}{\partial\rho_L^N}\right)^2+\left(\dfrac{\partial R^{emp}}{\partial\rho_T^N}\right)^2}}",
-                      font_size=34).next_to(hd, DOWN, buff=0.35)
+                      font_size=40).next_to(hd, DOWN, buff=0.35)
         self.say("Equation five point six. Take the negative gradient, the downhill direction, and divide it by its own "
                  "length. What's left is an arrow of length one: pure direction, no size. A compass needle, not a ruler.")
         self.play(Write(e56))
         self.sync()
-        self.play(e56.animate.scale(0.7).to_edge(LEFT, buff=0.4).shift(DOWN * 0.1))
-        ax, labs = design_plane(6.2, 4.0, 16)
-        VGroup(ax, labs).to_edge(RIGHT, buff=0.6).shift(DOWN * 0.7)
+        self.play(e56.animate.scale_to_fit_width(5.6).to_edge(LEFT, buff=0.4).shift(DOWN * 0.2))
+        ax, labs = design_plane(5.8, 4.0, 16)
+        VGroup(ax, labs).to_edge(RIGHT, buff=0.5).shift(DOWN * 0.7)
         rm = risk_map(ax, "VI", 0.05, 30, 25, opacity=0.8)
         ceil = level_curve(ax, "VI", 0.05, RCO_MA["Normal"], color=ACCENT, width=4)
         floor = level_curve(ax, "VI", 0.05, RCO_T["Normal"], color=GREEN_C, width=4)
@@ -174,7 +174,7 @@ class C5S11_SteepestDescent(LectureScene):
         # --- the result of the one-shot revision
         hd = self.headline("One revision, straight into the band")
         self.play(FadeIn(hd))
-        th = Rectangle(width=0.6, height=4.4, stroke_color=INK).shift(LEFT * 3.2 + DOWN * 0.4)
+        th = Rectangle(width=0.6, height=4.4, stroke_color=INK).shift(LEFT * 4.6 + DOWN * 0.4)
 
         def ypos(r):
             return th.get_bottom()[1] + 4.4 * r / 1.2
@@ -191,7 +191,7 @@ class C5S11_SteepestDescent(LectureScene):
                        Text("analysis (Tri-NRHA): 1.06 % → 0.40 %", font_size=26, color=GREEN_C, weight=BOLD),
                        Text(f"the formula alone predicts {r_new:.2f} %, also inside", font_size=22, color=MUTED),
                        Text("compare: guessing took two laps (Scene 7)", font_size=22, color=MUTED)
-                       ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).shift(RIGHT * 2.2)
+                       ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.6).shift(DOWN * 0.2)
         self.say(f"And the result? The thesis re-runs the full analysis on the revised pier, and the risk drops from one "
                  f"point zero six to zero point four zero percent. Inside the band, on the very first revision. The fitted "
                  f"formula on its own would have guessed {r_new:.2f}: a bit higher, but also inside. Remember, by "
@@ -245,19 +245,19 @@ class C5S11_SteepestDescent(LectureScene):
         # --- Figure 5.6: the updated flowchart
         hd = self.headline("Figure 5.6: the procedure with the compass built in")
         self.play(FadeIn(hd))
-        chain = VGroup(flow_box("#1  zone and hazard curve", PURPLE_C),
-                       flow_box("#2  category: Rco,MA and Rco,T", ACCENT),
-                       flow_box("#3  pick P from the charts, design, apply ρ minimums", BLUE_C),
-                       flow_box("#4 to #7  records, Uni-NSA, Tri-NRHA, fragility, Rco,pier", GREEN_C),
-                       flow_box("#8  Rco,T ≤ Rco,pier ≤ Rco,MA ?", ORANGE_C)
-                       ).arrange(DOWN, buff=0.22).shift(LEFT * 2.3 + DOWN * 0.3)
+        chain = VGroup(flow_box("#1  zone and hazard curve", PURPLE_C, w=7.2),
+                       flow_box("#2  category: Rco,MA and Rco,T", ACCENT, w=7.2),
+                       flow_box("#3  pick P from the charts, design, apply ρ minimums", BLUE_C, w=7.2),
+                       flow_box("#4 to #7  records, Uni-NSA, Tri-NRHA, fragility, Rco,pier", GREEN_C, w=7.2),
+                       flow_box("#8  Rco,T ≤ Rco,pier ≤ Rco,MA ?", ORANGE_C, w=7.2)
+                       ).arrange(DOWN, buff=0.3).shift(LEFT * 2.4 + DOWN * 0.3)
         ch_arr = VGroup(*[Arrow(chain[k].get_bottom(), chain[k + 1].get_top(), buff=0.02, stroke_width=2,
                                 max_tip_length_to_length_ratio=0.5, color=MUTED) for k in range(4)])
-        stop = flow_box("YES: STOP", GREEN_C, w=2.4).next_to(chain[4], RIGHT, buff=0.9).shift(DOWN * 0.0)
-        rev = flow_box("NO: #8(a) to (c), revise", ORANGE_C, w=3.6).next_to(chain[3], RIGHT, buff=0.9)
+        stop = flow_box("YES: STOP", GREEN_C, w=2.6).next_to(chain[4], RIGHT, buff=0.8)
+        rev = flow_box("NO: #8(a) to (c), revise", ORANGE_C, w=3.8).next_to(chain[3], RIGHT, buff=0.8).shift(UP * 0.45)
         a_stop = Arrow(chain[4].get_right(), stop.get_left(), buff=0.05, stroke_width=3, color=GREEN_C)
-        a_rev = Arrow(chain[4].get_right() + UP * 0.1, rev.get_bottom(), buff=0.05, stroke_width=3, color=ORANGE_C)
-        loop = CurvedArrow(rev.get_top(), chain[3].get_top() + RIGHT * 2.0, angle=1.2, color=ORANGE_C, stroke_width=3)
+        a_rev = Arrow(chain[4].get_right() + UP * 0.15, rev.get_bottom(), buff=0.05, stroke_width=3, color=ORANGE_C)
+        loop = Arrow(rev.get_left(), chain[3].get_right() + UP * 0.1, buff=0.05, color=ORANGE_C, stroke_width=3)  # back to #4
         self.say("Put it all together and you get Figure five point six. Zone and hazard. Category and its band. Step "
                  "three now starts with a design chart, so your first guess is already a good one. Then the analyses, "
                  "and the check.")
@@ -268,7 +268,7 @@ class C5S11_SteepestDescent(LectureScene):
                  "risk-based design that a real office could actually afford to run. And the thesis says it works "
                  "for any performance level, not just collapse.")
         self.play(GrowArrow(a_stop), FadeIn(stop), GrowArrow(a_rev), FadeIn(rev))
-        self.play(Create(loop))
+        self.play(GrowArrow(loop))
         self.sync()
         self.clear_all()
 
@@ -280,7 +280,7 @@ class C5S12_Prescriptive(LectureScene):
         self.clear_all()
         self.set_corner("5.2.2  Prescriptive strategy")
 
-        hd = self.headline("The compass needs a starting point. What if the start were already good?")
+        hd = self.headline("What if the very first guess were already good?")
         self.play(FadeIn(hd))
         txt = VGroup(Text("the analytical strategy cuts the laps", font_size=28),
                      Text("but a wild first guess still lands anywhere", font_size=28),
@@ -305,12 +305,12 @@ class C5S12_Prescriptive(LectureScene):
             ttl = Text(f"P = {p}", font_size=22, color=ACCENT).next_to(ax, UP, buff=0.12)
             panels.add(VGroup(bm, ax, labs, lc, ttl))
         panels.arrange_in_grid(2, 2, buff=(0.9, 0.5))
-        panels.scale_to_fit_height(5.6).move_to(DOWN * 0.35)
+        panels.scale_to_fit_height(5.3).move_to(DOWN * 0.2)
         key = VGroup(*[VGroup(Square(0.25, fill_color=c, fill_opacity=o, stroke_width=0), Text(t, font_size=18, color=MUTED)
                               ).arrange(RIGHT, buff=0.12)
                        for c, o, t in ((RED_C, 0.4, "above the ceiling"), (GREEN_C, 0.85, "in the band"),
                                        (BLUE_C, 0.5, "below the floor (safe, maybe wasteful)"))]
-                     ).arrange(RIGHT, buff=0.5).to_edge(DOWN, buff=0.35)
+                     ).arrange(RIGHT, buff=0.5).to_edge(DOWN, buff=0.5).shift(RIGHT * 0.6)
         self.say("Here's Figure five point five. Four charts, one per axial stress ratio, for a Normal bridge in zone "
                  "six. Across, vertical steel from one to four percent. Up, ties from zero point two to one point two. "
                  "Green is the sweet spot, inside the band. Blue is below the floor: perfectly safe, just more than you "
@@ -340,15 +340,15 @@ class C5S12_Prescriptive(LectureScene):
         self.play(FadeIn(hd))
         cols = L_GRID
         grid = VGroup()
-        head = VGroup(Text("ρL →", font_size=17, color=MUTED), *[Text(f"{L:.1f}", font_size=17, color=MUTED) for L in cols])
+        head = VGroup(Text("ρL →", font_size=19, color=MUTED), *[Text(f"{L:.1f}", font_size=19, color=MUTED) for L in cols])
         grid.add(head)
         for p in P_LEVELS:
             row = TMIN[("Normal", "VI")][p]
-            grid.add(VGroup(Text(f"P {p}", font_size=17, color=ACCENT),
-                            *[Text("-" if v is None else f"{v:.2f}", font_size=17, color=INK if v is not None else MUTED) for v in row]))
+            grid.add(VGroup(Text(f"P {p}", font_size=19, color=ACCENT),
+                            *[Text("-" if v is None else f"{v:.2f}", font_size=19, color=INK if v is not None else MUTED) for v in row]))
         for i, r in enumerate(grid):
             for j, c in enumerate(r):
-                c.move_to([-6.1 + 0.76 * j, 1.5 - 0.62 * i, 0])
+                c.move_to([-6.25 + 0.78 * j, 1.5 - 0.66 * i, 0])
         self.say("To go with each chart, a table. For each axial ratio and each amount of vertical steel, the least ties "
                  "you must provide. Read across the zero point zero five row: the more vertical steel, the fewer ties "
                  "you need. Bars and ties share the work.")
@@ -520,9 +520,9 @@ class C5S13_Recommendations(LectureScene):
         sc = VGroup(*[VGroup(Square(0.3, fill_color=tmin_color(v), fill_opacity=1, stroke_width=0),
                              Text(t, font_size=18, color=MUTED)).arrange(RIGHT, buff=0.15)
                       for v, t in ((0.2, "0.2 % (the floor)"), (0.7, "0.7 %"), (1.2, "1.2 %"), (None, "'-'  over 1.2 %"))]
-                    ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).move_to([3.6, 1.2, 0])
+                    ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).move_to([2.4, 1.2, 0])
         exp = para("each zone block: 4 rows (P = 0.02, 0.05, 0.10, 0.15) × 16 columns (ρL = 1.0 to 4.0 %)",
-                   size=20, color=MUTED, width=5.4).next_to(sc, DOWN, buff=0.5).align_to(sc, LEFT)
+                   size=20, color=MUTED, width=4.4).next_to(sc, DOWN, buff=0.5).align_to(sc, LEFT)
         self.say("And here are the fifteen tables, squeezed into colour. Each block is one zone: four rows for the axial "
                  "ratios, sixteen columns for vertical steel. Pale means the bare minimum ties, zero point two percent. "
                  "Deep blue means lots. Grey is a dash: more than one point two, not allowed as a start.")
@@ -701,7 +701,7 @@ class C5S14_IRCCheck(LectureScene):
         rows = VGroup()
         for k, (z, t, col) in enumerate(tr):
             rows.add(VGroup(Text(f"({k + 1}) {z}", font_size=24, color=col, weight=BOLD),
-                            para(t, size=22, width=8.4)).arrange(RIGHT, buff=0.4, aligned_edge=UP))
+                            para(t, size=22, width=9.2)).arrange(RIGHT, buff=0.4, aligned_edge=UP))
         rows.arrange(DOWN, aligned_edge=LEFT, buff=0.45).shift(DOWN * 0.2)
         says = ["Trend one. In the calm zones, two and three, IRC overestimates the ties for every category. The only "
                 "exception is Critical bridges with the minimum one percent vertical steel.",
@@ -804,7 +804,7 @@ class C5S15_Conclusions(LectureScene):
             cells.add(VGroup(Text(c, font_size=24, color=CAT_COL[c]),
                              *[Text(rec[c][z], font_size=19 if "no" in rec[c][z] else 22,
                                     color=RED_C if "no" in rec[c][z] else INK) for z in ZONES]))
-        xs = [-5.4, -3.2, -1.2, 0.8, 2.8, 5.0]
+        xs = [-5.6, -3.6, -1.8, 0.0, 1.9, 4.5]
         for i, r in enumerate(cells):
             for j, t in enumerate(r):
                 t.move_to([xs[j], 1.5 - 1.0 * i, 0])

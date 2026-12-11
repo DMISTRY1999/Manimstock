@@ -10,7 +10,7 @@ Single-Column RC Bridge Piers involving Tri-directional Nonlinear Analysis".
 | 2 | Review of literature | `ch02_literature/` | all 19 scenes written and checked; narrated 4K render after the voice is final |
 | 3 | Identification and quantification of structural damage | `ch03_damage/` | all 14 scenes written and checked; narrated 4K render after the voice is final |
 | 4 | Evaluation of risk | `ch04_risk/` | all 14 scenes written and checked; narrated 4K render after the voice is final |
-| 5 | Category-wise uniform risk-based design | `ch05_design/` | planned |
+| 5 | Category-wise uniform risk-based design | `ch05_design/` | all 16 scenes written; narrated 4K render after the voice is final |
 | 6 | Summary and concluding remarks | `ch06_summary/` | planned |
 
 Each chapter folder holds its Manim scenes, a README with a scene-by-scene table, and (after
@@ -29,6 +29,8 @@ bridge-pier-risk-thesis/
     voice_settings.json  voice name, speed, pitch and pause lengths
     structures.py        ground motions, spectra, tables, bridge sketches, lognormal helpers
     materials.py         steel and concrete laws, fibre moment-curvature, bilinear SDOF
+    risk.py              Chapter 4: hazard function, spectra, scaling, lognormal fragility, risk integral
+    design.py            Chapter 5: bands, the 15 piers, Eq 5.2 and its gradient, Tables 5.7 to 5.22, IRC Eq 5.8
   chNN_<name>/
     scenes_a.py ...      the chapter's scenes, in thesis order
     README.md            what each scene covers, and the exact build command
