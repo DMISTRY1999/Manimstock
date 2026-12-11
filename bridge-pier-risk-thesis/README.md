@@ -1,5 +1,7 @@
 # Uniform risk-based earthquake-resistant design of single-column RC bridge piers
 
+> **Paused 11 Dec 2026.** Chapters 1–4 videos and all notes are done; Chapters 5–6 videos are not rendered yet. See [PAUSE_NOTE_2026-12-11.md](PAUSE_NOTE_2026-12-11.md) for the full status and restart steps.
+
 Manim lecture series, one long narrated video per chapter, built from the PhD thesis of
 Trishit Chandra (IIT Madras, 2025): "Uniform Risk-Based Earthquake-Resistant Design of
 Single-Column RC Bridge Piers involving Tri-directional Nonlinear Analysis".
