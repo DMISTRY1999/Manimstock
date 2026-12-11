@@ -31,6 +31,14 @@ class S06_TheProblem(C1Base):
                    'the wrong design?',
                    'The answer is the whole reason this thesis exists.'])
         self.section("Section 6", "The problem the thesis tackles", "fast or accurate: why wind farms need both")
+        self.objectives([
+            "Explain the trade-off between fast design methods and accurate ones.",
+            "Estimate how long a design search takes with each kind of method.",
+            "Explain what the lost opportunity cost of a rough shortlist is.",
+        ])
+        self.definition("Design space",
+                        "All the candidate designs you might choose from. For a caisson, that is every combination "
+                        "of diameter and skirt length, at every turbine location.")
         self.tag("thesis")
         ax = Axes(x_range=[0, 10, 10], y_range=[0, 10, 10], x_length=6.2, y_length=4.6,
                   axis_config={"color": MUTED, "include_ticks": False}).move_to([-2.6, 0.1, 0])
@@ -193,6 +201,18 @@ class S06_TheProblem(C1Base):
                  "doesn't claim to answer it. So whenever you read that oxCaisson matches 3DFE within a few "
                  "percent, remember what's being compared.")
         self.clear_stage()
+        self.board("Worked example: a smaller wind farm", given=[r"50\ \text{locations},\ \ 400\ (D, L)\ \text{pairs each}"],
+                   find=r"\text{search time with 3DFE and with a 1-second method}", steps=[
+            (r"50 \times 400 = 20\,000\ \text{analyses}", "That's 20,000 analyses in total."),
+            (r"\text{3DFE: } 20\,000 \times 10\ \mathrm{h} = 200\,000\ \mathrm{h} \approx 23\ \text{years}",
+             "At 10 hours each, 3DFE needs 200,000 hours. That's about 23 years of computing."),
+            (r"\text{fast: } 20\,000 \times 1\ \mathrm{s} \approx 5.6\ \mathrm{h}",
+             "A one-second method does the same search in about five and a half hours. Before dinner!"),
+        ], kind="illustration", intro="Let's redo the estimate for a smaller farm, so you can see it isn't a "
+                                       "fluke of big numbers.")
+        self.check("A method is 3,600 times faster than 3DFE. A search that would take 3DFE one year takes about...",
+                   options=["10 minutes", "2.4 hours", "1 day", "1 week"], correct=1,
+                   explanation=["One year is about 8,766 hours. Divide by 3,600, and you get about 2.4 hours."])
         self.matters('On a real farm with hundreds of foundations, picking a slightly oversized caisson at every '
                      'location wastes steel, vessel time and money a hundred times over. A method fast enough to '
                      'search every option is what lets engineers find the truly cheapest safe design.')
@@ -214,6 +234,18 @@ class S07_OxCaisson(C1Base):
                    "Spoiler: yes. Up to four hundred and forty times faster in the hardest case. Let's see how."])
         self.section("Section 7", "The proposed solution: oxCaisson",
                      "a surrogate of 3DFE, for most ground conditions, under full 6DoF loading")
+        self.objectives([
+            "Explain what a surrogate model is, and how oxCaisson differs from a blind curve fit.",
+            "Write the six-part load vector and its partner displacement vector.",
+            "Calculate a speed-up factor from two run times.",
+        ])
+        self.definition("Surrogate model",
+                        "A fast model that stands in for a slow, accurate one. It is calibrated so that it "
+                        "reproduces the slow model's answers, at a tiny fraction of the cost.")
+        self.definition("Six degrees of freedom",
+                        "A rigid body can move in six independent ways: three translations and three rotations. So "
+                        "a caisson's load has six parts, each with a partner displacement.",
+                        formula=r"\vec P = [\,H_x,\ H_y,\ V,\ M_x,\ M_y,\ Q\,]^{\top}")
         self.tag("thesis")
         t = self.stage_title("oxCaisson: time-critical design methods")
         b = bullets(["a **family** of computationally efficient design methods for suction caissons",
@@ -408,6 +440,9 @@ class S07_OxCaisson(C1Base):
                   "Non-linear problems repeat that solve many times (iterations, load steps). Every saving is multiplied. "
                   "We will see the finite element machinery properly in Section 13."])
         self.clear_stage()
+        self.check("3DFE takes 2 hours for a load case, and oxCaisson takes 3 seconds. What's the speed-up?",
+                   options=["40 times", "600 times", "2,400 times", "7,200 times"], correct=2,
+                   explanation=["Two hours is 7,200 seconds. Divide by 3, and you get 2,400 times faster."])
         self.matters('For a designer, this means a load case that took hours in 3DFE can be checked in under a second, '
                      'for any of the six load components. So all six degrees of freedom of a real wind load can be '
                      'checked for every candidate caisson.')
@@ -429,6 +464,17 @@ class S08_LimitStates(C1Base):
                    'The answer is in three little letters each: FLS, SLS and ULS.'])
         self.section("Section 8", "Limit states: the three checks every foundation must pass",
                      "FLS, SLS and ULS on one load-displacement curve")
+        self.objectives([
+            "Define the fatigue, serviceability and ultimate limit states.",
+            "Place each limit state on a load-displacement curve.",
+            "Say which part of the soil response each one needs.",
+        ])
+        self.definition("Limit state",
+                        "A condition beyond which the structure no longer meets a design requirement. It need not be "
+                        "a collapse: too much tilt, or too much fatigue damage, also counts.",
+                        spoken="Here's the formal definition. A limit state is a condition beyond which the "
+                               "structure no longer meets a design requirement. And notice, it doesn't have to be a "
+                               "collapse. Too much tilt, or too much fatigue damage, counts too.")
         self.tag("thesis")
         d = VGroup(T("Definition 1.1 (limit state)", size=26, color=ACCENT, weight=BOLD),
                    para("A limit state is a condition **beyond which** a structure, or part of it, **exceeds a specified "
@@ -595,6 +641,12 @@ class S08_LimitStates(C1Base):
         self.say('All the combinations at which it fails form a failure envelope, also called a yield surface. '
                  'Building those surfaces is the job of Chapters 7, 8 and 9.')
         self.clear_stage()
+        self.check("Under normal working wind, a turbine tilts more than the designer allows, but nothing breaks. "
+                   "Which limit state has it failed?",
+                   options=["FLS", "SLS", "ULS"], correct=1,
+                   explanation=["Tilt under working loads is a serviceability check, so it's SLS.",
+                                "Nothing collapsed, but the turbine can't do its job properly. That's exactly a "
+                                "failure without collapse."])
         self.matters('A real offshore turbine must pass all three checks: millions of small wave and wind cycles, a '
                      'strict tilt limit of a fraction of a degree, and the hundred-year storm. Miss any one of them, '
                      'and the design fails, even if the others pass easily.')
@@ -616,6 +668,17 @@ class S09_Hyperbola(C1Base):
                    'Nine times? Hold that guess. The real answer is a lot bigger.'])
         self.section("Section 9", "Worked example: one curve, three regions",
                      "the hyperbolic load-displacement law, secant stiffness, and why ULS means 'excessive displacement'")
+        self.objectives([
+            "Rearrange the hyperbolic load law to give the displacement for a given load.",
+            "Derive the secant and the tangent stiffness.",
+            "Use the law to show why the displacement runs away near the ultimate load.",
+        ])
+        self.definition("Secant stiffness",
+                        "The load divided by the displacement: the slope of a straight line from the origin to the "
+                        "current point on the curve.", formula=r"K_s = \frac{F}{u}")
+        self.definition("Tangent stiffness",
+                        "The slope of the curve itself at the current point: how much extra load each extra bit of "
+                        "displacement buys.", formula=r"K_t = \frac{dF}{du}")
         self.tag("illustration")
         eq = Tex_(r"F", r"=", r"\frac{K\,u}{1 + K u / F_u}", size=60).move_to([0, 2.0, 0])
         self.play(Write(eq))
@@ -751,6 +814,21 @@ class S09_Hyperbola(C1Base):
                  'works out how far the foundation moves before that. So it has nothing to say about FLS or SLS, '
                  'and the thesis sets it aside.')
         self.clear_stage()
+        self.board("Worked example: a caisson at 80% of capacity",
+                   given=[r"K = 500\ \mathrm{MN/m},\ \ F_u = 50\ \mathrm{MN},\ \ F = 40\ \mathrm{MN}"],
+                   find=r"u,\ K_s,\ K_t", steps=[
+            (r"f = \frac{F}{F_u} = 0.8,\qquad \frac{F_u}{K} = 0.1\ \mathrm{m}",
+             "The load ratio f is 0.8, and F u over K is 0.1 metres."),
+            (r"u = \frac{F_u}{K}\,\frac{f}{1-f} = 0.1 \times \frac{0.8}{0.2} = 0.4\ \mathrm{m}",
+             "So u is 0.1, times 0.8 over 0.2. That's 0.4 metres."),
+            (r"K_s = K(1-f) = 500 \times 0.2 = 100\ \mathrm{MN/m}",
+             "The secant stiffness has dropped to a fifth of K: 100 meganewtons per metre."),
+            (r"K_t = K(1-f)^2 = 500 \times 0.04 = 20\ \mathrm{MN/m}",
+             "And the tangent stiffness is only 20. Each extra meganewton now costs five centimetres of movement."),
+        ], kind="illustration", intro="Let's use all three formulas on one example.")
+        self.check("At half the ultimate load, f = 0.5, what is the tangent stiffness as a fraction of K?",
+                   options=["0.5", "0.25", "0.75", "1"], correct=1,
+                   explanation=["The tangent stiffness is K times one minus f, squared. Half squared is a quarter."])
         self.matters('This is why tilt limits can control a real design: near capacity, a little more load means a lot '
                      "more movement. A caisson that's perfectly strong enough can still tilt too much, so the "
                      'serviceability check really matters.')
@@ -773,6 +851,18 @@ class S10_ContinuumPrimer(C1Base):
                    "The answer decides which oxCaisson model you need. Let's build the toolkit."])
         self.section("Section 10", "Background primer: stress, strain and three soil models",
                      "what 'linear elastic', 'non-linear elastic' and 'elastic, perfectly plastic' really mean")
+        self.objectives([
+            "Define stress, strain, and the elastic constants E, G and nu.",
+            "Tell apart linear elastic, non-linear elastic and elastic perfectly plastic soil.",
+            "Show why von Mises clay yields when the shear stress reaches s u.",
+        ])
+        self.definition("Poisson's ratio",
+                        "Minus the sideways strain divided by the strain along the load. For undrained clay it is "
+                        "close to one half, because the volume cannot change.",
+                        formula=r"\nu = -\,\frac{\varepsilon_{\text{lateral}}}{\varepsilon_{\text{axial}}}")
+        self.definition("Undrained shear strength",
+                        "The largest shear stress a clay can carry when it is loaded too fast for water to drain "
+                        "out. It is written s u.", formula=r"s_u")
         self.tag("background")
         # stress cube
         sq = Square(2.2, color=INK, fill_color=SOIL, fill_opacity=0.4).move_to([-4.0, 0.3, 0])
@@ -924,6 +1014,16 @@ class S10_ContinuumPrimer(C1Base):
                  "yields in pure shear exactly when tau reaches s u, the undrained shear strength. That's "
                  "precisely how the thesis's soil gets set up in Chapter 9.", Write(eqs2[2]), Write(eqs2[3]))
         self.clear_stage()
+        self.board("Worked example: shear modulus of a clay", given=[r"E = 30\ \mathrm{MPa},\quad \nu = 0.49"],
+                   find=r"G", steps=[
+            (r"G = \frac{E}{2(1+\nu)}", "Start from the link between the three elastic constants."),
+            (r"G = \frac{30}{2 \times 1.49} \approx 10.1\ \mathrm{MPa}",
+             "Put the numbers in: 30 over 2.98, about 10.1 megapascals. For undrained clay, G is about E over 3."),
+        ], kind="illustration")
+        self.check("Which soil model leaves a permanent strain after you load it past yield and then unload it?",
+                   options=["Linear elastic", "Non-linear elastic", "Elastic, perfectly plastic"], correct=2,
+                   explanation=["Both elastic models spring back along the same path. Only the plastic model "
+                                "remembers: it keeps a permanent strain."])
         self.matters("Real seabed clay does both: it's stiff at tiny strains, softens as strains grow, and yields in a "
                      'storm. Each oxCaisson model captures one more piece of that, so engineers can pick the simplest '
                      "model that's good enough for each check.")

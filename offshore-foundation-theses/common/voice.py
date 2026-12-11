@@ -3,63 +3,43 @@ Spoken narration for the lectures (offline text-to-speech with Kokoro).
 
 How it fits together
 --------------------
-`Lecture.say()` (common/lecture.py) shows each caption chunk on screen and, when a
-voice is switched on, calls `speak(chunk)` here. `speak` turns the caption into
-words a voice can read (`spoken()`), synthesises it with Kokoro, caches the WAV
-file, and returns (wav_path, seconds). The scene adds the WAV as a sound and holds
-the caption until the voice has finished, so picture, caption and voice stay in step.
+`Lecture.say()` (common/lecture.py) shows each caption chunk on screen and, when the voice is on,
+calls `speak(chunk)` here. `speak` first rewrites the caption as words a voice can read
+(`spoken()`: symbols, formulas and abbreviations), then hands those words to `narration.speak()`,
+which splits them into sentences and clauses, synthesises each piece, adds natural pauses, and
+caches the WAV. The scene adds the WAV as a sound and holds the caption until the voice finishes.
 
-Settings (environment variables, so nothing in the scene code has to change)
---------------------------------------------------------------------------
-LECTURE_VOICE   Kokoro voice name, e.g. bf_lily (British female). "none" = captions only.
-LECTURE_LANG    language code passed to Kokoro, e.g. en-gb
-LECTURE_SPEED   speaking speed, 1.0 = normal
-LECTURE_PAUSE_CLAUSE / _SENTENCE / _QUESTION / _TAIL   pauses (s) after a clause (, ; :),
-                a sentence, a question, and at the end of each caption
-LECTURE_VOICE_SETTINGS  optional voice_settings.json with the keys of DEFAULTS below
-LECTURE_BLEND   optional voice blend, e.g. "bf_emma:0.7,bf_isabella:0.3" (overrides LECTURE_VOICE)
-KOKORO_DIR      folder holding kokoro-v1.0.onnx and voices-v1.0.bin
-LECTURE_TTS_CACHE  folder for cached WAV files (safe to delete; it is rebuilt)
+The voice
+---------
+deb's choice (Dec 11): "Voice B", a young, lively British female voice: the Kokoro blend
+0.6 bf_alice + 0.4 af_bella, at speed 1.12, lifted 1.5 semitones with a wider pitch range, with
+pauses after clauses, sentences and questions. The settings live in voice_settings.json (this
+folder, and the shared copy in /mnt/project-files/manim-theses/voice/, which wins). narration.py is
+the same module the bridge-pier series uses, so both series sound identical.
 
-To change the voice for a whole chapter, set these and re-render with
-tools/render_chapter.py. See the series README for the exact commands.
+Environment variables
+---------------------
+LECTURE_VOICE=none        captions only (no audio), for quick previews
+LECTURE_VOICE_SETTINGS    path to another voice_settings.json
+LECTURE_ENGINE / LECTURE_SPEED   override the engine or speed (see narration.py)
+KOKORO_DIR                folder holding kokoro-v1.0.onnx and voices-v1.0.bin
+LECTURE_TTS_CACHE         folder for cached audio (safe to delete; it is rebuilt)
+
+To try another voice, edit voice_settings.json (or write a new engine in narration.py) and
+re-render with tools/render_chapter.py.
 """
 from __future__ import annotations
 
-import hashlib
 import os
 import re
-import wave
-from pathlib import Path
 
-# The published videos use deb's choice "Voice A" (Dec 11): Kokoro bf_lily, British English,
-# normal speed, with natural pauses. These are the same settings as the bridge-pier series
-# (voice_settings.json in the shared voice folder), so both series sound alike.
-DEFAULTS = {"voice": "bf_lily", "lang": "en-gb", "speed": 1.0,
-            "pause_clause": 0.28, "pause_sentence": 0.65, "pause_question": 0.85, "tail": 0.35}
-_json = os.environ.get("LECTURE_VOICE_SETTINGS")        # optional path to a voice_settings.json
-if _json and os.path.exists(_json):
-    import json as _j
-    DEFAULTS.update(_j.load(open(_json)))
+os.environ.setdefault("KOKORO_DIR", "/home/claude/kokoro")
+_VOICE_ENV = os.environ.get("LECTURE_VOICE", "")
+ENABLED = _VOICE_ENV.lower() != "none"
+if _VOICE_ENV.lower() == "none":
+    os.environ.pop("LECTURE_VOICE")          # so narration.py keeps the voice from the settings file
 
-VOICE = os.environ.get("LECTURE_VOICE", DEFAULTS["voice"])
-LANG = os.environ.get("LECTURE_LANG", DEFAULTS["lang"])
-SPEED = float(os.environ.get("LECTURE_SPEED", DEFAULTS["speed"]))
-BLEND = os.environ.get("LECTURE_BLEND", "")
-KOKORO_DIR = os.environ.get("KOKORO_DIR", "/home/claude/kokoro")
-CACHE = Path(os.environ.get("LECTURE_TTS_CACHE", "/home/claude/tts_cache"))
-
-# Natural pauses: each line is spoken piece by piece (sentences, then clauses), the model's own
-# leading/trailing silence is trimmed, and these pauses (seconds) are put in between, so the voice
-# does not run everything together in one breath (deb's feedback, Dec 11).
-PAUSE_CLAUSE = float(os.environ.get("LECTURE_PAUSE_CLAUSE", DEFAULTS["pause_clause"]))        # , ; :
-PAUSE_SENTENCE = float(os.environ.get("LECTURE_PAUSE_SENTENCE", DEFAULTS["pause_sentence"]))  # . !
-PAUSE_QUESTION = float(os.environ.get("LECTURE_PAUSE_QUESTION", DEFAULTS["pause_question"]))  # ?
-TAIL = float(os.environ.get("LECTURE_PAUSE_TAIL", DEFAULTS["tail"]))                          # end of line
-
-ENABLED = VOICE.lower() != "none" or bool(BLEND)
-
-_kokoro = None
+import narration  # noqa: E402  (common/ is on sys.path)
 
 
 # ----------------------------------------------------------------------------- caption -> speech text
@@ -133,71 +113,6 @@ def spoken(text: str) -> str:
 
 
 # ----------------------------------------------------------------------------- synthesis
-def _engine():
-    global _kokoro
-    if _kokoro is None:
-        from kokoro_onnx import Kokoro
-        _kokoro = Kokoro(f"{KOKORO_DIR}/kokoro-v1.0.onnx", f"{KOKORO_DIR}/voices-v1.0.bin")
-    return _kokoro
-
-
-def _voice_arg(k):
-    if not BLEND:
-        return VOICE
-    style = None
-    for part in BLEND.split(","):
-        name, w = part.split(":")
-        v = k.get_voice_style(name.strip()) * float(w)
-        style = v if style is None else style + v
-    return style
-
-
-def pieces(words: str):
-    """Split spoken text into (piece, pause after it) pairs at sentence and clause breaks."""
-    out = []
-    for sent in re.split(r"(?<=[.!?])\s+", words):
-        sent = sent.strip()
-        if not sent:
-            continue
-        end_pause = PAUSE_QUESTION if sent.endswith("?") else PAUSE_SENTENCE
-        parts = [p for p in re.split(r"(?<=[,;:])\s+(?=\S)", sent) if p.strip()]
-        for j, p in enumerate(parts):
-            out.append((p, end_pause if j == len(parts) - 1 else PAUSE_CLAUSE))
-    return out
-
-
-def _trim(a, sr, thresh=0.01, keep=0.03):
-    """Cut the model's own silence at both ends of a piece (keeping a few ms)."""
-    import numpy as np
-    idx = np.where(np.abs(a) > thresh)[0]
-    if len(idx) == 0:
-        return a
-    k = int(keep * sr)
-    return a[max(0, idx[0] - k): min(len(a), idx[-1] + k)]
-
-
 def speak(text: str):
     """Return (wav path, duration in s) for one caption chunk, synthesising it if not cached."""
-    words = spoken(text)
-    key = hashlib.sha1(f"{VOICE}|{BLEND}|{LANG}|{SPEED}|{PAUSE_CLAUSE}|{PAUSE_SENTENCE}|{PAUSE_QUESTION}|{TAIL}|{words}"
-                       .encode()).hexdigest()[:20]
-    CACHE.mkdir(parents=True, exist_ok=True)
-    path = CACHE / f"{key}.wav"
-    if not path.exists():
-        import numpy as np
-        import soundfile as sf
-        k = _engine()
-        chunks, sr = [], 24000
-        segs = pieces(words)
-        for i, (p, pause) in enumerate(segs):
-            a, sr = k.create(p, voice=_voice_arg(k), speed=SPEED, lang=LANG)
-            chunks.append(_trim(a, sr))
-            gap = pause if i < len(segs) - 1 else TAIL
-            chunks.append(np.zeros(int(gap * sr), dtype=a.dtype))
-        samples = np.concatenate(chunks) if chunks else np.zeros(sr // 4, dtype=np.float32)
-        tmp = path.with_suffix(".tmp.wav")
-        sf.write(str(tmp), samples, sr, subtype="PCM_16")
-        tmp.replace(path)
-    with wave.open(str(path)) as w:
-        dur = w.getnframes() / float(w.getframerate())
-    return str(path), dur
+    return narration.speak(spoken(text))

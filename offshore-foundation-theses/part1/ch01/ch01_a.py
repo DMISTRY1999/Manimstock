@@ -27,6 +27,16 @@ class S00_Intro(C1Base):
                    'computer model allows, without waiting a hundred years for the answer?',
                    "By the end of this thesis, you'll know exactly how. And by the end of this lecture, you'll know "
                    "why it's such a big deal."])
+        self.objectives([
+            "Explain why offshore wind farms need foundation designs that are both quick and accurate.",
+            "Describe a suction caisson, and how suction pushes it into the seabed.",
+            "Name the three limit states, FLS, SLS and ULS, and say what each one needs from a model.",
+            "Explain what oxCaisson is, and why it comes as a family of three models.",
+            "Read the thesis notation for loads, displacements and work.",
+        ], intro="Welcome to the first lecture of the course! Here's our plan for today. By the end of "
+                 "Chapter 1, you should be able to do five things.",
+            title="Learning objectives for Chapter 1",
+            sub="By the end of this chapter you should be able to:")
         t1 = T("Two Offshore Foundation Theses, Fully Explained", size=26, color=MUTED)
         t2 = T("Part I  ·  Suryasentana (2018)", size=34, color=ACCENT, weight=BOLD)
         t3 = T("Time-critical design methods for suction caisson foundations", size=34, weight=BOLD)
@@ -335,6 +345,18 @@ class S01_OffshoreWind(C1Base):
                    'happens to the foundation holding it up?',
                    "One of those answers is great news. The other one is a headache. Let's find out which is which."])
         self.section("Section 1", "Why offshore wind?", "onshore vs offshore, the cost story, and why turbines grow")
+        self.objectives([
+            "Explain why turbines are moving offshore, and why they keep getting bigger.",
+            "Show that a turbine's power grows with the square of its rotor diameter.",
+            "Estimate how the overturning moment on the foundation grows with the rotor diameter.",
+        ])
+        self.definition("Overturning moment",
+                        "The turning effect of the horizontal wind and wave loads about the seabed. It equals the "
+                        "horizontal force times the height at which it acts.",
+                        formula=r"M = T\,h",
+                        spoken="Let's define a term we'll use all the time. The overturning moment is the turning "
+                               "effect of the horizontal loads about the seabed. It's the horizontal force, times "
+                               "the height at which it acts.")
         self.tag("thesis")
         # onshore vs offshore
         land = Rectangle(width=6, height=1.2, fill_color="#33691E", fill_opacity=0.8, stroke_width=0).move_to([-3.6, -1.6, 0])
@@ -496,6 +518,34 @@ class S01_OffshoreWind(C1Base):
                  Write(ill[3]), Write(ill[4]))
         self.wait(1)
         self.clear_stage()
+        self.board("The two scaling laws", [
+            (r"P = \tfrac12\,\rho\,A\,v^3\,C_p",
+             "Let's write it out properly. The power is a half, times rho, times A, times v cubed, times the power "
+             "coefficient."),
+            (r"A = \frac{\pi D^2}{4}", "The swept area is a circle of diameter D."),
+            (r"P = \tfrac{\pi}{8}\,\rho\,v^3\,C_p\,D^2 \;\propto\; D^2",
+             "Substitute, and everything except D squared is fixed by the wind and the blade design. So the power "
+             "goes with D squared."),
+            (r"T = \tfrac12\,\rho\,A\,v^2\,C_T \;\propto\; D^2",
+             "The thrust on the rotor has the same area in it, so the thrust also goes with D squared."),
+            (r"h \propto D \;\Rightarrow\; M = T\,h \;\propto\; D^3",
+             "And a bigger rotor needs a taller tower, so the lever arm grows with D too. Multiply them, and the "
+             "moment goes roughly with D cubed."),
+        ], intro="Let me put both scaling laws on the board, so you can see exactly where they come from.")
+        self.board("Worked example: a rotor 20% bigger", given=[r"D_2 = 1.2\,D_1"], find=r"P_2/P_1\ \ \text{and}\ \ M_2/M_1",
+                   steps=[
+            (r"\frac{P_2}{P_1} = \Big(\frac{D_2}{D_1}\Big)^2 = 1.2^2 = 1.44",
+             "Power goes with the square. 1.2 squared is 1.44, so that's 44 percent more power. Lovely."),
+            (r"\frac{M_2}{M_1} \approx \Big(\frac{D_2}{D_1}\Big)^3 = 1.2^3 \approx 1.73",
+             "But the moment goes with the cube. 1.2 cubed is about 1.73, so the foundation feels about 73 percent "
+             "more moment. That's the catch."),
+        ], kind="illustration", intro="Now a quick worked example. Suppose the next turbine model has a rotor 20 "
+                                       "percent bigger.")
+        self.check("A rotor's diameter grows by 50 percent. Roughly how much bigger is the moment at the seabed?",
+                   options=["1.5 times", "2.25 times", "3.4 times", "9 times"], correct=2,
+                   explanation=["The moment goes roughly with D cubed. 1.5 cubed is 3.375, so about 3.4 times.",
+                                "If you said 2.25, that's the growth in power, which goes with D squared. Close, "
+                                "but it's the cube that the foundation feels."])
         self.matters('Bigger rotors mean more power per foundation, but the overturning moment at the seabed grows '
                      'even faster, roughly with D cubed. So every new generation of turbine pushes the foundation '
                      "harder. That's why a fast, accurate design method for the foundation is worth real money.")
@@ -516,6 +566,17 @@ class S02_Foundations(C1Base):
                    'How can three small feet hold up a giant turbine better than one massive steel pile?',
                    "It sounds backwards. But there's a beautiful trick hiding in the geometry. Watch for it."])
         self.section("Section 2", "How do you hold a turbine up at sea?", "monopiles, jackets on suction caissons, and the alternatives")
+        self.objectives([
+            "Name the main types of offshore wind foundation, and where each one is used.",
+            "Explain how a jacket turns an overturning moment into push and pull on its feet.",
+            "Estimate the extra vertical load on a jacket foot from the moment and the leg spacing.",
+        ])
+        self.definition("Jacket",
+                        "A steel lattice frame standing on three or four legs. Each leg rests on its own foundation, "
+                        "such as a pile or a suction caisson.",
+                        spoken="One more definition before we start. A jacket is a steel lattice frame standing on "
+                               "three or four legs, and each leg sits on its own foundation, such as a pile, or a "
+                               "suction caisson.")
         self.tag("thesis")
         sb = sea_and_seabed(sea_top=1.2, seabed=-0.8, bottom=-2.6)
         self.play(FadeIn(sb))
@@ -652,6 +713,20 @@ class S02_Foundations(C1Base):
                  Indicate(labs[3], color=GOLD, scale_factor=1.3))
         self.wait(1)
         self.clear_stage()
+        self.board("Why delta V is about M over s", [
+            (r"\textstyle\sum M_{\text{centre}} = 0",
+             "Take moments about the centre of the jacket base. For equilibrium, they must add up to zero."),
+            (r"M = \Delta V\cdot\tfrac{s}{2} + \Delta V\cdot\tfrac{s}{2}",
+             "The windward feet are pulled up by delta V, and the leeward feet pushed down by delta V. Each acts "
+             "half the spacing away from the centre."),
+            (r"M = \Delta V\cdot s", "Add the two, and the moment equals delta V times s."),
+            (r"\Delta V = \frac{M}{s}",
+             "So the extra load on each row of feet is M over s. Spread the legs wider, and the foot loads drop."),
+        ], intro="Let's derive the jacket result properly, for two rows of legs a distance s apart.")
+        self.check("A designer doubles the spacing between the jacket's legs. What happens to delta V on each foot?",
+                   options=["It doubles", "It halves", "It stays the same", "It drops to a quarter"], correct=1,
+                   explanation=["Delta V is M over s. Double s, and delta V halves, for the same moment.",
+                                "That's exactly why jackets are wide at the base."])
         self.matters('On a real jacket, the push-pull trick turns a giant overturning moment into vertical loads on '
                      'each caisson. So designing a suction caisson for offshore wind is mostly about how it carries '
                      'vertical load, plus some horizontal load and moment, on each leg.')
@@ -673,6 +748,18 @@ class S03_Caisson(C1Base):
                    "The answer is just water. And a pump. Let's see how."])
         self.section("Section 3", "What a suction caisson is, and how it goes in",
                      "skirt, lid, soil plug, and installation by suction")
+        self.objectives([
+            "Name the parts of a suction caisson: the skirt, the lid and the soil plug.",
+            "Explain how pumping water out of the caisson pushes it into the seabed.",
+            "Calculate the downward force produced by a given suction.",
+        ])
+        self.definition("Suction caisson",
+                        "A large, thin-walled steel cylinder, closed at the top by a lid and open at the bottom. It "
+                        "is short and wide: its skirt length L is about the same as, or less than, its diameter D.",
+                        formula=r"L/D \lesssim 1",
+                        spoken="Here's our precise definition. A suction caisson is a large, thin-walled steel "
+                               "cylinder, closed at the top by a lid, and open at the bottom. It's short and wide: "
+                               "its skirt length L is about the same as its diameter D, or less.")
         self.tag("thesis")
         sb = sea_and_seabed(sea_top=2.6, seabed=-0.4, bottom=-2.6)
         cs = caisson_section(D=3.2, L=1.8, t=0.08, lid=0.16, top_y=1.4 + 0.2, plug=False)
@@ -846,6 +933,28 @@ class S03_Caisson(C1Base):
         self.play(VGroup(cs, upa).animate.shift(UP * 1.2), run_time=2)
         self.wait(1)
         self.clear_stage()
+        self.board("Deriving the suction force", [
+            (r"F_{\text{down}} = p_{\text{out}}\,A - p_{\text{in}}\,A",
+             "The lid feels the water pressure outside, pushing down, and the pressure inside, pushing up. The net "
+             "push is the difference, times the lid area."),
+            (r"= \gamma_w h\,A - (\gamma_w h - s)\,A",
+             "Outside, it's gamma w times h. Inside, the pump has lowered it by the suction, s."),
+            (r"= s\,A = s\,\frac{\pi D^2}{4}",
+             "The hydrostatic parts cancel, leaving just s times the area. Notice that the water depth has dropped "
+             "out completely!"),
+        ], intro="Let's derive the suction force on the board, line by line.")
+        self.board("Worked example: a wider caisson", given=[r"D = 12\ \mathrm{m},\quad s = 60\ \mathrm{kPa}"],
+                   find=r"F_{\text{down}}", steps=[
+            (r"A = \frac{\pi (12)^2}{4} = 113.1\ \mathrm{m^2}", "First the lid area: pi times 12 squared over 4, "
+                                                                    "which is 113.1 square metres."),
+            (r"F = 60 \times 113.1 \approx 6790\ \mathrm{kN}", "Times 60 kilopascals gives about 6,790 kilonewtons."),
+            (r"\approx 6790/9.81 \approx 690\ \text{tonnes}", "That's the weight of about 690 tonnes, from a pump!"),
+        ], kind="illustration", intro="Now you try one with me. A 12 metre caisson, with 60 kilopascals of suction.")
+        self.check("Same suction, but the caisson's diameter doubles. What happens to the downward force?",
+                   options=["It doubles", "It is 4 times bigger", "It is 8 times bigger", "It stays the same"],
+                   correct=1,
+                   explanation=["The force is s times the lid area, and the area goes with D squared. Two squared "
+                                "is four."])
         self.matters('Installing a caisson takes a few hours with a pump instead of a noisy pile hammer, and it can be '
                      "pulled back out at the end of the farm's life. For hundreds of foundations, that saving in time, "
                      'noise and cost adds up fast.')
@@ -869,6 +978,19 @@ class S04_EffectiveStress(C1Base):
                    'This is quicksand physics. And it happens right inside a suction caisson.'])
         self.section("Section 4", "Background: why upward seepage weakens sand",
                      "Terzaghi's effective stress, seepage force, and piping")
+        self.objectives([
+            "State Terzaghi's principle of effective stress.",
+            "Derive the effective stress in sand when water flows upward through it.",
+            "Find the critical hydraulic gradient, and explain what happens there.",
+        ])
+        self.definition("Effective stress",
+                        "The part of the total stress that the soil grains carry through their contacts. It equals "
+                        "the total stress minus the pore water pressure.",
+                        formula=r"\sigma' = \sigma - u")
+        self.definition("Hydraulic gradient",
+                        "The loss of water head per unit length along the flow path. It is what drives water "
+                        "through the soil.",
+                        formula=r"i = \frac{\Delta h}{L}")
         self.tag("background")
         title = self.stage_title("The principle of effective stress (Terzaghi)")
         self.play(FadeIn(title))
@@ -1002,6 +1124,32 @@ class S04_EffectiveStress(C1Base):
                  'thesis itself only studies the caisson after installation, wished in place, and only in '
                  "clay-like soil. We'll come back to that in the limitations.")
         self.clear_stage()
+        self.board("Effective stress with upward flow", [
+            (r"\sigma_v = \gamma_{\text{sat}}\,z",
+             "At depth z, the total vertical stress is the weight of saturated soil above: gamma sat, times z."),
+            (r"u = \gamma_w z + i\,\gamma_w z",
+             "With water flowing upward, the pore pressure is the hydrostatic part, plus an extra head of i times z."),
+            (r"\sigma'_v = \sigma_v - u = (\gamma_{\text{sat}} - \gamma_w)\,z - i\,\gamma_w z",
+             "Effective stress is total stress, minus pore pressure."),
+            (r"\sigma'_v = (\gamma' - i\,\gamma_w)\,z",
+             "And gamma sat minus gamma w is just the submerged unit weight, gamma prime."),
+            (r"\sigma'_v = 0 \iff i_c = \frac{\gamma'}{\gamma_w}",
+             "Set it to zero, and out pops the critical gradient. Beyond it, the grains carry nothing at all."),
+        ], intro="Right, let's derive the key result on the board, step by step.")
+        self.board("Worked example: looser sand", given=[r"\gamma' = 8.5\ \mathrm{kN/m^3},\ \ i = 0.6,\ \ z = 4\ \mathrm{m}"],
+                   find=r"i_c\ \text{and}\ \sigma'_v", steps=[
+            (r"i_c = \frac{8.5}{9.81} = 0.87", "The critical gradient is 8.5 over 9.81, which is 0.87."),
+            (r"\sigma'_v = (8.5 - 0.6 \times 9.81)(4) \approx 10.5\ \mathrm{kPa}",
+             "With i equal to 0.6, the effective stress at 4 metres is about 10.5 kilopascals."),
+            (r"\text{vs } 8.5 \times 4 = 34\ \mathrm{kPa}\ \text{with no flow}",
+             "Without any flow, it would be 34. So the flow has taken away about 70 percent of it."),
+        ], kind="illustration")
+        self.check("Water flows upward at i = 0.5 through sand with gamma prime = 10 kN per cubic metre. Has the sand "
+                   "reached the critical gradient?",
+                   options=["Yes", "No"], correct=1,
+                   explanation=["The critical gradient is 10 over 9.81, about 1.02. So 0.5 is only about half of it.",
+                                "The effective stress is roughly halved, but not zero, so the sand still has some "
+                                "strength."])
         self.matters('Inside a real caisson in sand, this effect is used on purpose: the upward seepage halves the '
                      'friction on the inner skirt, so the caisson goes in more easily. But push too hard, and the sand '
                      'boils, piping starts, and installation stops. So engineers have to control the suction '
@@ -1023,6 +1171,13 @@ class S05_WhyCaissons(C1Base):
                    'Out of every foundation you could choose, why would anyone bet on a steel bucket?',
                    'The thesis gives four reasons. See if you can guess them before they appear.'])
         self.section("Section 5", "Why suction caissons suit offshore wind", "four reasons from the thesis")
+        self.objectives([
+            "List the four reasons the thesis gives for using suction caissons.",
+            "Explain why installation speed matters so much offshore.",
+        ])
+        self.definition("Weather window",
+                        "A stretch of time when the wind and waves are calm enough for an installation vessel to "
+                        "work safely at sea.")
         self.tag("thesis")
         icons = []
         # 1 turbines larger
@@ -1077,6 +1232,11 @@ class S05_WhyCaissons(C1Base):
                   "Hammering a pile takes several stages; any of them can be stopped by weather. **Fewer, shorter steps "
                   "= less exposure to delay.**"])
         self.clear_stage()
+        self.check("Which of these is NOT one of the thesis's four reasons for suction caissons?",
+                   options=["Turbines keep growing", "Deeper water", "Quick, quiet installation",
+                            "They never need a site survey"], correct=3,
+                   explanation=["Every foundation needs a site survey. The four reasons are growing turbines, deeper "
+                                "water, fast installation in one operation, and quiet installation."])
         self.matters('Offshore, every hour of installation needs a calm weather window and an expensive vessel. A '
                      'foundation that goes in fast, quietly and in one operation can save a project days at sea, '
                      'across hundreds of turbines.')

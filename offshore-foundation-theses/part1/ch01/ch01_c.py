@@ -31,6 +31,17 @@ class S11_MacroElement(C1Base):
                    "It works brilliantly. Until it doesn't. Let's find out where it breaks."])
         self.section("Section 11", "Existing approach 1: the macro-element model",
                      "the whole foundation as one point in load space")
+        self.objectives([
+            "Explain what a macro-element model is.",
+            "Name its three ingredients: the yield surface, the flow rule and the elastic stiffness.",
+            "Explain why macro-elements can overfit, and why that matters.",
+        ])
+        self.definition("Yield surface",
+                        "A surface in load space. Load combinations inside it give an elastic response; load "
+                        "combinations on it cause plastic, permanent movement.")
+        self.definition("Flow rule",
+                        "The rule that gives the direction of the plastic displacement once the loads reach the "
+                        "yield surface.")
         self.tag("thesis")
         sb = sea_and_seabed(show_sea=False, seabed=-0.2, bottom=-2.6)
         c = caisson_section(D=2.4, L=1.4, t=0.06, lid=0.12, top_y=-0.08, plug=False).shift(LEFT * 4.0)
@@ -176,6 +187,13 @@ class S11_MacroElement(C1Base):
                  "the soil reactions along the skirt differently, and a few global numbers simply can't know about "
                  'that.', FadeIn(bx))
         self.clear_stage()
+        self.check("A macro-element was calibrated for one caisson in one clay. Can you safely reuse it for a caisson "
+                   "twice as wide in a different clay?",
+                   options=["Yes", "No"], correct=1,
+                   explanation=["Its parameters mix the soil's properties with the foundation's, because they were "
+                                "fitted to that one foundation's global response.",
+                                "Change either one, and you need a new calibration. That's the weakness oxCaisson "
+                                "tries to fix."])
         self.matters('Real seabeds are often layered: sand over clay, soft over stiff. A model calibrated on smooth, '
                      "idealised soil can give a confident but wrong answer at a real site. That's exactly the risk a "
                      'designer wants to avoid.')
@@ -196,6 +214,14 @@ class S12_Winkler(C1Base):
                    "The honest answer is jelly. But pretending it's springs turns out to be incredibly useful."])
         self.section("Section 12", "Existing approach 2: the Winkler (spring) model",
                      "a bed of springs instead of a block of jelly")
+        self.objectives([
+            "State the Winkler hypothesis.",
+            "Derive the beam-on-springs equation from equilibrium.",
+            "Explain why no Winkler model existed for suction caissons before this thesis.",
+        ])
+        self.definition("Winkler hypothesis",
+                        "The soil reaction at a point depends only on the displacement at that same point. The soil "
+                        "becomes a bed of independent springs.", formula=r"p(x) = k\,y(x)")
         self.tag("thesis")
         sb = sea_and_seabed(show_sea=False, seabed=1.6, bottom=-3.0)
         pile = Rectangle(width=0.35, height=5.0, fill_color=GOLD, fill_opacity=0.9, stroke_width=0).move_to([-3.0, 0.4, 0])
@@ -357,6 +383,25 @@ class S12_Winkler(C1Base):
                  'no Winkler model for suction caissons existed. And filling that gap is exactly where this thesis '
                  'begins.', FadeIn(gap))
         self.clear_stage()
+        self.board("Beam on springs: the derivation", [
+            (r"EI\,\frac{d^4 y}{dx^4} = q(x)", "Start with ordinary beam bending: E I times the fourth derivative "
+                                                 "of the deflection equals the load per unit length."),
+            (r"q(x) = -\,p(x) = -\,k\,y(x)", "Here the only load along the beam is the soil pushing back, and by "
+                                               "Winkler that's minus k times y."),
+            (r"EI\,\frac{d^4 y}{dx^4} + k\,y = 0", "Move it across, and there's the beam-on-springs equation."),
+            (r"\beta = \sqrt[4]{\frac{k}{4EI}},\qquad \frac{1}{\beta} = \text{characteristic length}",
+             "Its solutions decay over a length of one over beta. That's how far along the beam a load is felt."),
+        ], intro="Let's derive the famous equation on the board.")
+        self.board("Worked example: how far does the bending reach?",
+                   given=[r"k = 10\ \mathrm{MN/m^2},\quad EI = 1000\ \mathrm{MN\,m^2}"], find=r"1/\beta", steps=[
+            (r"\frac{k}{4EI} = \frac{10}{4000} = 0.0025\ \mathrm{m^{-4}}", "k over 4 E I is 0.0025."),
+            (r"\beta = 0.0025^{1/4} \approx 0.224\ \mathrm{m^{-1}}", "Its fourth root is about 0.224 per metre."),
+            (r"1/\beta \approx 4.5\ \mathrm{m}", "So the bending is felt over a few times 4.5 metres, then dies away."),
+        ], kind="illustration")
+        self.check("In a pure Winkler model, you push down on one spring. Does the spring next to it move?",
+                   options=["Yes", "No"], correct=1,
+                   explanation=["No. Each spring only feels its own displacement. In real soil, the neighbours "
+                                "would move too, which is why the thesis calibrates the springs carefully."])
         self.matters('Industry already trusts spring models for piles, in codes like API and DNV. A spring model for '
                      'suction caissons would fit straight into the tools offshore engineers already use. But none '
                      "existed. That's the gap.")
@@ -377,6 +422,14 @@ class S13_FiniteElements(C1Base):
                    'With one simple idea, repeated many, many times. Chop it up.'])
         self.section("Section 13", "Existing approach 3: 3D finite elements (3DFE)",
                      "with a primer on how the finite element method works")
+        self.objectives([
+            "Explain the three steps of the finite element method: chop up, assemble, solve.",
+            "Assemble and solve the equations for a bar made of two elements.",
+            "Explain why 3DFE is slow for a suction caisson.",
+        ])
+        self.definition("Degree of freedom",
+                        "One independent number needed to describe how the model moves, such as one displacement "
+                        "component at one node.")
         self.tag("thesis")
         self.say('The third approach is three-dimensional finite element analysis, 3DFE. It models the soil as a '
                  "full three-dimensional continuum. It's versatile and rigorous, and it's been used widely for "
@@ -518,6 +571,23 @@ class S13_FiniteElements(C1Base):
                  'of the third. Best of both worlds.')
         self.say("And its own weakness, to be fair: it's only accurate as far as its 3DFE calibration reaches.")
         self.clear_stage()
+        self.board("Worked example: solving a two-element bar",
+                   given=[r"k_a = k_b = k = EA/L,\quad u_1 = 0,\quad F_3 = P"], find=r"u_2,\ u_3", steps=[
+            (r"\begin{bmatrix} 2k & -k \\ -k & k \end{bmatrix}\begin{bmatrix} u_2 \\ u_3 \end{bmatrix} = \begin{bmatrix} 0 \\ P \end{bmatrix}",
+             "Node one is fixed, so we strike out its row and column. That leaves two equations, for u two and "
+             "u three."),
+            (r"2k\,u_2 - k\,u_3 = 0 \;\Rightarrow\; u_3 = 2u_2", "The first row says u three is twice u two."),
+            (r"-k\,u_2 + k\,(2u_2) = P \;\Rightarrow\; u_2 = \frac{P}{k}", "Put that into the second row, and u two "
+                                                                            "is P over k."),
+            (r"u_3 = \frac{2P}{k} = \frac{P\,(2L)}{EA}",
+             "So the tip moves P times 2 L over E A. That's exactly the textbook answer for a bar of length 2 L. "
+             "The method works!"),
+        ], kind="derivation", intro="Let's actually solve the two-element bar from before, with both elements the "
+                                    "same, fixed at the left end, and a load P at the right.")
+        self.check("A 3D mesh has 50,000 nodes, each with 3 displacement components. How many unknowns must the "
+                   "computer solve for?", options=["50,000", "150,000", "3", "1.5 million"], correct=1,
+                   explanation=["Three unknowns per node, times 50,000 nodes, is 150,000. And for non-linear soil "
+                                "it solves them many times over."])
         self.matters('In the thesis, 3DFE is the referee. Every spring in oxCaisson is calibrated against it. So when '
                      "a designer trusts oxCaisson on a real project, they're really trusting the 3DFE behind it, in a "
                      'form that runs in seconds.')
@@ -539,6 +609,10 @@ class S14_Family(C1Base):
                    "Think about the three limit states, and you've almost got it."])
         self.section("Section 14", "How the oxCaisson family is organised",
                      "five hierarchical steps, and thesis Table 1.1")
+        self.objectives([
+            "Name the three oxCaisson models: LE, NLE and LEPP.",
+            "Match each model to the limit states it can check.",
+        ])
         self.tag("thesis")
         steps = [("oxCaisson-LE", "homogeneous, linear elastic soil: the 'toy problem'", "Ch 3", ACCENT),
                  ("energy-based method", "stiffness may change with depth", "Ch 4", ACCENT),
@@ -602,6 +676,10 @@ class S14_Family(C1Base):
                   "Items 2 and 3 (depth-varying stiffness, flexible skirts) are not separate rows: they **extend** "
                   "oxCaisson-LE."])
         self.clear_stage()
+        self.check("You need to check the caisson in the extreme 50-year storm. Which oxCaisson model do you use?",
+                   options=["LE", "NLE", "LEPP"], correct=2,
+                   explanation=["The storm is an ultimate limit state check, and only LEPP has a failure envelope "
+                                "for ULS."])
         self.matters('On a real project, an engineer can run the quick linear model for fatigue checks, the non-linear '
                      'one for tilt, and the elasto-plastic one only where survival in the storm is in question. Use '
                      'the simplest tool that answers the question.')
@@ -623,6 +701,10 @@ class S15_Limitations(C1Base):
                    'Every thesis has limits. Knowing them is what makes you a good engineer.'])
         self.section("Section 15", "Limitations the author states",
                      "what the calibrated formulas do, and do not, cover")
+        self.objectives([
+            "List the main limitations the author states.",
+            "Judge when the calibrated formulas can, and cannot, be used.",
+        ])
         self.tag("thesis")
         # wished in place
         sb = sea_and_seabed(show_sea=False, seabed=0.2, bottom=-2.6)
@@ -703,6 +785,11 @@ class S15_Limitations(C1Base):
                  'the calibrated formulas cover monotonic loading of wished-in-place caissons in idealised '
                  'cohesive soil.', FadeIn(bx))
         self.clear_stage()
+        self.check("Your site is dense sand, with strong cyclic storm loading. Which two limitations matter most?",
+                   options=["The rigid lid and the software version", "Idealised clay and monotonic loading",
+                            "The notation and the outline", "The six load components"], correct=1,
+                   explanation=["The formulas were calibrated for idealised clay under monotonic loading. Sand and "
+                                "cyclic loads are both outside that, so you'd need extra checks."])
         self.matters('Real turbines see millions of cyclic loads, many sites are sandy, and installation disturbs the '
                      'soil. Before using oxCaisson on a real project, an engineer has to check that the site and loads '
                      'are close to what the models were calibrated for.')
@@ -724,6 +811,14 @@ class S16_OutlineNotation(C1Base):
                    "It's about energy. And it's the key that unlocks Chapter 2."])
         self.section("Section 16", "The road ahead: outline, software and notation",
                      "how the chapters fit together, and how to read the maths")
+        self.objectives([
+            "Describe how the chapters of the thesis fit together.",
+            "Explain why every load has a work-conjugate partner displacement.",
+            "Calculate the work done by a load vector on a displacement vector.",
+        ])
+        self.definition("Work-conjugate pair",
+                        "A load and a displacement whose product is work. A force pairs with a displacement in its "
+                        "own direction; a moment pairs with a rotation.", formula=r"W = \vec P\cdot\vec S")
         self.tag("thesis")
         rows = [("2", "Winkler framework for all oxCaisson models, and its finite element implementation"),
                 ("3", "linear elastic soil reaction formulas: oxCaisson-LE"),
@@ -812,6 +907,20 @@ class S16_OutlineNotation(C1Base):
                   "Pairs like (V, vertical displacement) and (M, rotation) are called **work conjugate**. Chapter 2 uses this "
                   "all the time, e.g. to make springs consistent with energy."])
         self.clear_stage()
+        self.board("Worked example: work from all six components",
+                   given=[r"\vec P = [\,200,\ 50,\ 1000,\ 0,\ 300,\ 0\,]^{\top}\ \ (\mathrm{kN},\ \mathrm{kN\,m})",
+                          r"\vec S = [\,0.005,\ 0.002,\ 0.001,\ 0,\ 0.004,\ 0\,]^{\top}\ \ (\mathrm{m},\ \mathrm{rad})"],
+                   find=r"W = \vec P\cdot\vec S", steps=[
+            (r"W = 200(0.005) + 50(0.002) + 1000(0.001) + 300(0.004)",
+             "Multiply each load by its own partner, and add."),
+            (r"W = 1 + 0.1 + 1 + 1.2 = 3.3\ \mathrm{kJ}",
+             "That's 1, plus 0.1, plus 1, plus 1.2. So 3.3 kilojoules."),
+        ], kind="illustration", intro="One more worked example, with all six components this time.")
+        self.check("What is the partner displacement of the torque Q?",
+                   options=["Vertical settlement", "Twist about the vertical axis", "Horizontal sliding", "Tilt"],
+                   correct=1,
+                   explanation=["Q twists the caisson about the vertical axis, so its partner is the twist angle "
+                                "about that same axis. Moment with rotation, force with displacement."])
         self.matters('Pairing each load with its own displacement means the work, P dot S, is the real energy going '
                      "into the soil. That's what lets the virtual work method in Chapter 2 build the whole caisson "
                      'model correctly, for any combination of the six loads.')

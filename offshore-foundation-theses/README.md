@@ -22,22 +22,41 @@ Each screen carries a small label saying whose statement it is:
 
 ## Status
 
-| Chapter | Video | Code |
-|---|---|---|
-| Part I, Ch 1: The big picture | 4K MP4 + subtitles under this repo's Releases (tag `offshore-p1-ch01`) | [`part1/ch01`](part1/ch01) |
-| everything else | to do (after review of Ch 1) | |
+| Chapter | Video (MP4 parts) | Lecture notes | Code |
+|---|---|---|---|
+| Part I, Ch 1: The big picture | [`videos/`](videos/README.md) (narrated 1080p version being rendered) | [`notes/PartI_Ch01.md`](notes/PartI_Ch01.md) | [`part1/ch01`](part1/ch01) |
+| everything else | in progress, chapter by chapter | | |
 
-Finished videos are too big for normal git files (GitHub's limit is 100 MB per file), so they are attached
-to GitHub **Releases** of this repository, one release per chapter, tagged `offshore-p<part>-ch<NN>`.
+Finished videos are stored in [`videos/`](videos/README.md) as ordinary MP4 files of about 30 minutes
+each (GitHub refuses single files over 100 MB, so a long lecture is cut into parts).
+
+**Lecture notes** in [`notes/`](notes) follow each video section by section in full prose, and say
+where every equation, figure, table and number comes from: the thesis equation/figure/table/section
+number and the page of the guide (and the thesis page where the guide gives it). Material added to
+help you (background, derivations, made-up examples) is labelled as such.
+
+### Lecture style
+
+Each section is taught like a university lecture: learning objectives, precise definitions on a card,
+derivations written line by line on a chalkboard (`board()`), worked examples, "WHY?" questions with a
+think timer, "Check your understanding" questions with the answer explained (`check()`), and a recap
+of key points.
 
 ## Folder layout
 
 ```
 common/lecture.py     the Lecture base scene that every scene inherits:
                       colours and fonts, captions, top header, source labels, WHY? cards,
-                      the four guide boxes, section dividers, tables
-common/voice.py       spoken narration: turns captions into speakable words, synthesises them
-                      with Kokoro (offline), adds natural pauses, caches the audio
+                      the four guide boxes, section dividers, tables, and the lecture tools
+                      objectives(), definition(), board() and check()
+notes/                full-prose lecture notes with page citations, one file per chapter
+videos/               the finished lectures as playable MP4 parts
+common/voice.py       spoken narration: turns captions into speakable words (symbols, units)
+common/narration.py   the voice engine (shared with the bridge-pier series): Kokoro TTS with a
+                      voice blend, breath pauses between clauses, a pitch lift for a livelier
+                      voice, and an audio cache
+common/voice_settings.json   the voice ("Voice B": bf_alice 0.6 + af_bella 0.4, speed 1.12,
+                      pitch +1.5 semitones). Edit this file to change the voice for every scene.
 common/drawings.py    reusable drawings: springs, dashpots, caissons, sea and seabed,
                       turbines, monopiles, jackets, soil grains, arrows
 partN/chXX/           one folder per chapter:

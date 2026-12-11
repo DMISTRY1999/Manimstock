@@ -14,7 +14,11 @@ Every lecture scene inherits from `Lecture`. The main tools are:
   self.section(number, title)           full-screen section divider
   self.hook(question, lines)            cold-open puzzle at the start of a scene
   self.matters(text)                    "why this matters for a real offshore foundation" card
-  self.recap(points, next_up)           quick recap with ticks, then a "coming up next" teaser
+  self.recap(points, next_up)           key points with ticks, then a "coming up next" teaser
+  self.objectives(items)                learning objectives ("by the end you should be able to ...")
+  self.definition(term, text, formula)  a precise definition card
+  self.board(title, steps, given, find) a derivation or worked example written line by line on a board
+  self.check(question, options, correct, explanation)   "check your understanding" question
   self.clear_stage()                    fade out everything except the header
 
 Narration is also logged (scene, time, text) to $LECTURE_LOG so a full script / subtitles
@@ -74,21 +78,26 @@ MIN_HOLD = 2.2
 # Lines that open a WHY? card and lead into its answer (picked by the question, so a re-render
 # gives the same line). They are spoken, so keep them short and lively.
 WHY_PROMPTS = [
-    "Ooh, here's a good one. {q} Have a think before I spill the beans.",
-    "Your turn! Pause the video if you like. {q}",
-    "Here's a puzzle for you. {q} Try to crack it before the answer pops up.",
-    "Don't peek! Think about this first. {q}",
-    "Hmm, think about this one. {q} What's your guess?",
-    "Quick challenge. {q} Got an idea? Hold on to it.",
+    "Here's a question I'd ask in a tutorial. {q} Take a moment to think it through.",
+    "Let me put this to you. {q} Pause the video if you'd like to work it out.",
+    "Now, a sharp student should be asking this. {q} Have a think.",
+    "Question for the class! {q} What would you say?",
+    "Before I tell you, try to reason it out yourself. {q}",
+    "Here's the natural question to ask at this point. {q} Give it a moment's thought.",
 ]
 ANSWER_LEADS = [
-    "Ready? Here's how it works.",
-    "Okay, let's crack it, step by step.",
-    "Got a guess? Let's check it.",
-    "Right, here's the reasoning.",
-    "Time for the big reveal.",
-    "Let's see if you were right.",
+    "Right, let's reason it through together.",
+    "Okay, let's work through the answer, step by step.",
+    "Let's see how the argument goes.",
+    "Here's the reasoning, one step at a time.",
+    "Good. Let's build the answer up carefully.",
+    "Let's check your reasoning against this.",
 ]
+ORDINALS = ["First", "Second", "Third", "Fourth", "Fifth", "Sixth", "Seventh"]
+NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven"]
+CHALK = "#F1F1E6"         # chalk colour on the board
+BOARD = "#13261F"         # board fill (dark green)
+BOARD_EDGE = "#6D4C41"    # board frame
 VOICE_GAP = 0.15        # extra hold after each spoken caption chunk (s); the voice file ends with its own pause
 
 
@@ -465,7 +474,7 @@ class Lecture(Scene):
     def recap(self, points: list[str], next_up: str | None = None):
         """Quick recap of the scene (ticks appear one by one), then a teaser for what comes next."""
         self.clear_stage()
-        title = T("Quick recap", size=36, color=GOLD, weight=BOLD).to_edge(UP, buff=0.75).to_edge(LEFT, buff=0.8)
+        title = T("Key points to take away", size=36, color=GOLD, weight=BOLD).to_edge(UP, buff=0.75).to_edge(LEFT, buff=0.8)
         self.play(FadeIn(title, shift=RIGHT * 0.3), run_time=0.5)
         rows = VGroup()
         for p in points:
@@ -488,6 +497,216 @@ class Lecture(Scene):
                 grp.scale_to_fit_height(5)
             self.play(FadeIn(lab), GrowArrow(arrow), run_time=0.6)
             self.say(next_up, FadeIn(nxt, shift=UP * 0.2), arrow.animate.shift(RIGHT * 0.4), run_time=1.2)
+        self.clear_stage()
+
+    # ---------------------------------------------------------------- university-lecture tools
+    def objectives(self, items: list[str], intro: str | None = None,
+                   title: str = "Learning objectives",
+                   sub: str = "By the end of this section you should be able to:"):
+        """'By the end of this section you should be able to ...' slide.
+
+        items : verb phrases, e.g. "Derive the secant stiffness of the hyperbola."
+                Each is shown numbered and read aloud as "First, derive ...".
+        """
+        self.clear_stage()
+        head = T(title, size=38, color=ACCENT, weight=BOLD).to_edge(UP, buff=0.75).to_edge(LEFT, buff=0.8)
+        sub = T(sub, size=26, color=MUTED)
+        sub.next_to(head, DOWN, buff=0.25, aligned_edge=LEFT)
+        rows = VGroup()
+        for i, it in enumerate(items):
+            num = T(str(i + 1), size=22, color=BG, weight=BOLD)
+            dot = VGroup(Circle(radius=0.22, fill_color=ACCENT, fill_opacity=1, stroke_width=0), num)
+            txt = para(it, width_chars=62, size=28)
+            rows.add(VGroup(dot, txt).arrange(RIGHT, buff=0.3, aligned_edge=UP))
+        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.32).next_to(sub, DOWN, buff=0.45).align_to(sub, LEFT)
+        if rows.height > 4.0:
+            rows.scale_to_fit_height(4.0).next_to(sub, DOWN, buff=0.4).align_to(sub, LEFT)
+        n = len(items)
+        intro = intro or (f"Let's set out what we're aiming for. By the end of this section, "
+                          f"you should be able to do {NUMBER_WORDS[n] if n < len(NUMBER_WORDS) else n} things.")
+        self.play(FadeIn(head, shift=RIGHT * 0.3), run_time=0.5)
+        self.say(intro, FadeIn(sub), run_time=0.8)
+        for i, (it, r) in enumerate(zip(items, rows)):
+            lead = ORDINALS[i] if i < len(ORDINALS) else f"Number {i + 1}"
+            spoken_it = it[0].lower() + it[1:] if it[:2] != it[:2].upper() else it
+            self.say(f"{lead}, {spoken_it}", FadeIn(r, shift=RIGHT * 0.2), run_time=0.6)
+        self.wait(0.6)
+        self.clear_stage()
+
+    def definition(self, term: str, text: str, formula: str | None = None, spoken: str | None = None,
+                   note: str | None = None):
+        """A precise definition card: term, wording, an optional formula (LaTeX) and a short note.
+
+        spoken : what the narrator says (defaults to the term and the wording)
+        """
+        self.clear_stage()
+        lab = T("DEFINITION", size=20, color=PURPLE, weight=BOLD)
+        t = T(term, size=40, color=INK, weight=BOLD)
+        if t.width > 11.5:
+            t.scale_to_fit_width(11.5)
+        body = para(text, width_chars=58, size=30)
+        parts = [lab, t, body]
+        if formula:
+            parts.append(Tex_(formula, size=46, color=GOLD))
+        if note:
+            parts.append(para(note, width_chars=64, size=24, color=MUTED))
+        card = VGroup(*parts).arrange(DOWN, aligned_edge=LEFT, buff=0.3)
+        if card.height > 5.0:
+            card.scale_to_fit_height(5.0)
+        if card.width > 12.2:
+            card.scale_to_fit_width(12.2)
+        card.move_to(UP * 0.55)
+        bar = Rectangle(width=0.1, height=card.height + 0.3, fill_color=PURPLE, fill_opacity=1,
+                        stroke_width=0).next_to(card, LEFT, buff=0.35)
+        rect = SurroundingRectangle(VGroup(bar, card), buff=0.3, corner_radius=0.12, color=PURPLE,
+                                    stroke_width=1.5, fill_color=PURPLE, fill_opacity=0.06)
+        self._log("definition", term)
+        self.play(Create(rect), GrowFromEdge(bar, UP), FadeIn(lab), Write(t), run_time=1.0)
+        line = spoken or f"Let's define this precisely. {term}. {text}"
+        anims = [FadeIn(body, shift=UP * 0.1)]
+        rest = parts[3:]
+        self.say(line, *anims, run_time=1.0)
+        for m in rest:
+            self.play(Write(m) if isinstance(m, MathTex) else FadeIn(m), run_time=1.0)
+            self.wait(0.6)
+        self.wait(0.8)
+        self.clear_stage()
+
+    def board(self, title: str, steps: list, given: list[str] | None = None, find: str | None = None,
+              intro: str | None = None, kind: str = "derivation", box_last: bool = True,
+              size: int = 40):
+        """Write a derivation (or worked example) on a chalkboard, one line at a time.
+
+        title : written at the top of the board
+        steps : list of (latex, narration) pairs; each line is written while its narration plays.
+                A narration of None writes the line silently.
+        given / find : for worked examples, LaTeX lines listed first ("Given") and the target ("Find")
+        kind  : source tag shown top-right ("derivation", "worked", "illustration", "background", ...)
+        box_last : draw a gold box around the final line (the result)
+
+        Older lines slide up and fade out when the board is full, like a lecturer wiping the top.
+        """
+        self.clear_stage()
+        self.tag(kind)
+        top_y, bot_y, left_x, right_x = 2.8, -2.3, -6.7, 6.7
+        frame = Rectangle(width=right_x - left_x, height=top_y - bot_y, fill_color=BOARD, fill_opacity=1,
+                          stroke_color=BOARD_EDGE, stroke_width=7).move_to([(left_x + right_x) / 2, (top_y + bot_y) / 2, 0])
+        ttl = T(title, size=30, color=CHALK, weight=BOLD)
+        if ttl.width > 9.5:
+            ttl.scale_to_fit_width(9.5)
+        ttl.move_to([left_x + 0.4, top_y - 0.4, 0], aligned_edge=LEFT)
+        rule = Line([left_x + 0.4, top_y - 0.75, 0], [left_x + 0.4 + max(3.0, ttl.width), top_y - 0.75, 0],
+                    color=GOLD, stroke_width=2.5)
+        self._log("board", title)
+        self.play(FadeIn(frame), run_time=0.5)
+        self.play(Write(ttl), Create(rule), run_time=1.0)
+        if intro:
+            self.say(intro)
+        y_cursor = top_y - 1.05
+        lines = VGroup()
+        pointer = Triangle(color=GOLD, fill_color=GOLD, fill_opacity=1).scale(0.12).rotate(-PI / 2)
+
+        def place(m):
+            nonlocal y_cursor
+            if m.width > right_x - left_x - 1.4:
+                m.scale_to_fit_width(right_x - left_x - 1.4)
+            m.move_to([left_x + 0.9, y_cursor - m.height / 2, 0], aligned_edge=LEFT)
+            overflow = (bot_y + 0.25) - m.get_bottom()[1]
+            if overflow > 0:
+                shift = overflow
+                old = [l for l in lines if l.get_top()[1] + shift > top_y - 0.85]
+                anims = [lines.animate.shift(UP * shift)]
+                self.play(*anims, *[FadeOut(o) for o in old], run_time=0.6)
+                for o in old:
+                    lines.remove(o)
+                m.shift(UP * shift)
+                y_cursor += shift
+            y_cursor = m.get_bottom()[1] - 0.32
+
+        def write_line(tex, narr, color=CHALK, label=None):
+            m = Tex_(tex, size=size, color=color)
+            if label:
+                lab = T(label, size=22, color=MUTED, weight=BOLD)
+                m = VGroup(lab, m).arrange(RIGHT, buff=0.3)
+            place(m)
+            pointer.next_to(m, LEFT, buff=0.25)
+            if pointer not in self.mobjects:
+                self.add(pointer)
+            if narr:
+                self.say(narr, Write(m), run_time=min(2.4, 0.8 + 0.02 * len(tex)))
+            else:
+                self.play(Write(m), run_time=min(2.4, 0.8 + 0.02 * len(tex)))
+            lines.add(m)
+            return m
+
+        if given:
+            for j, g in enumerate(given):
+                write_line(g, None, color=ACCENT, label="Given" if j == 0 else "")
+        if find:
+            write_line(find, None, color=ORANGE, label="Find")
+        last = None
+        for st in steps:
+            tex, narr = (st, None) if isinstance(st, str) else st
+            last = write_line(tex, narr)
+        if box_last and last is not None:
+            bx = SurroundingRectangle(last, color=GOLD, buff=0.15, stroke_width=3)
+            self.play(Create(bx), FadeOut(pointer), Indicate(last, color=GOLD, scale_factor=1.05), run_time=1.0)
+        self.wait(1.2)
+        self.tag(None)
+        self.clear_stage()
+
+    def check(self, question: str, options: list[str] | None = None, correct: int | None = None,
+              explanation: list[str] | None = None, think: float = 6.0, spoken_q: str | None = None):
+        """'Check your understanding' question: question (and optional options A-D), a think timer,
+        then the answer is revealed (the right option turns green) and explained.
+
+        correct     : index of the right option (0 = A)
+        explanation : narration lines that explain the answer (the first is shown under the options)
+        """
+        self.clear_stage()
+        lab = T("Check your understanding", size=32, color=PURPLE, weight=BOLD)
+        lab.to_edge(UP, buff=0.75).to_edge(LEFT, buff=0.8)
+        q = para(question, width_chars=58, size=32)
+        q.next_to(lab, DOWN, buff=0.4).align_to(lab, LEFT)
+        self._log("check", question)
+        self.play(FadeIn(lab, shift=RIGHT * 0.3), run_time=0.5)
+        self.say(spoken_q or f"Time to check your understanding. {question}", Write(q), run_time=1.4)
+        opts = VGroup()
+        if options:
+            for i, o in enumerate(options):
+                letter = T("ABCD"[i], size=24, color=BG, weight=BOLD)
+                chip = VGroup(RoundedRectangle(width=0.55, height=0.55, corner_radius=0.1, fill_color=PURPLE,
+                                               fill_opacity=1, stroke_width=0), letter)
+                txt = para(o, width_chars=26, size=26)
+                row = VGroup(chip, txt).arrange(RIGHT, buff=0.25)
+                opts.add(row)
+            if len(options) == 4:
+                opts.arrange_in_grid(rows=2, cols=2, buff=(0.8, 0.35), col_alignments="ll")
+            else:
+                opts.arrange(DOWN, aligned_edge=LEFT, buff=0.3)
+            opts.next_to(q, DOWN, buff=0.5).align_to(q, LEFT)
+            if opts.width > 12.5:
+                opts.scale_to_fit_width(12.5).align_to(q, LEFT)
+            self.play(LaggedStart(*[FadeIn(o, shift=UP * 0.15) for o in opts], lag_ratio=0.25), run_time=1.2)
+            names = ", ".join(f"{'ABCD'[i]}, {o}" for i, o in enumerate(options))
+            self.say(f"Is it {names}?")
+        ring = Circle(radius=0.4, color="#333A46", stroke_width=6)
+        arc = Arc(radius=0.4, start_angle=PI / 2, angle=-TAU, color=PURPLE, stroke_width=6)
+        tl = T("think", size=16, color=MUTED)
+        timer = VGroup(ring, tl).to_edge(RIGHT, buff=1.0).shift(UP * 1.5)
+        arc.move_to(ring)
+        self.say("Pause here if you need a moment.")
+        self.play(FadeIn(timer), run_time=0.3)
+        self.play(Create(arc), run_time=think, rate_func=linear)
+        self.play(FadeOut(VGroup(timer, arc)), run_time=0.3)
+        if options and correct is not None:
+            hl = SurroundingRectangle(opts[correct], color=GREEN, buff=0.12, stroke_width=3)
+            dim = [o.animate.set_opacity(0.35) for i, o in enumerate(opts) if i != correct]
+            self.play(Create(hl), *dim, run_time=0.8)
+            self.say(f"The answer is {'ABCD'[correct]}.", Indicate(opts[correct], color=GREEN))
+        for ex in explanation or []:
+            self.say(ex)
+        self.wait(0.8)
         self.clear_stage()
 
     # ---------------------------------------------------------------- utilities

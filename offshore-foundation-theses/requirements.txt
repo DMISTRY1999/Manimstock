@@ -2,3 +2,4 @@ manim==0.22.1
 numpy
 kokoro-onnx
 soundfile
+praat-parselmouth   # pitch lift for the livelier voice (common/narration.py)
