@@ -4,8 +4,9 @@ Shared toolkit for the thesis lecture videos (Manim Community Edition 0.19+).
 Every lecture scene inherits from `Lecture`. The main tools are:
 
   self.header(part, chapter, section)   top bar showing where we are
-  self.say(text, *anims)                on-screen narration caption (paced for reading),
-                                        optionally playing animations while it is shown
+  self.say(text, *anims)                on-screen narration caption, spoken aloud when a voice is
+                                        set (see common/voice.py), optionally playing animations
+                                        while it is shown
   self.why(question, answer_lines)      the "But why? / But how?" interactive card:
                                         question -> pause-and-think timer -> reasoned answer
   self.tag(kind)                        label saying who is speaking (THESIS, BACKGROUND, ...)
@@ -24,6 +25,8 @@ import re
 import textwrap
 
 from manim import *  # noqa: F401,F403
+
+import voice   # noqa: E402  spoken narration (off unless LECTURE_VOICE is set)
 
 # ----------------------------------------------------------------------------- style
 BG = "#0E1117"
@@ -64,6 +67,7 @@ CAPTION_CHARS = 92      # characters per caption line
 CAPTION_LINES = 3       # max lines per caption chunk
 WPS = 2.6               # reading speed (words per second) ~ 156 words per minute
 MIN_HOLD = 2.2
+VOICE_GAP = 0.45        # pause after each spoken caption chunk (s)
 
 
 def T(text, size=30, color=INK, weight=NORMAL, **kw):
@@ -223,12 +227,15 @@ class Lecture(Scene):
         chunks = _split_chunks(text)
         for i, ch in enumerate(chunks):
             cap = self._caption_mob(ch)
+            self._log("cap", ch)                 # one subtitle line per caption chunk
+            voice_len = self._speak(ch)          # 0.0 when captions only
             if self.caption is None:
                 self.play(FadeIn(cap, shift=UP * 0.1), run_time=0.35)
             else:
                 self.play(FadeOut(self.caption, run_time=0.2), FadeIn(cap, run_time=0.3), run_time=0.35)
             self.caption = cap
-            dur = read_time(ch) + (hold if i == len(chunks) - 1 else 0)
+            # hold the caption for reading time, or until the voice has finished (+ a breath)
+            dur = max(read_time(ch), voice_len - 0.35 + VOICE_GAP) + (hold if i == len(chunks) - 1 else 0)
             if i == 0 and anims:
                 rt = run_time if run_time is not None else min(max(1.2, dur * 0.6), 4.0)
                 self.play(*anims, run_time=rt)
@@ -236,6 +243,14 @@ class Lecture(Scene):
             self.wait(max(dur, 0.25))
         if not keep:
             pass
+
+    def _speak(self, text: str) -> float:
+        """Start the spoken version of `text` now (if a voice is on); return its length in s."""
+        if not voice.ENABLED:
+            return 0.0
+        path, dur = voice.speak(text)
+        self.add_sound(path)
+        return dur
 
     def unsay(self):
         if self.caption is not None:
@@ -285,12 +300,13 @@ class Lecture(Scene):
         g.arrange(DOWN, buff=0.35)
         line = Line(LEFT * 3, RIGHT * 3, color=ACCENT, stroke_width=3).next_to(g, DOWN, buff=0.4)
         self._log("section", f"{number} {title}")
+        spoken_len = self._speak(f"{number}. {title}.")
         self.play(FadeIn(n, shift=DOWN * 0.2), Write(t), run_time=1.4)
         anims = [Create(line)]
         if subtitle:
             anims.append(FadeIn(g[2]))
         self.play(*anims, run_time=0.8)
-        self.wait(1.6)
+        self.wait(max(1.6, spoken_len - 2.2 + 0.5))
         self.play(FadeOut(VGroup(g, line)), run_time=0.6)
         self.header(title)
 
