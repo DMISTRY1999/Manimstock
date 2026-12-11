@@ -210,16 +210,17 @@ class C3S11_TestVerification(LectureScene):
         fin = VGroup(Text("all four end at DI = 36", font_size=28, color=RED_C),
                      Text("scenario 16 in Table 3.2:", font_size=22, color=INK),
                      Text("C + Y + S + B + Cr, collapse", font_size=22, color=INK)).arrange(DOWN, buff=0.12)
-        # the empty corner under the curves after 12.5 s: nothing is drawn there
-        room = ax.c2p(15.9, 0)[0] - ax.c2p(12.6, 0)[0]
-        if fin.width > room:
-            fin.scale_to_fit_width(room)
-        fin.move_to(ax.c2p(14.25, 11))
+        # the empty corner under the curves after 12.6 s, plus the legend's space once the
+        # legend fades out (the four curves are known by then)
+        left, right = ax.c2p(12.6, 0)[0], config.frame_width / 2 - 0.2
+        if fin.width > right - left:
+            fin.scale_to_fit_width(right - left)
+        fin.move_to([(left + right) / 2, ax.c2p(0, 11)[1], 0])
         self.say("All four end at 36: cracking, yielding, spalling, buckling and crushing. Collapse. And here's why that "
                  "matters for real life. After an earthquake, an inspector can't know the sequence, but they can see "
                  "which damage states are there, add up the U D I N, and get the same Q D I. The field check and the "
                  "analysis speak the same language.")
-        self.play(FadeIn(fin))
+        self.play(FadeOut(lg), FadeIn(fin))
         self.sync()
         self.clear_all()
 
