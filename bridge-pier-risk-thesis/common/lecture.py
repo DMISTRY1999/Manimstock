@@ -38,109 +38,11 @@ CONCRETE = "#8d99ae"
 config.background_color = BG
 Text.set_default(font="Inter")
 
-# Narration voice. deb chose "Voice A" on Dec 11: Kokoro "bf_lily", a cheerful,
-# lively, soft British female voice, with British English phonemes. Change it with
-# the environment variables below, or edit voice/voice_settings.json (shared with
-# the offshore series). See voice/README.md.
-_VS_FILE = Path(os.environ.get("LECTURE_VOICE_SETTINGS",
-                               "/mnt/project-files/manim-theses/voice/voice_settings.json"))
-if not _VS_FILE.exists():   # fall back to the copy kept in the repo
-    _VS_FILE = Path(__file__).with_name("voice_settings.json")
-_VS = {"voice": "bf_lily", "lang": "en-gb", "speed": 1.0,
-       "pause_clause": 0.28, "pause_sentence": 0.65, "pause_question": 0.85, "tail": 0.35}
-if _VS_FILE.exists():
-    try:
-        _VS.update(json.loads(_VS_FILE.read_text()))
-    except Exception:
-        pass
-VOICE = os.environ.get("LECTURE_VOICE", _VS["voice"])
-LANG = os.environ.get("LECTURE_LANG", _VS["lang"] if VOICE[:1] == "b" else "en-us")
-SPEED = float(os.environ.get("LECTURE_SPEED", _VS["speed"]))
-# Pauses (seconds) so the narration breathes instead of running on in one breath:
-PAUSE_CLAUSE = float(_VS["pause_clause"])      # after a comma, semicolon or colon
-PAUSE_SENTENCE = float(_VS["pause_sentence"])  # after a full stop or exclamation mark
-PAUSE_QUESTION = float(_VS["pause_question"])  # after a question, before its answer
-TAIL = float(_VS["tail"])                      # silence at the end of each say()
-CACHE = Path(os.environ.get("LECTURE_TTS_CACHE", "/home/claude/tts_cache"))
-CACHE.mkdir(parents=True, exist_ok=True)
+# Narration audio (voice, pauses, engine) lives in narration.py and
+# voice_settings.json. See voice/README.md to change the voice.
+from common.narration import SETTINGS as VOICE_SETTINGS, speak as _tts, estimate as _estimate  # noqa: E402
+TAIL = float(VOICE_SETTINGS["tail"])
 SILENT = os.environ.get("LECTURE_SILENT") == "1"   # fast layout previews
-
-_kokoro = None
-
-
-def split_for_breath(text: str) -> list[tuple[str, float]]:
-    """Split narration into (chunk, pause after it) pairs.
-
-    Sentences end at . ! ? and clauses at , ; : (only when followed by a space, so
-    numbers like 7,928 stay whole). Very short clauses (under 4 words) are merged
-    with the next one, because a two-word chunk sounds choppy.
-    """
-    out: list[tuple[str, float]] = []
-    sentences = [s for s in re.split(r"(?<=[.!?])\s+", text.strip()) if s]
-    for s in sentences:
-        end = PAUSE_QUESTION if s.rstrip().endswith("?") else PAUSE_SENTENCE
-        parts = [p for p in re.split(r"(?<=[,;:])\s+", s) if p]
-        merged: list[str] = []
-        buf = ""
-        for p in parts:
-            buf = f"{buf} {p}".strip()
-            if len(buf.split()) >= 4:
-                merged.append(buf)
-                buf = ""
-        if buf:
-            if merged and len(buf.split()) < 3:
-                merged[-1] = f"{merged[-1]} {buf}"
-            else:
-                merged.append(buf)
-        for i, m in enumerate(merged):
-            out.append((m, end if i == len(merged) - 1 else PAUSE_CLAUSE))
-    return out
-
-
-def _trim(x: np.ndarray, sr: int, thr: float = 0.01) -> np.ndarray:
-    """Cut the model's own leading/trailing silence so our pauses are exact."""
-    idx = np.where(np.abs(x) > thr)[0]
-    if len(idx) == 0:
-        return x
-    a = max(0, idx[0] - int(0.02 * sr))
-    b = min(len(x), idx[-1] + int(0.06 * sr))
-    return x[a:b]
-
-
-def _tts(text: str) -> tuple[str, float]:
-    """Return (wav path, duration in seconds) for a narration line.
-
-    The line is spoken chunk by chunk (see split_for_breath) with short silences
-    between clauses and longer ones between sentences.
-    """
-    tag = f"{VOICE}|{LANG}|{SPEED}|{PAUSE_CLAUSE}|{PAUSE_SENTENCE}|{PAUSE_QUESTION}|{TAIL}|v2"
-    key = hashlib.sha1(f"{tag}|{text}".encode()).hexdigest()[:16]
-    path = CACHE / f"{key}.wav"
-    if not path.exists():
-        global _kokoro
-        if _kokoro is None:
-            from kokoro_onnx import Kokoro
-            _kd = os.environ.get("KOKORO_DIR", "/opt/kokoro")
-            _kokoro = Kokoro(f"{_kd}/kokoro-v1.0.onnx", f"{_kd}/voices-v1.0.bin")
-        import soundfile as sf
-        pieces = []
-        sr = 24000
-        chunks = split_for_breath(text)
-        for i, (chunk, pause) in enumerate(chunks):
-            samples, sr = _kokoro.create(chunk, voice=VOICE, speed=SPEED, lang=LANG)
-            pieces.append(_trim(samples, sr))
-            gap = pause if i < len(chunks) - 1 else TAIL
-            pieces.append(np.zeros(int(gap * sr), dtype=samples.dtype))
-        sf.write(str(path), np.concatenate(pieces), sr)
-    with wave.open(str(path)) as w:
-        dur = w.getnframes() / w.getframerate()
-    return str(path), dur
-
-
-def _estimate(text: str) -> float:
-    """Rough spoken length for silent previews, pauses included."""
-    pauses = sum(p for _, p in split_for_breath(text)) + TAIL
-    return max(1.5, len(text.split()) / 2.7 * (1.05 / SPEED) + pauses)
 
 
 class LectureScene(Scene):
@@ -229,6 +131,22 @@ class LectureScene(Scene):
             t.scale_to_fit_width(12.5)
         t.to_edge(UP, buff=0.55)
         return t
+
+    def recap(self, items: list[str], say_text: str):
+        """A quick 'recap' card: short bullet points, spoken in one breath-friendly line."""
+        self.clear_all()
+        hd = Text("Quick recap", font_size=36, color=ACCENT, weight=BOLD).to_edge(UP, buff=0.8)
+        pts = VGroup(*[bullet_text(t, size=28) for t in items]).arrange(DOWN, aligned_edge=LEFT, buff=0.35)
+        if pts.width > 12:
+            pts.scale_to_fit_width(12)
+        self.play(FadeIn(hd, shift=DOWN * 0.2))
+        self.say(say_text)
+        per = max(0.5, self.left() / max(1, len(items)) * 0.8)
+        for p in pts:
+            self.play(FadeIn(p, shift=RIGHT * 0.3), run_time=min(0.8, per))
+            self.wait(max(0, per - 0.8))
+        self.sync()
+        self.clear_all()
 
     def why(self, question: str, answer: str | list[str], q_say: str | None = None,
             a_say: str | None = None, pos=ORIGIN, width=11.0, dim=True, keep=False):
