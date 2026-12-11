@@ -8,8 +8,8 @@ Written notes that go with each chapter video, so you can read the lecture as we
 | 2 Literature review | [Ch02.md](Ch02.md) | 11–80 |
 | 3 Damage identification | [Ch03.md](Ch03.md) | 81–128 |
 | 4 Risk evaluation | [Ch04.md](Ch04.md) | 129–172 |
-| 5 Uniform risk-based design | Ch05.md (coming) | 173–208 |
-| 6 Summary and conclusions | Ch06.md (coming) | 209–214 |
+| 5 Uniform risk-based design | [Ch05.md](Ch05.md) | 173–208 |
+| 6 Summary and conclusions | [Ch06.md](Ch06.md) | 209–214 |
 
 ## How the citations work
 
