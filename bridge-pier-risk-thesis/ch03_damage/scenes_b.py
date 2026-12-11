@@ -379,11 +379,18 @@ class C3S05_DamageStrains(LectureScene):
         self.play(Create(ax1), FadeIn(l1), Create(ax2), FadeIn(l2))
         self.play(Create(cu), Create(cc), Create(cs), run_time=2.5)
         marks = VGroup()
-        for axx, x, nm, col in [(ax1, st.eps_cu, "spalling", ACCENT), (ax1, st.eps_ccu, "crushing", RED_C),
-                                (ax2, st.eps_y, "yielding", GREEN_C), (ax2, st.eps_b, "buckling", PURPLE_C), (ax2, st.eps_f, "fracture", ORANGE_C)]:
+        # label placement: (height fraction, side) so the close yield/buckling lines don't collide
+        for axx, x, nm, col, hf, side in [(ax1, st.eps_cu, "spalling", ACCENT, 0.92, UP), (ax1, st.eps_ccu, "crushing", RED_C, 0.92, UP),
+                                          (ax2, st.eps_y, "yielding", GREEN_C, 0.40, LEFT), (ax2, st.eps_b, "buckling", PURPLE_C, 0.25, RIGHT),
+                                          (ax2, st.eps_f, "fracture", ORANGE_C, 0.92, UP)]:
             top = axx.c2p(x, axx.y_range[1] * 0.92)
             ln = DashedLine(axx.c2p(x, 0), top, color=col)
-            tx = Text(f"{nm}\n{x:.4f}", font_size=15, color=col).next_to(top, UP, buff=0.05)
+            tx = Text(f"{nm}\n{x:.4f}", font_size=15, color=col)
+            if side is UP:
+                tx.next_to(top, UP, buff=0.05)
+            else:
+                tx.next_to(axx.c2p(x, axx.y_range[1] * hf), side, buff=0.08)
+            tx.add_background_rectangle(color=BG, opacity=0.85, buff=0.03)
             marks.add(VGroup(ln, tx))
         self.play(LaggedStart(*[FadeIn(m) for m in marks], lag_ratio=0.4), run_time=3)
         crk = Text(f"cracking: {st.eps_ctp:.5f} (tension, too small to see here)", font_size=18, color=BLUE_C).to_edge(DOWN, buff=0.4)

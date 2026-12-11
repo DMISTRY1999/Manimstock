@@ -38,6 +38,16 @@ def load_envelope():
     return {float(k): {s: [(a, r) for a, r in v] for s, v in e.items()} for k, e in d["envelope"].items()}
 
 
+# Axial loads shown on screen. The data also holds slices past the pier's axial capacity (the
+# bars already yield under pure tension at about 0.5 fck Ag, and nothing survives 1.0 fck Ag in
+# compression); Section 3.3.1 keeps the envelope between Ptp and Pcp, so those are left out.
+SHOW_MIN, SHOW_MAX = -0.45, 0.90
+
+
+def shown(env):
+    return sorted(p for p in env if SHOW_MIN < p < SHOW_MAX)
+
+
 def thesis_ratio(p):
     """P/(fck Ag) as the thesis writes it (compression negative)."""
     return -p + 0.0
@@ -98,10 +108,10 @@ class C3S07_AnalyticalModel(LectureScene):
         self.set_corner("3.2.1  Uni-NSA model")
         hd = self.headline("Fig 3.10  The model for the static push (Uni-NSA)")
         self.play(FadeIn(hd))
-        base = np.array([-4.0, -2.7, 0])
-        hinge = Rectangle(width=0.5, height=1.1, color=RED_C, fill_color=RED_C, fill_opacity=0.35).move_to(base + UP * 0.55)
-        elastic = Line(base + UP * 1.1, base + UP * 4.6, color=BLUE_C, stroke_width=8)
-        rigid = Line(base + UP * 4.6, base + UP * 5.3, color=INK, stroke_width=12)
+        base = np.array([-4.0, -3.0, 0])
+        hinge = Rectangle(width=0.5, height=1.0, color=RED_C, fill_color=RED_C, fill_opacity=0.35).move_to(base + UP * 0.5)
+        elastic = Line(base + UP * 1.0, base + UP * 4.2, color=BLUE_C, stroke_width=8)
+        rigid = Line(base + UP * 4.2, base + UP * 4.8, color=INK, stroke_width=12)
         fix = VGroup(*[Line(base + RIGHT * x, base + RIGHT * (x - 0.2) + DOWN * 0.25, color=MUTED) for x in np.arange(-0.6, 0.7, 0.2)])
         lbls = VGroup(
             Text("rigid link (pier cap)", font_size=20, color=INK).next_to(rigid, RIGHT, buff=0.3),
@@ -158,10 +168,10 @@ class C3S07_AnalyticalModel(LectureScene):
         self.play(FadeIn(e3161))
         self.sync()
         parts = VGroup(
-            box_label("taller pier → longer\nyielded zone", BLUE_C, 20, w=3.6, h=1.3),
-            box_label("more axial load → damage\nspreads further up", RED_C, 20, w=3.6, h=1.3),
-            box_label("fatter bars → more strain\npenetrates into the footing", GREEN_C, 20, w=3.6, h=1.3),
-        ).arrange(RIGHT, buff=0.3).shift(DOWN * 0.4)
+            box_label("taller pier → longer\nyielded zone", BLUE_C, 24, w=4.1, h=2.0),
+            box_label("more axial load → damage\nspreads further up", RED_C, 24, w=4.1, h=2.0),
+            box_label("fatter bars → more strain\npenetrates into the footing", GREEN_C, 24, w=4.1, h=2.0),
+        ).arrange(RIGHT, buff=0.2).shift(DOWN * 0.4)
         self.play(LaggedStart(*[FadeIn(p, shift=UP * 0.2) for p in parts], lag_ratio=0.3))
         lp1 = plastic_hinge_length(10_000, 1300, 25, 0.1 / 0.67)
         lp2 = plastic_hinge_length(10_000, 1300, 25, 0.3 / 0.67)
@@ -177,14 +187,14 @@ class C3S07_AnalyticalModel(LectureScene):
         # P-delta
         hd = self.headline("Geometric nonlinearity: the P-delta effect")
         self.play(FadeIn(hd))
-        b0 = np.array([-2.0, -2.6, 0])
-        straight = Line(b0, b0 + UP * 4.2, color=CONCRETE, stroke_width=10)
+        b0 = np.array([-2.0, -3.0, 0])
+        straight = Line(b0, b0 + UP * 3.6, color=CONCRETE, stroke_width=10)
         dv = ValueTracker(0.0)
         col = always_redraw(lambda: VMobject(stroke_color=CONCRETE, stroke_width=10).set_points_smoothly(
-            [b0 + np.array([dv.get_value() * (t ** 2), 4.2 * t, 0]) for t in np.linspace(0, 1, 30)]))
-        P = always_redraw(lambda: Arrow(b0 + np.array([dv.get_value(), 5.4, 0]), b0 + np.array([dv.get_value(), 4.3, 0]), color=RED_C, buff=0))
+            [b0 + np.array([dv.get_value() * (t ** 2), 3.6 * t, 0]) for t in np.linspace(0, 1, 30)]))
+        P = always_redraw(lambda: Arrow(b0 + np.array([dv.get_value(), 4.8, 0]), b0 + np.array([dv.get_value(), 3.7, 0]), color=RED_C, buff=0))
         Pl = always_redraw(lambda: MathTex("P", font_size=34, color=RED_C).next_to(P, UP, buff=0.05))
-        dl = always_redraw(lambda: DashedLine(b0 + UP * 4.2, b0 + UP * 4.2 + RIGHT * max(dv.get_value(), 0.01), color=ACCENT))
+        dl = always_redraw(lambda: DashedLine(b0 + UP * 3.6, b0 + UP * 3.6 + RIGHT * max(dv.get_value(), 0.01), color=ACCENT))
         txt = MathTex(r"\text{extra base moment} = P\,\Delta", font_size=38, color=ACCENT).move_to([3.0, 0.8, 0])
         self.say("One more ingredient: P delta. Here's a pier carrying a heavy deck, weight P. Push the top sideways by "
                  "delta. Now the weight is no longer over the base. It's off to the side, so it adds a moment at the "
@@ -221,7 +231,8 @@ class C3S07_AnalyticalModel(LectureScene):
             Text("horizontal masses: 100% of the superstructure + 24.3% of the pier", font_size=22),
             Text("vertical mass: 100% of the superstructure + 40.5% of the pier", font_size=22),
             Text("+ superimposed dead load + a share of the imposed load", font_size=22, color=MUTED),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([2.4, 1.2, 0])
+        ).arrange(DOWN, aligned_edge=LEFT, buff=0.3)
+        mtab.scale_to_fit_width(min(mtab.width, 7.0)).move_to([3.0, 1.2, 0])
         self.say("How much mass? All of the superstructure. But only part of the pier's own weight: 24.3 percent for the "
                  "sideways masses, and 40.5 percent for the vertical one. Why only part? Because the bottom of the pier "
                  "is near the fixed base and hardly moves. Only the share that effectively rides along with the top "
@@ -230,7 +241,7 @@ class C3S07_AnalyticalModel(LectureScene):
         self.play(LaggedStart(*[FadeIn(m) for m in mtab], lag_ratio=0.3))
         self.sync()
         dmp = para("Damping: 1% of critical, proportional to the initial stiffness, at the lowest lateral period "
-                   "(Priestley and Grant 2005)", size=22, width=6.4).move_to([2.4, -0.7, 0])
+                   "(Priestley and Grant 2005)", size=22, width=6.4).move_to([3.0, -0.7, 0])
         self.play(FadeIn(dmp))
         self.why("Why so little damping? Just 1 percent?",
                  ["the fibres already dissipate energy in their hysteresis loops",
@@ -253,10 +264,10 @@ class C3S07_AnalyticalModel(LectureScene):
         self.play(Write(dcr))
         self.sync()
         comps = VGroup(
-            box_label("axial load part\nthe compression strut helps", BLUE_C, 21, w=3.8, h=1.4),
-            box_label("concrete part\nshrinks as ductility demand\nμΔ = Δx,i / Δx,Y grows", RED_C, 21, w=3.8, h=1.6),
-            box_label("tie part\nties carry shear\nacross the cracks", GREEN_C, 21, w=3.8, h=1.4),
-        ).arrange(RIGHT, buff=0.3).shift(DOWN * 0.5)
+            box_label("axial load part\nthe compression strut helps", BLUE_C, 24, w=4.1, h=2.0),
+            box_label("concrete part\nshrinks as ductility demand\nμΔ = Δx,i / Δx,Y grows", RED_C, 24, w=4.1, h=2.0),
+            box_label("tie part\nties carry shear\nacross the cracks", GREEN_C, 24, w=4.1, h=2.0),
+        ).arrange(RIGHT, buff=0.2).shift(DOWN * 0.5)
         self.say("The capacity has three parts. An axial-load part: compression helps resist shear. A concrete part, "
                  "which shrinks as the pier's displacement ductility grows: the more it has swayed past yield, the more "
                  "cracked and weaker its concrete. That's the displacement now, divided by the yield displacement from "
@@ -294,7 +305,7 @@ class C3S07_AnalyticalModel(LectureScene):
 class C3S08_DamageEnvelope(LectureScene):
     def construct(self):
         env = load_envelope()
-        ps = sorted(env)
+        ps = shown(env)
         self.section_title("3.3", "The damage envelope", "fences around the top of the pier")
         self.clear_all()
         self.set_corner("3.3.1  Generating the envelope")
@@ -462,7 +473,7 @@ class C3S08_DamageEnvelope(LectureScene):
         hd = self.headline("Along x: the fence distance against axial load")
         self.play(FadeIn(hd))
         tr = [thesis_ratio(p) for p in ps]
-        ax, labs = plot_axes([-1.2, 0.6, 0.3], [0, 1200, 200], 8.6, 4.6, "P / fck Ag  (compression negative)", "displacement along x (mm)", 18)
+        ax, labs = plot_axes([-0.9, 0.5, 0.3], [0, 1200, 200], 8.6, 4.6, "P / fck Ag  (compression negative)", "displacement along x (mm)", 18)
         VGroup(ax, labs).move_to([-1.2, -0.6, 0])
         self.play(Create(ax), FadeIn(labs))
         lines = VGroup()
@@ -479,10 +490,11 @@ class C3S08_DamageEnvelope(LectureScene):
         lg = legend([(STATE_NAMES[s], STATE_COL[s]) for s in STATE_ORDER], 19).move_to([5.0, 0.6, 0])
         self.play(LaggedStart(*[Create(l) for l in lines], lag_ratio=0.2), FadeIn(lg), run_time=3)
         self.say("Same story as numbers, along the x direction. Moving left means more compression. Cracking and "
-                 "yielding climb. Spalling, buckling and crushing fall. And fracture: it climbs at first, and then, "
-                 "under very heavy compression, the thesis notes it swiftly turns inward. Why? Because near the "
-                 "compression capacity, all the compression damage arrives in a rush, the pier can't hold its load, "
-                 "and it never gets to stretch a bar to fracture.")
+                 "yielding climb. Spalling, buckling and crushing fall. Fracture climbs too, and in my simplified model "
+                 "it runs right off the chart once the compression gets heavy. The thesis's fuller model shows what "
+                 "happens next: close to the compression limit, the fracture fence swiftly turns inward. Why? Because "
+                 "there, the compression damage states arrive one after another in quick succession, the pier gives up "
+                 "very soon after, and the push ends long before any bar is stretched to fracture.")
         self.sync()
         self.clear_all()
 
@@ -490,7 +502,7 @@ class C3S08_DamageEnvelope(LectureScene):
         hd = self.headline("Fig 3.13(g)  The damage order changes with axial load")
         self.play(FadeIn(hd))
         rows = VGroup()
-        pick = [p for p in ps if p in (-0.40, 0.0, 0.25, 0.55, 0.85, 1.0)] or ps[::2]
+        pick = [p for p in ps if p in (-0.25, 0.0, 0.25, 0.55, 0.85)] or ps[::2]
         for p in pick:
             items = [(env[p][s][0][1], s) for s in STATE_ORDER if env[p][s][0][1] is not None]
             items.sort()
@@ -500,8 +512,10 @@ class C3S08_DamageEnvelope(LectureScene):
         rows.arrange(DOWN, aligned_edge=LEFT, buff=0.32).shift(DOWN * 0.2)
         cap = Text("P/fckAg      order along x →", font_size=20, color=MUTED).next_to(rows, UP, buff=0.3).align_to(rows, LEFT)
         self.say("And here's the punchline of the envelope. Sort the fences by distance, for different axial loads. The "
-                 "order of damage is not fixed! In tension, the bars yield long before anything spalls. Under heavy "
-                 "compression, spalling jumps ahead of yielding, and crushing can come before buckling.")
+                 "order of damage is not fixed! Under axial tension, the concrete is cracked before the push even "
+                 "starts, the bars yield, and the pier can reach fracture without the cover ever spalling. Under heavy "
+                 "compression, spalling jumps ahead of yielding, and at the heaviest loads the bars may never yield at all "
+                 "before the core crushes.")
         self.play(FadeIn(cap), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in rows], lag_ratio=0.3))
         self.sync()
         self.say("So any method that assumes one damage order is bound to be wrong somewhere. And in an earthquake with "
@@ -619,7 +633,9 @@ class C3S09_DamageIdentification(LectureScene):
         for a, b, nm, c in bands:
             r = Rectangle(width=max(ax.n2p(b)[0] - ax.n2p(a)[0], 0.08), height=0.6, color=c, fill_color=c, fill_opacity=0.35).move_to(
                 [(ax.n2p(a)[0] + ax.n2p(b)[0]) / 2, ax.get_center()[1] + 0.55, 0])
-            t = Text(nm, font_size=20, color=c).next_to(r, UP, buff=0.12)
+            t = Text(nm, font_size=20, color=c).next_to(r, LEFT if nm == "None" else UP, buff=0.12)
+            if nm == "None":
+                t.shift(DOWN * 0.55)
             bg.add(VGroup(r, t))
         rng = Text("{0}   [1, 5)   [6, 11)   [18, 25)   [25, 45]", font_size=24, color=INK).next_to(ax, DOWN, buff=0.7)
         self.say("The bands get names: the Qualitative Damage Identifier, Q D I. Zero means no damage. One up to five, "
@@ -634,12 +650,8 @@ class C3S09_DamageIdentification(LectureScene):
         # Fig 3.15 routes and Table 3.3
         hd = self.headline("Fig 3.15  Routes between scenarios, and the 64 sequences")
         self.play(FadeIn(hd))
-        edges = set()
-        for seq in DSN_TABLE.values():
-            us = [int(x) for x in seq.split("-")]
-            for a, b in zip(us, us[1:]):
-                edges.add((a, b))
-        ncount = {u: len([1 for lab, uu, _ in DAMAGE_SCENARIOS if uu == u][:1]) for u in udins}
+        routes, succ_map = valid_routes()
+        edges = {(a, b) for a, vs in succ_map.items() for b in vs}
         lab_of = {u: lab for lab, u, _ in DAMAGE_SCENARIOS}
         layer = {u: (0 if u == 0 else lab_of[u].count("+") + 1) for u in udins}
         nodes = sorted({u for e in edges for u in e})
@@ -659,29 +671,39 @@ class C3S09_DamageIdentification(LectureScene):
         self.play(FadeIn(cols_lab), LaggedStart(*[FadeIn(d) for d in dots], lag_ratio=0.05))
         self.play(LaggedStart(*[GrowArrow(a) for a in arrows], lag_ratio=0.03), run_time=3)
         self.sync()
-        # count paths (all prefixes from the roots)
-        succ = {}
-        for a, b in edges:
-            succ.setdefault(a, []).append(b)
-
-        def count(u):
-            return 1 + sum(count(v) for v in succ.get(u, []))
-        total = count(1) + count(6)
-        res = Text(f"every route, stopped anywhere: {total} sequences  (Table 3.3: 64)", font_size=24,
+        total = len(routes)
+        res = Text(f"one state at a time, every route stopped anywhere: {total} sequences  (Table 3.3: 64)", font_size=22,
                    color=GREEN_C if total == 64 else ACCENT).to_edge(DOWN, buff=0.35)
         self.say(f"Every path through this map, stopping at any point, is one possible damage sequence. The thesis numbers "
-                 f"them from 1 to 64: the Damage Sequence Number, D S N, in table three point three. I counted the paths "
-                 f"in this map: {total}. Matches!")
+                 f"them from 1 to 64: the Damage Sequence Number, D S N, in table three point three. I counted the paths, "
+                 f"adding one damage state at a time: {total}. It matches!")
         self.play(FadeIn(res))
         self.sync()
+        self.play(FadeOut(res))
+        typo = VGroup(Text("Detective moment: three printed rows of Table 3.3 skip the one-state rule", font_size=22, color=ACCENT),
+                      Text("DSN 25: 1-7-10-24-43 → 1-7-10-24-36      DSN 29, 30: 1-7-19-24-… → 1-7-21-24-36, -45", font_size=19, color=INK),
+                      Text("the corrected three are exactly the routes missing from the printed table", font_size=18, color=MUTED)
+                      ).arrange(DOWN, buff=0.12)
+        typo.add_background_rectangle(color=BG, opacity=0.92, buff=0.15)
+        # at the top, in place of the column labels, so it never sits on the nodes
+        typo.move_to([0, 2.5, 0])
+        self.say("A little detective moment, though. Three rows of the printed table break the one-state-at-a-time rule. "
+                 "D S N 25 jumps from 24 to 43, which would mean crushing disappears, and D S N 29 and 30 jump from 19 to "
+                 "24, swapping buckling for two other states. Those are almost certainly typos. And the three corrected "
+                 "routes are exactly the three missing from the printed table. So the count of 64 still stands.")
+        self.play(FadeOut(cols_lab), FadeIn(typo))
+        self.sync()
+        self.play(FadeOut(typo))
         ex = VGroup(Text("DSN 19 = 1 → 4 → 10 → 22 → 36", font_size=26, color=INK),
                     Text("cracking, yielding, spalling, buckling, then crushing", font_size=20, color=MUTED)).arrange(DOWN, buff=0.12)
         ex.add_background_rectangle(color=BG, opacity=0.9, buff=0.15)
-        ex.move_to([0, -2.4, 0])
+        ex.move_to([0, 2.55, 0])
+        on = VGroup(*[a for a, e in zip(arrows, sorted(edges)) if e in {(1, 4), (4, 10), (10, 22), (22, 36)}])
         self.say("For example, D S N 19: one, four, ten, twenty two, thirty six. Cracking, then yielding, then spalling, "
                  "then buckling, then crushing. The classic textbook order. Remember D S N 19, it shows up in the test "
                  "verification.")
-        self.play(FadeOut(res), FadeIn(ex))
+        self.play(FadeIn(ex), arrows.animate.set_opacity(0.25))
+        self.play(on.animate.set_opacity(1).set_color(ACCENT))
         self.sync()
         self.clear_all()
 
@@ -690,7 +712,7 @@ class C3S09_DamageIdentification(LectureScene):
 class C3S10_DamageQuantification(LectureScene):
     def construct(self):
         env = load_envelope()
-        ps = sorted(env)
+        ps = shown(env)
         pz = 0.102 if 0.102 in env else min(ps, key=lambda p: abs(p - 0.1))
         sl = env[pz]
         self.section_title("3.4.2", "Quantification of damage", "part two: how bad, as one number")
@@ -786,10 +808,14 @@ class C3S10_DamageQuantification(LectureScene):
 
         def di_txt():
             di, u, att = hist[int(idx.get_value())]
-            return VGroup(Text("DI", font_size=26, color=MUTED), Text(f"{di:.2f}", font_size=60, color=ACCENT, weight=BOLD),
+            g = VGroup(Text("DI", font_size=26, color=MUTED), Text(f"{di:.2f}", font_size=60, color=ACCENT, weight=BOLD),
                           Text(f"UDIN {u}   {qdi(u)}", font_size=24, color=INK),
                           Text(" + ".join(STATE_NAMES[s] for s in att) if att else "no damage", font_size=18, color=MUTED)
-                          ).arrange(DOWN, buff=0.15).move_to([4.4, 0.4, 0])
+                          ).arrange(DOWN, buff=0.15)
+            # keep the board (and the box drawn round it later) inside the frame
+            if g.width > 4.4:
+                g.scale_to_fit_width(4.4)
+            return g.move_to([4.3, 0.4, 0])
         board = always_redraw(di_txt)
         self.add(trail, dot, board)
         self.play(idx.animate.set_value(len(pts) - 1), run_time=24, rate_func=linear)
@@ -811,10 +837,10 @@ class C3S10_DamageQuantification(LectureScene):
         hd = self.headline("Table 3.2: one backbone for three people")
         self.play(FadeIn(hd))
         ppl = VGroup(
-            box_label("Designer\npicks the performance objective:\na preferred QDI, so a range of DI and UDIN", BLUE_C, 21, w=3.9, h=2.2),
-            box_label("Analyst\nruns Tri-NRHA, gets the DI,\nchecks it is in the preferred range", GREEN_C, 21, w=3.9, h=2.2),
-            box_label("Inspector\nafter the quake, sees which states\nhappened, adds up the UDIN by eye", ACCENT, 21, w=3.9, h=2.2),
-        ).arrange(RIGHT, buff=0.3).shift(UP * 0.2)
+            box_label("Designer: picks the performance objective,\na preferred QDI, so a range of DI and UDIN", BLUE_C, 30, w=11.5, h=1.5),
+            box_label("Analyst: runs Tri-NRHA, gets the DI,\nand checks it is in the preferred range", GREEN_C, 30, w=11.5, h=1.5),
+            box_label("Inspector: after the quake, sees which states\nhappened and adds up the UDIN by eye", ACCENT, 30, w=11.5, h=1.5),
+        ).arrange(DOWN, buff=0.3).shift(DOWN * 0.3)
         self.say("Remember the three-fold inadequacy? Here's the fix, all in one table. The designer picks a performance "
                  "objective as a preferred Q D I, which means a range of D I and U D I N. The analyst runs the "
                  "tri-directional analysis and checks that the D I falls in that range. If it does, the design is done. "

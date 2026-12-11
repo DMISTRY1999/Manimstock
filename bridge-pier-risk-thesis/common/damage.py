@@ -505,13 +505,20 @@ DAMAGE_SCENARIOS = [  # (label, UDIN, QDI) as in Table 3.2
     ("C+Y+S+Cr+F", 45, "Collapse"),
 ]
 
-DSN_TABLE = {  # Table 3.3: damage sequence number -> sequence of UDINs
+# Table 3.3: damage sequence number -> sequence of UDINs.
+# Three rows as printed in the thesis break the rule that each step adds exactly one damage state:
+#   DSN 25 printed 1-7-10-24-43 (24 -> 43 drops crushing), DSN 29 printed 1-7-19-24-36 and
+#   DSN 30 printed 1-7-19-24-45 (19 -> 24 swaps buckling for yielding + crushing).
+# The one-step rule (valid_routes below) gives exactly 64 routes, and these three are the ones
+# missing from the printed table, so they are used here: 1-7-10-24-36, 1-7-21-24-36, 1-7-21-24-45.
+DSN_PRINTED_TYPOS = {25: "1-7-10-24-36", 29: "1-7-21-24-36", 30: "1-7-21-24-45"}
+DSN_TABLE = {
     1: "1", 2: "1-4", 3: "1-7", 4: "1-4-10", 5: "1-4-25", 6: "1-7-10", 7: "1-7-19", 8: "1-7-21",
     9: "1-4-10-22", 10: "1-4-10-24", 11: "1-4-10-31", 12: "1-7-10-22", 13: "1-7-10-24",
     14: "1-7-10-31", 15: "1-7-19-22", 16: "1-7-19-33", 17: "1-7-21-24", 18: "1-7-21-33",
     19: "1-4-10-22-36", 20: "1-4-10-22-43", 21: "1-4-10-24-36", 22: "1-4-10-24-45",
-    23: "1-7-10-22-36", 24: "1-7-10-22-43", 25: "1-7-10-24-43", 26: "1-7-10-24-45",
-    27: "1-7-19-22-36", 28: "1-7-19-22-43", 29: "1-7-19-24-36", 30: "1-7-19-24-45", 31: "6",
+    23: "1-7-10-22-36", 24: "1-7-10-22-43", 25: "1-7-10-24-36", 26: "1-7-10-24-45",
+    27: "1-7-19-22-36", 28: "1-7-19-22-43", 29: "1-7-21-24-36", 30: "1-7-21-24-45", 31: "6",
     32: "6-7", 33: "6-18", 34: "6-20", 35: "6-7-10", 36: "6-7-19", 37: "6-7-21", 38: "6-18-19",
     39: "6-18-32", 40: "6-20-21", 41: "6-20-32", 42: "6-7-10-22", 43: "6-7-10-24", 44: "6-7-10-31",
     45: "6-7-19-22", 46: "6-7-19-33", 47: "6-7-21-24", 48: "6-7-21-33", 49: "6-18-19-22",
@@ -520,6 +527,23 @@ DSN_TABLE = {  # Table 3.3: damage sequence number -> sequence of UDINs
     59: "6-7-21-24-36", 60: "6-7-21-24-45", 61: "6-18-19-22-36", 62: "6-18-19-22-43",
     63: "6-20-21-24-36", 64: "6-20-21-24-45",
 }
+
+
+def valid_routes():
+    """All damage sequences (Fig 3.15) built from Table 3.2 by adding one state at a time,
+    starting from cracking (1) or spalling alone (6), and stopping at collapse.
+    Returns (routes, successor map). The thesis counts 64."""
+    lab = {u: set(l.split("+")) for l, u, q in DAMAGE_SCENARIOS if u}
+    coll = {u for l, u, q in DAMAGE_SCENARIOS if q == "Collapse"}
+    succ = {u: sorted(v for v in lab if lab[u] < lab[v] and len(lab[v] - lab[u]) == 1)
+            for u in lab if u not in coll}
+
+    def walk(u, pre=()):
+        out = [pre + (u,)]
+        for v in succ.get(u, []):
+            out += walk(v, pre + (u,))
+        return out
+    return walk(1) + walk(6), succ
 
 
 def qdi(udin: float) -> str:
