@@ -1,0 +1,23 @@
+# module  scene   (playing order)
+ch06_a.py S00_Intro
+ch06_a.py S01_SmallStrain
+ch06_a.py S02_SecantTangent
+ch06_a.py S03_HardinDrnevich
+ch06_a.py S04_Darendeli
+ch06_a.py S05_WorkedDegradation
+ch06_b.py S06_PyCurves
+ch06_b.py S07_OtherScalings
+ch06_b.py S08_Invariants
+ch06_b.py S09_LabConversions
+ch06_b.py S10_Eq68Model
+ch06_c.py S11_GlobalResponse
+ch06_c.py S12_SoilReactions
+ch06_c.py S13_ScalingFactors
+ch06_c.py S14_NonlinearSprings
+ch06_c.py S15_CouplingAndSolver
+ch06_d.py S16_BetaDataset
+ch06_d.py S17_BetaFormulas
+ch06_d.py S18_Validation
+ch06_d.py S19_Discussion
+ch06_d.py S20_Limitations
+ch06_d.py S21_Summary
