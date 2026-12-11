@@ -38,10 +38,29 @@ CONCRETE = "#8d99ae"
 config.background_color = BG
 Text.set_default(font="Inter")
 
-# Narration voice: female, soft British (Kokoro "bf_emma", British English phonemes). deb asked for this on Dec 11.
-VOICE = os.environ.get("LECTURE_VOICE", "bf_emma")
-LANG = os.environ.get("LECTURE_LANG", "en-gb" if VOICE[:1] == "b" else "en-us")
-SPEED = float(os.environ.get("LECTURE_SPEED", "0.95"))
+# Narration voice. deb chose "Voice A" on Dec 11: Kokoro "bf_lily", a cheerful,
+# lively, soft British female voice, with British English phonemes. Change it with
+# the environment variables below, or edit voice/voice_settings.json (shared with
+# the offshore series). See voice/README.md.
+_VS_FILE = Path(os.environ.get("LECTURE_VOICE_SETTINGS",
+                               "/mnt/project-files/manim-theses/voice/voice_settings.json"))
+if not _VS_FILE.exists():   # fall back to the copy kept in the repo
+    _VS_FILE = Path(__file__).with_name("voice_settings.json")
+_VS = {"voice": "bf_lily", "lang": "en-gb", "speed": 1.0,
+       "pause_clause": 0.28, "pause_sentence": 0.65, "pause_question": 0.85, "tail": 0.35}
+if _VS_FILE.exists():
+    try:
+        _VS.update(json.loads(_VS_FILE.read_text()))
+    except Exception:
+        pass
+VOICE = os.environ.get("LECTURE_VOICE", _VS["voice"])
+LANG = os.environ.get("LECTURE_LANG", _VS["lang"] if VOICE[:1] == "b" else "en-us")
+SPEED = float(os.environ.get("LECTURE_SPEED", _VS["speed"]))
+# Pauses (seconds) so the narration breathes instead of running on in one breath:
+PAUSE_CLAUSE = float(_VS["pause_clause"])      # after a comma, semicolon or colon
+PAUSE_SENTENCE = float(_VS["pause_sentence"])  # after a full stop or exclamation mark
+PAUSE_QUESTION = float(_VS["pause_question"])  # after a question, before its answer
+TAIL = float(_VS["tail"])                      # silence at the end of each say()
 CACHE = Path(os.environ.get("LECTURE_TTS_CACHE", "/home/claude/tts_cache"))
 CACHE.mkdir(parents=True, exist_ok=True)
 SILENT = os.environ.get("LECTURE_SILENT") == "1"   # fast layout previews
@@ -49,9 +68,53 @@ SILENT = os.environ.get("LECTURE_SILENT") == "1"   # fast layout previews
 _kokoro = None
 
 
+def split_for_breath(text: str) -> list[tuple[str, float]]:
+    """Split narration into (chunk, pause after it) pairs.
+
+    Sentences end at . ! ? and clauses at , ; : (only when followed by a space, so
+    numbers like 7,928 stay whole). Very short clauses (under 4 words) are merged
+    with the next one, because a two-word chunk sounds choppy.
+    """
+    out: list[tuple[str, float]] = []
+    sentences = [s for s in re.split(r"(?<=[.!?])\s+", text.strip()) if s]
+    for s in sentences:
+        end = PAUSE_QUESTION if s.rstrip().endswith("?") else PAUSE_SENTENCE
+        parts = [p for p in re.split(r"(?<=[,;:])\s+", s) if p]
+        merged: list[str] = []
+        buf = ""
+        for p in parts:
+            buf = f"{buf} {p}".strip()
+            if len(buf.split()) >= 4:
+                merged.append(buf)
+                buf = ""
+        if buf:
+            if merged and len(buf.split()) < 3:
+                merged[-1] = f"{merged[-1]} {buf}"
+            else:
+                merged.append(buf)
+        for i, m in enumerate(merged):
+            out.append((m, end if i == len(merged) - 1 else PAUSE_CLAUSE))
+    return out
+
+
+def _trim(x: np.ndarray, sr: int, thr: float = 0.01) -> np.ndarray:
+    """Cut the model's own leading/trailing silence so our pauses are exact."""
+    idx = np.where(np.abs(x) > thr)[0]
+    if len(idx) == 0:
+        return x
+    a = max(0, idx[0] - int(0.02 * sr))
+    b = min(len(x), idx[-1] + int(0.06 * sr))
+    return x[a:b]
+
+
 def _tts(text: str) -> tuple[str, float]:
-    """Return (wav path, duration in seconds) for a narration line."""
-    key = hashlib.sha1(f"{VOICE}|{LANG}|{SPEED}|{text}".encode()).hexdigest()[:16]
+    """Return (wav path, duration in seconds) for a narration line.
+
+    The line is spoken chunk by chunk (see split_for_breath) with short silences
+    between clauses and longer ones between sentences.
+    """
+    tag = f"{VOICE}|{LANG}|{SPEED}|{PAUSE_CLAUSE}|{PAUSE_SENTENCE}|{PAUSE_QUESTION}|{TAIL}|v2"
+    key = hashlib.sha1(f"{tag}|{text}".encode()).hexdigest()[:16]
     path = CACHE / f"{key}.wav"
     if not path.exists():
         global _kokoro
@@ -60,16 +123,24 @@ def _tts(text: str) -> tuple[str, float]:
             _kd = os.environ.get("KOKORO_DIR", "/opt/kokoro")
             _kokoro = Kokoro(f"{_kd}/kokoro-v1.0.onnx", f"{_kd}/voices-v1.0.bin")
         import soundfile as sf
-        samples, sr = _kokoro.create(text, voice=VOICE, speed=SPEED, lang=LANG)
-        pad = np.zeros(int(0.25 * sr), dtype=samples.dtype)
-        sf.write(str(path), np.concatenate([samples, pad]), sr)
+        pieces = []
+        sr = 24000
+        chunks = split_for_breath(text)
+        for i, (chunk, pause) in enumerate(chunks):
+            samples, sr = _kokoro.create(chunk, voice=VOICE, speed=SPEED, lang=LANG)
+            pieces.append(_trim(samples, sr))
+            gap = pause if i < len(chunks) - 1 else TAIL
+            pieces.append(np.zeros(int(gap * sr), dtype=samples.dtype))
+        sf.write(str(path), np.concatenate(pieces), sr)
     with wave.open(str(path)) as w:
         dur = w.getnframes() / w.getframerate()
     return str(path), dur
 
 
 def _estimate(text: str) -> float:
-    return max(1.5, len(text.split()) / 2.6)
+    """Rough spoken length for silent previews, pauses included."""
+    pauses = sum(p for _, p in split_for_breath(text)) + TAIL
+    return max(1.5, len(text.split()) / 2.7 * (1.05 / SPEED) + pauses)
 
 
 class LectureScene(Scene):
@@ -94,7 +165,7 @@ class LectureScene(Scene):
         else:
             path, dur = _tts(text)
             self.add_sound(path)
-        self.add_subcaption(text, duration=max(dur - 0.25, 0.5))
+        self.add_subcaption(text, duration=max(dur - TAIL, 0.5))
         self._speech_end = now + dur
         self._log.append(text)
         return dur
@@ -188,7 +259,7 @@ class LectureScene(Scene):
             self.play(FadeIn(veil), run_time=0.5)
         self.play(FadeIn(box), FadeIn(tg), Write(q), run_time=1.0)
         self.say(q_say or question)
-        self.sync(0.6)
+        self.sync(0.9)   # a real beat before the answer
         self.say(a_say or " ".join(answer))
         per = max(0.6, self.left() / max(1, len(lines)) * 0.7)
         for ln in lines:
